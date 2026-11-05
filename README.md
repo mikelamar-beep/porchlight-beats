@@ -1,0 +1,145 @@
+# 🌙 Porchlight Beats — daily AI lofi, on autopilot
+
+Every morning at 9 AM ET a new lofi track and porch-at-dusk artwork land in Slack.
+React ✅ and it's published. Sundays you also get a weekly mix and a ready-to-upload Spotify kit.
+
+```
+ 9:00 AM  GitHub Actions wakes up
+          ├─ Claude writes today's brief (title, sound, scene, description; lyrics on Fridays)
+          ├─ ElevenLabs makes the song (official API, licensed for streaming)
+          ├─ OpenAI paints the cover art
+          └─ Slack: "🌙 Firefly Hum · instrumental · 3:12" + audio + art
+ You      react ✅ publish · 🔁 new version · ❌ skip today
+ ≤20 min  video rendered (slow-zoom animated art + title) → YouTube
+ Sunday   + weekly crossfaded mix with chapters → Slack for ✅
+          + Spotify kit (FLAC masters, 3000×3000 cover, release info) → DistroKid
+```
+
+**Your time:** ~1 minute a day (listen + react) and ~5 minutes on Sundays (DistroKid upload).
+**Cost:** about $27/month: ElevenLabs Creator $22, OpenAI ~$2–3, Claude <$1, plus DistroKid (~$25/yr). GitHub and Slack are free.
+
+---
+
+## Setup (about 45 minutes, once)
+
+Do this on a computer. Keep a notes file open to paste keys into; you'll add them all to GitHub in Step 5.
+
+### 1. API keys
+
+| Service | Where | What to do | Save as |
+|---|---|---|---|
+| **ElevenLabs** | elevenlabs.io → sign up → subscribe to **Creator** ($22/mo; Starter does *not* allow Spotify) | Profile icon → **API Keys** → Create | `ELEVENLABS_API_KEY` |
+| **OpenAI** | platform.openai.com → Settings → **Billing**: add $10 credit | **API keys** → Create new secret key | `OPENAI_API_KEY` |
+| **Anthropic (Claude)** | console.anthropic.com → **Billing**: add $5 credit | **API Keys** → Create Key | `ANTHROPIC_API_KEY` |
+
+> OpenAI image models can require organization verification (Settings → Organization → Verify). If the setup check says the image model isn't available, do that, or change `art.model` to `gpt-image-1` in `config.yaml`.
+
+### 2. Slack bot (5 min)
+
+1. In Slack, create a channel, e.g. **#porchlight**.
+2. Go to **api.slack.com/apps** → **Create New App** → **From a manifest** → pick your workspace → paste the contents of `slack-app-manifest.yaml` → Create.
+3. **Install to Workspace** → Allow.
+4. **OAuth & Permissions** → copy the **Bot User OAuth Token** (`xoxb-…`) → save as `SLACK_BOT_TOKEN`.
+5. In #porchlight, type `/invite @Porchlight Bot`.
+6. Click the channel name → scroll to the bottom → copy the **Channel ID** (`C0…`) → save as `SLACK_CHANNEL_ID`.
+
+### 3. YouTube channel
+
+Create the **Porchlight Beats** channel at youtube.com (profile → Create a channel). To unlock custom thumbnails, verify it at youtube.com/verify. Nothing else is needed for now: the bot starts in **manual mode**, where finished MP4s plus copy/paste text arrive in Slack (Step 7 explains why).
+
+### 4. GitHub repo
+
+1. github.com → **New repository** → name `porchlight-beats` → **Private** → Create.
+2. Upload this folder's contents. The easiest way, from a terminal in the unzipped folder:
+   ```bash
+   git init && git add . && git commit -m "Porchlight Beats"
+   git branch -M main
+   git remote add origin https://github.com/<you>/porchlight-beats.git
+   git push -u origin main
+   ```
+   *(Using drag-and-drop instead? On a Mac, press Cmd+Shift+. in Finder so the hidden `.github` folder gets included. Without it nothing runs.)*
+3. Repo **Settings → Actions → General → Workflow permissions** → **Read and write permissions** → Save.
+
+### 5. Add your secrets
+
+Repo **Settings → Secrets and variables → Actions → New repository secret**. Add each one:
+
+`ANTHROPIC_API_KEY` · `OPENAI_API_KEY` · `ELEVENLABS_API_KEY` · `SLACK_BOT_TOKEN` · `SLACK_CHANNEL_ID`
+
+(The three `YT_…` secrets come later, in Step 7.)
+
+### 6. Test it
+
+1. **Actions** tab → **Setup check** → **Run workflow**. Slack should show ✅ for every service.
+2. **Actions** → **Daily track** → **Run workflow** → tick **force** → Run. About 3 minutes later, your first track appears in #porchlight.
+3. React ✅. Within 20 minutes the finished video arrives in the thread. *(To skip the wait: Actions → Check approvals → Run workflow.)*
+
+That's it. From now on it runs on its own every day.
+
+### 7. Later: switch YouTube to fully automatic (optional, recommended)
+
+Google locks every video uploaded through the YouTube API as **private** until your Google Cloud project passes a free compliance audit. That's why the bot starts in manual mode. Start the audit now; approval usually takes a few weeks.
+
+1. console.cloud.google.com → create a project named `porchlight-beats`.
+2. **APIs & Services → Library** → enable **YouTube Data API v3**.
+3. **OAuth consent screen** → External → app name "Porchlight Beats" → add your email → Save. Then click **Publish app** (set it to "In production"). *If you leave it in Testing, the login expires every 7 days.*
+4. **Credentials → Create credentials → OAuth client ID → Desktop app** → download the JSON.
+5. On your computer:
+   ```bash
+   pip install google-auth-oauthlib
+   python scripts/get_youtube_token.py ~/Downloads/client_secret_XXXX.json
+   ```
+   Sign in with the account that owns the channel. Click through the "unverified app" warning (Advanced → Go to Porchlight Beats), since this is your own app. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+6. Submit the **YouTube API Services – Audit and Quota Extension Form** (search that name). Describe it as: *"Personal tool that uploads my own original music videos to my own channel after I manually approve each one."*
+7. Once Google approves it, edit `config.yaml` on GitHub (pencil icon): change `mode: "manual"` to `mode: "api"` → Commit. From then on, ✅ means live on YouTube automatically.
+
+### 8. Spotify (DistroKid)
+
+Sign up at distrokid.com (**Musician** plan). Each Sunday, Slack posts a **💿 release kit** link. On a computer: download the zip → DistroKid **Upload** → add the FLAC files in order and the cover → copy the details from `RELEASE-INFO.txt` → answer the **AI disclosure questions Yes** (AI music; lyrics only if there were vocal tracks). Pass on the YouTube Content ID add-on.
+
+---
+
+## Daily use
+
+| React | What happens |
+|---|---|
+| ✅ | Renders the video and publishes it (or sends the MP4 in manual mode) |
+| 🔁 | Throws this one out and makes a fresh version right away (uses budget) |
+| ❌ | Skips today; nothing is posted |
+
+- Tracks you don't react to stay pending; you can approve them anytime.
+- Sunday's mix uses every approved track not already in a mix, and needs at least 3.
+- If anything fails, Slack gets a ⚠️ message with a log link, and it retries on the next run.
+
+## Changing things
+
+Edit **`config.yaml`** on GitHub. No coding needed:
+- `vocal_weekdays`: which days get soft vocals (0 = Mon … 6 = Sun; `[]` for none)
+- `track_seconds`: song length range
+- `music.base_style` / `art.base_style`: the channel's sound and look
+- `monthly_minutes_budget`: raise this if you upgrade ElevenLabs (Pro ≈ 667 min)
+- `youtube.tags`, `disclosure`, and the mix/EP naming
+
+## Budget & limits
+
+- **ElevenLabs Creator** covers ~134 min/month; one 2.5–3.5 min track a day uses about 90, leaving room for roughly 10 re-rolls. The bot stops and tells you in Slack before going over.
+- **GitHub Actions** (private repo) gives 2,000 free minutes a month; this setup uses roughly 1,500. If you go over, make the repo public (secrets stay hidden) or change the approval check from every 20 to every 30 minutes in `.github/workflows/poll.yml`.
+- Files live in the repo's **Releases** (one per track), so nothing clutters the code.
+
+## Staying on the right side of the platforms
+
+- Every upload is marked as AI/synthetic, and descriptions say so. That's what YouTube and DistroKid ask for.
+- One consistent artist, one hand-approved track a day, and a weekly EP looks like a real project, not a spam farm. Don't raise the volume.
+- Never prompt for a real artist's name or voice.
+
+## Files
+
+```
+config.yaml                 ← all settings
+porchlight/                 ← the code (concept, music, art, video, slack, youtube, pipeline)
+.github/workflows/          ← daily.yml, poll.yml (approvals), selftest.yml
+state/tracks.json           ← history and status (updated automatically)
+scripts/get_youtube_token.py
+slack-app-manifest.yaml
+tests/test_dry_run.py       ← simulated week, no API keys needed: PORCHLIGHT_DRY_RUN=1 python tests/test_dry_run.py
+```
