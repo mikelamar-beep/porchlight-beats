@@ -65,30 +65,53 @@ def _text_layer(path: Path, w: int, h: int, lines: list[tuple[str, int, str, str
     return path
 
 
-def render_video(image: Path, audio: Path, out: Path, title: str, artist: str) -> Path:
-    """Seamless 20s slow 'breathing' zoom loop, then stream-copied for the song's full length.
+def prepare_audio(audio: Path, out: Path, plays: int = 1, crossfade: float = 6.0) -> Path:
+    """YouTube audio: optionally repeat the song with smooth crossfades, then loudness-normalize
+    with true-peak headroom so nothing clips (clipping is what sounds 'scratchy')."""
+    plays = max(1, int(plays))
+    inputs: list[str] = []
+    for _ in range(plays):
+        inputs += ["-i", str(audio)]
+    chain, prev = [], "[0:a]"
+    for i in range(1, plays):
+        chain.append(f"{prev}[{i}:a]acrossfade=d={crossfade}:c1=qsin:c2=qsin[x{i}]")
+        prev = f"[x{i}]"
+    chain.append(f"{prev}loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[out]")
+    _run([*inputs, "-filter_complex", ";".join(chain), "-map", "[out]",
+          "-c:a", "pcm_s16le", str(out)])
+    return out
+
+
+def render_video(image: Path, audio: Path, out: Path, title: str, artist: str,
+                 plays: int = 1) -> Path:
+    """1440p video: a seamless 20s slow 'breathing' zoom loop, stream-copied for the full length.
+    1440p (not 1080p) makes YouTube use its higher-quality encoder, so the art stays sharp.
     Rendering only 20s keeps even hour-long mixes fast and cheap on GitHub's runners."""
     out.parent.mkdir(parents=True, exist_ok=True)
+    W, H = 2560, 1440
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         frames = FPS * LOOP_SECONDS
-        z = f"1.0+0.05*(1-cos(2*PI*on/{frames}))/2"
-        layer = _text_layer(tmp / "text.png", 1920, 1080, [
-            (artist, 30, "60", "50"),
-            (title, 54, "60", "-70"),
+        z = f"1.0+0.03*(1-cos(2*PI*on/{frames}))/2"
+        layer = _text_layer(tmp / "text.png", W, H, [
+            (artist, 40, "80", "66"),
+            (title, 72, "80", "-94"),
         ])
-        fc = ("[0:v]crop=iw:iw*9/16,scale=3840:2160:flags=lanczos,"
-              f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={FPS},"
-              "vignette=PI/5[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]")
+        # Upscale well beyond the output size first so zoompan's pixel rounding doesn't shimmer/blur.
+        fc = (f"[0:v]crop=iw:iw*9/16,scale={W*2}:{H*2}:flags=lanczos,"
+              f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},"
+              "unsharp=5:5:0.6,vignette=PI/5[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]")
         loop = tmp / "loop.mp4"
         _run(["-i", str(image), "-i", str(layer), "-filter_complex", fc, "-map", "[v]",
-              "-frames:v", str(frames), "-c:v", "libx264",
-              "-preset", "veryfast", "-crf", "20", "-g", str(FPS * 2), str(loop)])
+              "-frames:v", str(frames), "-c:v", "libx264", "-preset", "fast",
+              "-tune", "stillimage", "-crf", "18", "-maxrate", "8M", "-bufsize", "16M",
+              "-g", str(FPS * 2), str(loop)])
+        wav = prepare_audio(audio, tmp / "audio.wav", plays)
         # explicit -t (not -shortest): with an infinite stream-copied loop, -shortest can run forever
-        length = duration(audio)
+        length = duration(wav)
         loops = int(length // LOOP_SECONDS) + 1
-        _run(["-stream_loop", str(loops), "-i", str(loop), "-i", str(audio),
-              "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+        _run(["-stream_loop", str(loops), "-i", str(loop), "-i", str(wav),
+              "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "384k",
               "-t", f"{length:.3f}", "-movflags", "+faststart", str(out)])
     return out
 
