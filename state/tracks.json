@@ -1,7 +1,38 @@
 {
-  "tracks": [],
+  "tracks": [
+    {
+      "id": "2026-11-05",
+      "kind": "track",
+      "date": "2026-11-05",
+      "status": "pending",
+      "title": "Woodsmoke Hours",
+      "concept": {
+        "title": "Woodsmoke Hours",
+        "music_prompt": "A slow, dusty lofi groove at 76 BPM built on a mellow felt-piano playing warm seventh chords, a soft muted upright bass, and brushed, slightly swung drums with a gentle vinyl crackle. Faint cricket-like textures and a distant, airy pad drift underneath, with a sparse nylon-string guitar line answering the piano for a calm, nostalgic late-fall feel. Strictly instrumental.",
+        "art_scene": "A late-fall porch at dusk with a wool blanket draped over the rocking chair, a steaming mug of sweet tea on the rail, dried leaves scattered across the boards, warm string lights glowing against the blue-purple North Georgia ridgeline, and a few last fireflies fading near the steps.",
+        "description": "Pull up a chair and let the cool November evening settle in. This slow, woodsmoke-warm track is made for studying, winding down, or simply watching the light fade over the mountains. Stay as long as you like, the porch light is always on.",
+        "tags": [
+          "late fall lofi",
+          "november evening",
+          "cozy study beats",
+          "woodsmoke vibes",
+          "mountain porch"
+        ]
+      },
+      "seconds": 158.0,
+      "vocal": false,
+      "tag": "track-2026-11-05",
+      "slack_ts": "1793903481.855469",
+      "attempt": 0,
+      "created_at": "2026-11-05T18:31:24.336287Z"
+    }
+  ],
   "mixes": [],
   "eps": [],
-  "ledger": {},
-  "counters": {"weekly": 0}
+  "ledger": {
+    "2026-11": 178
+  },
+  "counters": {
+    "weekly": 0
+  }
 }
