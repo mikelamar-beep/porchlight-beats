@@ -150,7 +150,8 @@ def publish_track(cfg: dict, item: dict) -> None:
         get_storage().get(item["tag"], tmp)
         c = item["concept"]
         mp4 = video.render_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4",
-                                 item["title"], cfg["artist"])
+                                 item["title"], cfg["artist"],
+                                 plays=cfg["schedule"].get("video_plays", 1))
         thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", item["title"])
         title = f"{item['title']} 🌙 {cfg['artist']} · lofi beats to relax & study to"
         desc = c["description"] + _footer(cfg)
