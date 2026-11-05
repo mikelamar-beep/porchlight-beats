@@ -41,18 +41,28 @@ def duration(path: Path) -> float:
     return float(json.loads(out)["format"]["duration"])
 
 
-def _text_filters(tmp: Path, lines: list[tuple[str, int, str, str]]) -> str:
-    """lines: (text, fontsize, x_expr, y_expr). Uses textfile= so titles never need escaping."""
-    font = _font()
-    if not font:
-        return ""
-    parts = []
-    for i, (text, size, x, y) in enumerate(lines):
-        tf = tmp / f"t{i}.txt"
-        tf.write_text(text, encoding="utf-8")
-        parts.append(f"drawtext=fontfile='{font}':textfile='{tf}':fontsize={size}:fontcolor=white@0.92:"
-                     f"shadowcolor=black@0.6:shadowx=2:shadowy=2:x={x}:y={y}")
-    return "," + ",".join(parts)
+def _text_layer(path: Path, w: int, h: int, lines: list[tuple[str, int, str, str]]) -> Path:
+    """Transparent PNG with the text, drawn with Pillow and composited with ffmpeg's `overlay`.
+    This avoids ffmpeg's drawtext filter, which many static ffmpeg builds don't include.
+    lines: (text, fontsize, x, y) where x is a number or "center" and y may be negative (from bottom)."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    font_path = _font()
+    for text, size, x, y in lines:
+        try:
+            font = ImageFont.truetype(font_path, size) if font_path else ImageFont.load_default(size=size)
+        except Exception:
+            font = ImageFont.load_default()
+        box = draw.textbbox((0, 0), text, font=font)
+        tw, th = box[2] - box[0], box[3] - box[1]
+        px = (w - tw) // 2 if x == "center" else int(x)
+        py = h + int(y) - th if int(y) < 0 else int(y)
+        draw.text((px + 3, py + 3), text, font=font, fill=(0, 0, 0, 150))
+        draw.text((px, py), text, font=font, fill=(255, 255, 255, 235))
+    img.save(path)
+    return path
 
 
 def render_video(image: Path, audio: Path, out: Path, title: str, artist: str) -> Path:
@@ -63,15 +73,16 @@ def render_video(image: Path, audio: Path, out: Path, title: str, artist: str) -
         tmp = Path(td)
         frames = FPS * LOOP_SECONDS
         z = f"1.0+0.05*(1-cos(2*PI*on/{frames}))/2"
-        text = _text_filters(tmp, [
+        layer = _text_layer(tmp / "text.png", 1920, 1080, [
             (artist, 30, "60", "50"),
-            (title, 54, "60", "h-120"),
+            (title, 54, "60", "-70"),
         ])
-        vf = ("crop=iw:iw*9/16,scale=3840:2160:flags=lanczos,"
+        fc = ("[0:v]crop=iw:iw*9/16,scale=3840:2160:flags=lanczos,"
               f"zoompan=z='{z}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s=1920x1080:fps={FPS},"
-              "vignette=PI/5" + text + ",format=yuv420p")
+              "vignette=PI/5[bg];[bg][1:v]overlay=0:0,format=yuv420p[v]")
         loop = tmp / "loop.mp4"
-        _run(["-i", str(image), "-vf", vf, "-frames:v", str(frames), "-c:v", "libx264",
+        _run(["-i", str(image), "-i", str(layer), "-filter_complex", fc, "-map", "[v]",
+              "-frames:v", str(frames), "-c:v", "libx264",
               "-preset", "veryfast", "-crf", "20", "-g", str(FPS * 2), str(loop)])
         # explicit -t (not -shortest): with an infinite stream-copied loop, -shortest can run forever
         length = duration(audio)
@@ -84,8 +95,9 @@ def render_video(image: Path, audio: Path, out: Path, title: str, artist: str) -
 
 def thumbnail(image: Path, out: Path, title: str) -> Path:
     with tempfile.TemporaryDirectory() as td:
-        text = _text_filters(Path(td), [(title, 96, "(w-text_w)/2", "h-190")])
-        _run(["-i", str(image), "-vf", "crop=iw:iw*9/16,scale=1280:720:flags=lanczos,vignette=PI/5" + text,
+        layer = _text_layer(Path(td) / "text.png", 1280, 720, [(title, 96, "center", "-90")])
+        _run(["-i", str(image), "-i", str(layer), "-filter_complex",
+              "[0:v]crop=iw:iw*9/16,scale=1280:720:flags=lanczos,vignette=PI/5[bg];[bg][1:v]overlay=0:0",
               "-frames:v", "1", "-q:v", "3", str(out)])
     return out
 
