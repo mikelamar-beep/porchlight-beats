@@ -8,22 +8,23 @@ schedule:
   daily_hour: 9            # local hour the daily track is generated and posted to Slack
   vocal_weekdays: [4]      # 0=Mon ... 6=Sun. Friday gets soft vocals; other days instrumental
   weekly_weekday: 6        # Sunday: weekly mix + Spotify EP kit
-  track_seconds: [150, 210]  # random length range per track
+  track_seconds: [234, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
+  video_plays: 3             # daily YouTube video plays the song 3× with crossfades (~12 min)
 
 music:                      # ElevenLabs Eleven Music (official API)
   model_id: "music_v2_5"
   output_format: "mp3_44100_192"
   monthly_minutes_budget: 125   # Creator plan ≈134 min; keep a little headroom
   base_style: >
-    lofi hip hop, chillhop, warm dusty vinyl crackle, mellow jazzy Rhodes chords,
+    lofi hip hop, chillhop, warm mellow jazzy Rhodes chords,
     soft boom-bap drums with swing, deep warm bass, relaxed 70-85 BPM,
-    cozy Southern evening feel, subtle nature ambience, clean mix, no harsh highs
+    cozy Southern evening feel, subtle nature ambience, clean hi-fi studio mix, crisp clear high end, no vinyl crackle, no tape hiss, no distortion, no clipping
 
 art:                        # OpenAI Images API
   model: "gpt-image-2"
   fallback_model: "gpt-image-1"
   size: "1536x1024"
-  quality: "medium"
+  quality: "high"           # sharper art (a few cents more per image)
   base_style: >
     cozy hand-painted anime-style illustration, a wooden Southern front porch at dusk
     in the North Georgia mountains, warm string lights, rocking chair, glowing fireflies,
