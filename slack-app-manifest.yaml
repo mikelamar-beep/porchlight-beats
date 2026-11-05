@@ -1,0 +1,18 @@
+display_information:
+  name: Porchlight Bot
+  description: Posts the daily Porchlight Beats track for approval
+  background_color: "#2b1d4e"
+features:
+  bot_user:
+    display_name: Porchlight Bot
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - chat:write
+      - files:write
+      - reactions:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
