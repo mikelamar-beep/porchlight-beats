@@ -4,7 +4,7 @@
       "id": "2026-11-05",
       "kind": "track",
       "date": "2026-11-05",
-      "status": "pending",
+      "status": "approved",
       "title": "Woodsmoke Hours",
       "concept": {
         "title": "Woodsmoke Hours",
@@ -24,7 +24,8 @@
       "tag": "track-2026-11-05",
       "slack_ts": "1793903481.855469",
       "attempt": 0,
-      "created_at": "2026-11-05T18:31:24.336287Z"
+      "created_at": "2026-11-05T18:31:24.336287Z",
+      "approved_at": "2026-11-05T18:56:23.902003Z"
     }
   ],
   "mixes": [],
