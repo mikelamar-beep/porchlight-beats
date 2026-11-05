@@ -1,0 +1,69 @@
+name: Check approvals
+
+# Every 20 minutes, ~8 AM–11 PM New York time. A tiny no-install check runs first;
+# the full job (rendering + uploading) only starts when you've reacted in Slack.
+on:
+  schedule:
+    - cron: "*/20 13-23 * * *"
+    - cron: "*/20 0-3 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: porchlight
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      needed: ${{ steps.c.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+        run: python3 scripts/check_pending.py
+
+  act:
+    needs: check
+    if: needs.check.outputs.needed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg, fonts and Python packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q -r requirements.txt
+      - name: Act on reactions (publish / skip / new version)
+        run: python -m porchlight poll
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "porchlight-bot"
+          git config user.email "porchlight-bot@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+          git commit -m "state: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
