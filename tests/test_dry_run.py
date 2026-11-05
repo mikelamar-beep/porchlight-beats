@@ -17,7 +17,7 @@ os.environ["PORCHLIGHT_STATE"] = str(tmp / "tracks.json")
 
 import yaml  # noqa: E402
 
-cfg_text = (ROOT / "config.yaml").read_text().replace("track_seconds: [150, 210]", "track_seconds: [12, 16]")
+cfg_text = (ROOT / "config.yaml").read_text().replace("track_seconds: [234, 240]", "track_seconds: [12, 16]")
 (tmp / "config.yaml").write_text(cfg_text)
 os.environ["PORCHLIGHT_CONFIG"] = str(tmp / "config.yaml")
 
