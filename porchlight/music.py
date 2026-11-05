@@ -1,0 +1,61 @@
+"""Song generation via the official ElevenLabs Eleven Music API."""
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+from .config import dry_run, env
+from .http import APIError, request
+
+URL = "https://api.elevenlabs.io/v1/music"
+
+
+def build_prompt(cfg: dict, concept: dict, vocal: bool) -> str:
+    base = " ".join(cfg["music"]["base_style"].split())
+    p = f"{base}. {concept['music_prompt']}"
+    if vocal and concept.get("lyrics"):
+        p += (" Soft, breathy, intimate vocals sitting low in the mix, lofi bedroom-pop feel. "
+              f"Lyrics:\n{concept['lyrics']}")
+    else:
+        p += " Instrumental only, no vocals."
+    return p[:4000]
+
+
+def generate(cfg: dict, concept: dict, seconds: int, vocal: bool, out: Path) -> Path:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if dry_run():
+        return _fake(seconds, out)
+    body = {
+        "prompt": build_prompt(cfg, concept, vocal),
+        "music_length_ms": int(seconds * 1000),
+        "model_id": cfg["music"]["model_id"],
+        "force_instrumental": not vocal,
+    }
+    headers = {"xi-api-key": env("ELEVENLABS_API_KEY"), "Content-Type": "application/json"}
+    params = {"output_format": cfg["music"].get("output_format", "mp3_44100_192")}
+    try:
+        r = request("POST", URL, params=params, headers=headers, json=body, timeout=600, attempts=3)
+    except APIError as e:
+        if e.status in (400, 403, 422):
+            # Most likely the plan doesn't allow that output format or model; fall back to defaults.
+            print(f"[music] retrying with default format/model after: {e}")
+            body["model_id"] = "music_v2"
+            r = request("POST", URL, headers=headers, json=body, timeout=600, attempts=2)
+        else:
+            raise
+    if not r.content or len(r.content) < 10_000:
+        raise RuntimeError("ElevenLabs returned an empty/too-small audio file")
+    out.write_bytes(r.content)
+    return out
+
+
+def _fake(seconds: int, out: Path) -> Path:
+    """Dry run: synthesize a soft chord + noise bed so the rest of the pipeline runs for real."""
+    subprocess.run([
+        "ffmpeg", "-y", "-loglevel", "error",
+        "-f", "lavfi", "-i", f"sine=frequency=220:duration={seconds}",
+        "-f", "lavfi", "-i", f"sine=frequency=277:duration={seconds}",
+        "-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.05:duration={seconds}",
+        "-filter_complex", "[0][1][2]amix=inputs=3,tremolo=f=1.2:d=0.4,volume=0.6",
+        "-b:a", "192k", str(out)], check=True)
+    return out
