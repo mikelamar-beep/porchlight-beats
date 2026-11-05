@@ -1,0 +1,56 @@
+# Porchlight Beats — automation settings
+# Edit this file on GitHub (pencil icon) to change behavior. No code changes needed.
+
+artist: "Porchlight Beats"
+timezone: "America/New_York"
+
+schedule:
+  daily_hour: 9            # local hour the daily track is generated and posted to Slack
+  vocal_weekdays: [4]      # 0=Mon ... 6=Sun. Friday gets soft vocals; other days instrumental
+  weekly_weekday: 6        # Sunday: weekly mix + Spotify EP kit
+  track_seconds: [150, 210]  # random length range per track
+
+music:                      # ElevenLabs Eleven Music (official API)
+  model_id: "music_v2_5"
+  output_format: "mp3_44100_192"
+  monthly_minutes_budget: 125   # Creator plan ≈134 min; keep a little headroom
+  base_style: >
+    lofi hip hop, chillhop, warm dusty vinyl crackle, mellow jazzy Rhodes chords,
+    soft boom-bap drums with swing, deep warm bass, relaxed 70-85 BPM,
+    cozy Southern evening feel, subtle nature ambience, clean mix, no harsh highs
+
+art:                        # OpenAI Images API
+  model: "gpt-image-2"
+  fallback_model: "gpt-image-1"
+  size: "1536x1024"
+  quality: "medium"
+  base_style: >
+    cozy hand-painted anime-style illustration, a wooden Southern front porch at dusk
+    in the North Georgia mountains, warm string lights, rocking chair, glowing fireflies,
+    soft purple-orange sky, lush trees, peaceful and nostalgic, lofi aesthetic,
+    rich detail, no text, no letters, no logos, no people facing camera
+
+concept:                    # Claude writes titles, prompts, descriptions, lyrics
+  model: "claude-sonnet-5-5"
+
+youtube:
+  # manual = after you approve, Slack gets the finished MP4 + copy/paste title & description
+  #          (use this until Google approves your API audit — see SETUP.md step 7)
+  # api    = after you approve, it uploads and publishes to YouTube automatically
+  mode: "manual"
+  privacy: "public"
+  category_id: "10"         # Music
+  tags: ["lofi", "lofi hip hop", "chillhop", "study music", "relaxing music",
+         "focus music", "chill beats", "porchlight beats"]
+  disclosure: "Music and artwork created with AI tools and hand-picked by Porchlight Beats."
+
+weekly:
+  min_tracks: 3             # need at least this many approved tracks for a mix/EP
+  crossfade_seconds: 4
+  ep_name_template: "Porch Sessions, Vol. {n}"
+  mix_title_template: "Porch Sessions Vol. {n} 🌙 lofi beats to relax & study to"
+
+slack:
+  approve: ["white_check_mark", "heavy_check_mark", "ballot_box_with_check", "+1"]
+  skip: ["x", "no_entry_sign", "-1"]
+  reroll: ["repeat", "arrows_counterclockwise", "recycle"]
