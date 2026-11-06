@@ -37,7 +37,12 @@ def daily(cfg: dict) -> None:
     if any(t["date"] == today for t in state["tracks"]) and not forced:
         print(f"[daily] track for {today} already exists")
     else:
-        create_track(cfg, state, n.date())
+        # A forced re-make replaces today's earlier version(s) and needs a fresh asset tag.
+        same_day = [t for t in state["tracks"] if t["date"] == today]
+        for t in same_day:
+            if t["status"] in ("pending", "approved"):
+                t["status"] = "replaced"
+        create_track(cfg, state, n.date(), len(same_day))
         st.save(state)
     if n.weekday() == cfg["schedule"]["weekly_weekday"]:
         weekly(cfg, state, n.date())
