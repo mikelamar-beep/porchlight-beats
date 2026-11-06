@@ -26,12 +26,39 @@
       "attempt": 0,
       "created_at": "2026-11-05T18:31:24.336287Z",
       "approved_at": "2026-11-05T18:56:23.902003Z"
+    },
+    {
+      "id": "2026-11-06",
+      "kind": "track",
+      "date": "2026-11-06",
+      "status": "pending",
+      "title": "Last Light on the Rail",
+      "concept": {
+        "title": "Last Light on the Rail",
+        "music_prompt": "A slow 74 BPM lofi groove with dusty vinyl crackle, a warm detuned electric piano playing soft seventh chords, mellow upright bass, brushed lazy drums and a faint shaker. Airy, intimate, close-mic'd female vocals with gentle breathy harmonies float over the top, while distant crickets and a light wind chime sit low in the mix for a calm, nostalgic late-fall feel.",
+        "art_scene": "A weathered wooden porch in late fall at dusk, golden string lights glowing against deep blue mountain haze, a rocking chair with a folded plaid blanket, a mason jar of sweet tea on the rail, scattered amber leaves across the boards, and a few last fireflies drifting near the steps.",
+        "description": "Pull the blanket up and settle into the rocking chair, because the last light of the day is fading over the North Georgia ridges. Let this soft, hushed track keep you company while you study, unwind, or simply watch the evening turn blue. Stay as long as you like, the porch light is always on.",
+        "tags": [
+          "late fall lofi",
+          "cozy vocal lofi",
+          "november evening",
+          "mountain porch",
+          "soft chill beats"
+        ],
+        "lyrics": "[Verse]\nThe sun slips down behind the ridge\nAnd the porch boards hold the day's last gold\nA jar of tea sweats on the rail\nAnd the quiet starts to unfold\n\n[Chorus]\nStay a little while, let the evening breathe\nLight a little glow in the leaves\nNothing here is hurried, nothing here is loud\nJust the crickets and the dusk and me\n\n[Verse]\nThe blanket smells like cedar smoke\nAnd the rocking chair keeps its slow time\nOne last firefly drifts on by\nLike a thought I'm glad is mine\n\n[Chorus]\nStay a little while, let the evening breathe\nLight a little glow in the leaves\nNothing here is hurried, nothing here is loud\nJust the crickets and the dusk and me"
+      },
+      "seconds": 238.0,
+      "vocal": true,
+      "tag": "track-2026-11-06",
+      "slack_ts": "1793974660.780619",
+      "attempt": 0,
+      "created_at": "2026-11-06T14:17:42.543858Z"
     }
   ],
   "mixes": [],
   "eps": [],
   "ledger": {
-    "2026-11": 178
+    "2026-11": 416
   },
   "counters": {
     "weekly": 0
