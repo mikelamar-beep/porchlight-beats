@@ -54,12 +54,38 @@
       "attempt": 0,
       "created_at": "2026-11-06T14:17:42.543858Z",
       "approved_at": "2026-11-06T17:15:04.569251Z"
+    },
+    {
+      "id": "2026-11-07",
+      "kind": "track",
+      "date": "2026-11-07",
+      "status": "pending",
+      "title": "Frost on the Banister",
+      "concept": {
+        "title": "Frost on the Banister",
+        "music_prompt": "A mellow lofi hip hop instrumental at 76 BPM built on a warm, slightly detuned Rhodes-style electric piano playing slow seventh-chord progressions, with a soft dusty boom-bap drum groove, rounded sub bass, and a gentle nylon-string guitar answering in sparse phrases. Light vinyl crackle, faint cricket-like shimmer, and a hushed tape-saturated texture give it a cozy, nostalgic late-fall feel. Strictly instrumental, no vocals.",
+        "art_scene": "A late-fall dusk on the North Georgia porch with a thin layer of frost glittering on the wooden banister, string lights glowing amber, a wool blanket draped over the empty rocking chair, a steaming mug of sweet tea beside fallen red and gold leaves, and a few lingering fireflies drifting against the blue mountain ridgeline.",
+        "description": "Pull a blanket around your shoulders and settle onto the porch as the first frost of the season sparkles in the string lights. This one is for quiet study sessions, slow Saturday evenings, and anyone who needs a gentle place to rest their mind. Stay as long as you like, the light is on.",
+        "tags": [
+          "late fall lofi",
+          "frosty evening beats",
+          "cozy study music",
+          "mountain porch ambience",
+          "slow saturday chill"
+        ]
+      },
+      "seconds": 238.0,
+      "vocal": false,
+      "tag": "track-2026-11-07",
+      "slack_ts": "1794062269.407059",
+      "attempt": 0,
+      "created_at": "2026-11-07T14:37:52.014097Z"
     }
   ],
   "mixes": [],
   "eps": [],
   "ledger": {
-    "2026-11": 416
+    "2026-11": 654
   },
   "counters": {
     "weekly": 0
