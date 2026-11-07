@@ -59,7 +59,7 @@
       "id": "2026-11-07",
       "kind": "track",
       "date": "2026-11-07",
-      "status": "pending",
+      "status": "approved",
       "title": "Frost on the Banister",
       "concept": {
         "title": "Frost on the Banister",
@@ -79,7 +79,8 @@
       "tag": "track-2026-11-07",
       "slack_ts": "1794062269.407059",
       "attempt": 0,
-      "created_at": "2026-11-07T14:37:52.014097Z"
+      "created_at": "2026-11-07T14:37:52.014097Z",
+      "approved_at": "2026-11-07T15:59:14.380552Z"
     }
   ],
   "mixes": [],
