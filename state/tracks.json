@@ -144,7 +144,7 @@
       "id": "2026-11-10",
       "kind": "track",
       "date": "2026-11-10",
-      "status": "pending",
+      "status": "approved",
       "title": "Porch Swing Lullaby",
       "concept": {
         "title": "Porch Swing Lullaby",
@@ -164,7 +164,8 @@
       "tag": "track-2026-11-10",
       "slack_ts": "1794320085.287099",
       "attempt": 0,
-      "created_at": "2026-11-10T14:14:47.791274Z"
+      "created_at": "2026-11-10T14:14:47.791274Z",
+      "approved_at": "2026-11-10T15:12:17.979499Z"
     }
   ],
   "mixes": [
