@@ -78,6 +78,97 @@ def preview(cfg: dict, hymn_id: str | None, seconds: int) -> None:
     print(info)
 
 
+VOICE_PROMPTS = {
+    "female": "A cappella solo female vocalist with a soft, warm, breathy voice, singing a slow, gentle, "
+              "wordless hymn-like melody on 'ooh', intimate close-mic dry studio recording. Voice only: "
+              "no instruments, no backing vocals, no harmonies, no reverb, no effects.",
+    "male": "A cappella solo male vocalist with a warm, gentle baritone voice, singing a slow, wordless "
+            "hymn-like melody on 'ooh', intimate close-mic dry studio recording. Voice only: no instruments, "
+            "no backing vocals, no harmonies, no reverb, no effects.",
+}
+
+
+def make_voices(cfg: dict, force: bool = False) -> list:
+    """Creates the channel's two singer 'timbre prompts' with Eleven Music (once), keeping the
+    10 most clearly sung seconds of each. Every hymn vocal is sung in these voices."""
+    import subprocess
+
+    import librosa
+    import numpy as np
+
+    from . import music, vocals
+    from .config import dry_run
+    from .music import request
+    made = []
+    vocals.VOICE_DIR.mkdir(parents=True, exist_ok=True)
+    for name, prompt in VOICE_PROMPTS.items():
+        mp3 = vocals.VOICE_DIR / vocals.VOICES[name]["file"]
+        if mp3.exists() and not force:
+            continue
+        raw = mp3.with_name(f"{name}-raw.mp3")
+        if dry_run():
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            f"sine=f={220 if name == 'female' else 130}:d=24", str(raw)], check=True)
+            r = None
+        else:
+            r = request("POST", music.URL, params={"output_format": "mp3_44100_192"},
+                    headers={"xi-api-key": env("ELEVENLABS_API_KEY"), "Content-Type": "application/json"},
+                    json={"prompt": prompt, "music_length_ms": 24000, "model_id": cfg["music"]["model_id"]},
+                    timeout=600, attempts=3)
+        if r is not None:
+            raw.write_bytes(r.content)
+        state = st.load()
+        st.add_usage(state, pipeline.now(cfg).strftime("%Y-%m"), 24)
+        st.save(state)
+        y, sr = librosa.load(str(raw), sr=16000, mono=True)
+        f0, voiced, _ = librosa.pyin(y, fmin=70, fmax=1000, sr=sr, frame_length=1024, hop_length=320)
+        win = int(10 * sr / 320)
+        score = np.convolve(voiced.astype(float), np.ones(win), "valid")
+        start = float(np.argmax(score) * 320 / sr) if len(score) else 0.0
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{start:.2f}", "-t", "10", "-i", str(raw),
+                        "-af", "afade=t=in:d=0.05,afade=t=out:st=9.8:d=0.2", "-b:a", "192k", str(mp3)], check=True)
+        raw.unlink()
+        for old in (mp3.with_suffix(".wav"), mp3.with_suffix(".json")):
+            old.unlink(missing_ok=True)
+        made.append(mp3)
+    return made
+
+
+def vocal_test(cfg: dict) -> None:
+    """Three short sung demos posted to Slack: female solo, male solo, 4-part choir."""
+    import time
+    import random
+    import tempfile
+    from pathlib import Path
+
+    from . import hymn, music, vocals
+    made = make_voices(cfg)
+    ts = slack.post("🎤 *Sung hymn test* — three short demos are on the way (each takes a while to sing on "
+                    "GitHub's computers). Pass 1 is instrumental, then the verse is sung.")
+    for f in made:
+        slack.upload(f, ts, title=f"voice: {f.stem}.mp3")
+    demos = [("amazing_grace", "female", 120), ("it_is_well_with_my_soul", "male", 150), ("silent_night", "choir", 110)]
+    for hid, mode, secs in demos:
+        h = hymn.by_id(hid)
+        t0 = time.time()
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            bpm = random.randint(72, 78)
+            drums = music.generate_drums(cfg, bpm, "soft brushed snare, warm muted kick, gentle shaker", secs,
+                                         tmp / "drums.mp3")
+            state = st.load()
+            st.add_usage(state, pipeline.now(cfg).strftime("%Y-%m"), secs)
+            st.save(state)
+            out = tmp / f"{hid}-{mode}.mp3"
+            info = hymn.render_track(h, drums, bpm, out, seed=7, vocal_mode=mode)
+            mins = (time.time() - t0) / 60
+            who = {"female": "soft female voice", "male": "warm male voice", "choir": "4-part choir"}[mode]
+            slack.upload(out, ts, title=f"{h['title']} — sung ({who}).mp3")
+            slack.post(f"↑ *{h['title']}*, verse 1 sung by the {who}, starts at "
+                       f"{info['pass_starts'][info['sung'][0]['pass']]:.0f}s · rendered in {mins:.0f} min", ts)
+        print(hid, mode, info, f"{mins:.1f} min")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "daily"
     cfg = load_config()
@@ -92,6 +183,10 @@ def main() -> None:
             st.save(state)
         elif cmd == "selftest":
             selftest(cfg)
+        elif cmd == "voices":
+            print(make_voices(cfg, force="--force" in sys.argv))
+        elif cmd == "vocaltest":
+            vocal_test(cfg)
         elif cmd == "preview":
             hid = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] not in ("", "random") else None
             secs = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else 120

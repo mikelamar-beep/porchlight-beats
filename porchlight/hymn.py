@@ -103,9 +103,22 @@ def _merge_repeats(notes: list[tuple[float, float, int]], max_len: float = 8.0) 
     return [(a, b, int(c)) for a, b, c in out]
 
 
-def arrange(h: dict, passes: int, seed: int) -> tuple[list[dict], float, float]:
+def register_shift(h: dict) -> int:
+    """Octave shift that keeps the melody in a sweet Rhodes register."""
+    lo, hi = h["range"]
+    shift = 0
+    while hi + shift > 81:
+        shift -= 12
+    while lo + shift < 57:
+        shift += 12
+    return shift
+
+
+def arrange(h: dict, passes: int, seed: int, sung: set[int] | None = None) -> tuple[list[dict], float, float]:
     """Returns (events in beats, total beats, beats per pass). Pass plan:
-    1 Rhodes melody · 2 Rhodes + bell an octave up · 3 guitar breakdown · 4+ Rhodes again (last one sparse)."""
+    1 Rhodes melody · 2 Rhodes + bell an octave up · 3 guitar breakdown · 4+ Rhodes again (last one sparse).
+    Passes in `sung` keep the keys soft under the singer (no bell, no guitar lead)."""
+    sung = sung or set()
     rng = random.Random(seed)
     f, tbar, pick_beats = _mapper(h)
     pick_beats = -pick_beats  # pickup length in target beats
@@ -126,13 +139,7 @@ def arrange(h: dict, passes: int, seed: int) -> tuple[list[dict], float, float]:
     inner = _merge_repeats(mapped(v["alto"])) + _merge_repeats(mapped(v["tenor"]))
     bas = _merge_repeats(mapped(v["bass"]))
 
-    # keep melody in a sweet Rhodes register
-    lo, hi = h["range"]
-    shift = 0
-    while hi + shift > 81:
-        shift -= 12
-    while lo + shift < 57:
-        shift += 12
+    shift = register_shift(h)
 
     def swing(b):  # lofi swing on off-beat eighths
         frac = b - np.floor(b)
@@ -153,9 +160,11 @@ def arrange(h: dict, passes: int, seed: int) -> tuple[list[dict], float, float]:
     for k in range(passes):
         base = intro + k * pass_len
         last = k == passes - 1
-        breakdown = passes >= 3 and k == passes // 2 and not last
+        breakdown = passes >= 3 and k == passes // 2 and not last and k not in sung
         for s, d, p in sop:
-            if breakdown:
+            if k in sung:
+                add(base + s, d, p + shift, "rhodes", 0.45, pan=0.1, gain=0.45)
+            elif breakdown:
                 add(base + s, d, p + shift, "pluck", 0.8, pan=0.15, gain=1.1)
             else:
                 add(base + s, d, p + shift, "rhodes", 0.8 if not last else 0.66, pan=0.1, gain=1.25)
@@ -233,8 +242,58 @@ def write_audio(L: np.ndarray, R: np.ndarray, out: Path) -> Path:
     return out
 
 
+def plan_vocals(h: dict, passes: int, mode: str) -> dict[int, list[tuple[str, str, int]]]:
+    """Which passes get sung, by whom, and which verse. mode: none | solo | duet | choir | mix.
+    'mix' (the default): verse 1 soft female, verse 2 warm male, a final choir verse on longer tracks.
+    Pass 0 stays instrumental so the tune is heard first."""
+    verses = len(h.get("sung") or [])
+    if mode == "none" or verses == 0 or passes < 2:
+        return {}
+    plan: dict[int, list[tuple[str, str, int]]] = {}
+    slots = [k for k in range(1, passes) if not (passes >= 4 and k == passes // 2)]  # keep the breakdown
+    if mode == "choir":
+        return {slots[0]: [("soprano", "female", 0), ("alto", "female", 0), ("tenor", "male", 0), ("bass", "male", 0)]}
+    order = {"mix": [("female", 0), ("male", 1)], "duet": [("female", 0), ("male", 1)],
+             "male": [("male", 0)]}.get(mode, [("female", 0)])
+    for slot, (voice, v) in zip(slots, order):
+        plan[slot] = [("soprano", voice, min(v, verses - 1))]
+    if mode == "mix" and len(slots) >= 3 and verses >= 3:
+        plan[slots[-1]] = [("soprano", "female", 2), ("alto", "female", 2), ("tenor", "male", 2), ("bass", "male", 2)]
+    return plan
+
+
+def _sung_notes(h: dict, part: str, verse: int, base: float, conv, transpose: int) -> list[dict]:
+    """The notes of one SATB part for one pass, with the words from the soprano line, in seconds."""
+    from . import vocals
+
+    f, _, _ = _mapper(h)
+    sop = h["voices"]["soprano"]
+    words = vocals.words_on_notes(h["sung"][verse])
+    ends = [bool(x and x.rstrip().endswith((",", ";", ".", "!", "?", ":"))) for x in h["sung"][verse]]
+    onset = {round(o, 3): i for i, (o, _, _) in enumerate(sop)}
+    notes = []
+    last_word = ""
+    for o, d, p in h["voices"][part]:
+        if part == "soprano":
+            i = next((j for j, (oo, _, _) in enumerate(sop) if abs(oo - o) < 1e-3), None)
+        else:
+            i = onset.get(round(o, 3))
+        if i is not None and i < len(words):
+            word, typ = words[i]
+        else:  # inner voice moves while the melody holds: keep singing the current word
+            word, typ = last_word, 3
+        if not word:
+            continue
+        last_word = word
+        a, b = f(o), f(o + d)
+        t0, t1 = float(conv(base + a)), float(conv(base + b))
+        notes.append({"t": t0, "dur": max(0.08, t1 - t0 - 0.03), "midi": p + transpose, "word": word, "type": typ,
+                      "phrase_end": bool(i is not None and i < len(ends) and ends[i])})
+    return notes
+
+
 def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: int,
-                 drum_level: float = 0.55) -> dict:
+                 drum_level: float = 0.55, vocal_mode: str = "none") -> dict:
     """Builds the finished song from the drum bed. Returns facts for the Slack/YouTube copy."""
     drums = load_audio(drums_path)
     perc, beats = beat_grid(drums, bpm_hint)
@@ -253,7 +312,8 @@ def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: in
     f, tbar, f0 = _mapper(h)
     fixed = 2 * tbar + tbar + 2
     passes = int(max(2, min(8, (avail_beats - fixed) // pass_len)))
-    ev, total_beats, _ = arrange(h, passes, seed)
+    plan = plan_vocals(h, passes, vocal_mode)
+    ev, total_beats, _ = arrange(h, passes, seed, sung=set(plan))
     events = []
     for e in ev:
         t0 = float(conv(e["b"]))
@@ -273,6 +333,35 @@ def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: in
     i0 = int(fade_start * synth.SR)
     if i0 < n:
         d[i0:] *= np.linspace(1, 0, n - i0) ** 2
+    sung_by = []
+    if plan:
+        from . import vocals
+        vL, vR = np.zeros(n), np.zeros(n)
+        shift = register_shift(h)
+        pans = {"soprano": 0.0, "alto": -0.35, "tenor": 0.35, "bass": 0.0}
+        for k, parts in sorted(plan.items()):
+            base = 2 * tbar + k * pass_len
+            choir = len(parts) > 1
+            for part, voice, verse in parts:
+                tr = shift + (vocals.VOICES[voice]["octave"] if part == "soprano" else 0)
+                if part in ("tenor", "bass"):
+                    tr = shift  # written at sounding pitch; keep with the arrangement
+                notes = _sung_notes(h, part, verse, base, conv, tr)
+                y = vocals.to_mix_rate(vocals.sing(notes, voice, length), synth.SR)[:n]
+                y = np.pad(y, (0, n - len(y)))
+                g = (0.55 if part == "soprano" else 0.4) if choir else 1.0
+                pan = pans[part] if choir else 0.0
+                vL += y * g * np.sqrt((1 - pan) / 2)
+                vR += y * g * np.sqrt((1 + pan) / 2)
+            sung_by.append({"pass": k, "verse": parts[0][2] + 1,
+                            "voice": "choir" if choir else parts[0][1]})
+        vL, vR = synth.vocal_bus(vL, vR, seed)
+        music_rms = np.sqrt(np.mean(L ** 2 + R ** 2)) + 1e-9
+        active = (np.abs(vL) + np.abs(vR)) > 1e-4
+        voc_rms = np.sqrt(np.mean(vL[active] ** 2 + vR[active] ** 2)) if np.any(active) else 1.0
+        scale = 1.15 * music_rms / (voc_rms + 1e-9)
+        L = L + vL * scale
+        R = R + vR * scale
     music_peak = max(np.max(np.abs(L)), np.max(np.abs(R)), 1e-9)
     drum_peak = max(np.max(np.abs(d)), 1e-9)
     d *= drum_level * music_peak / drum_peak
@@ -288,4 +377,5 @@ def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: in
     R[-tail:] *= np.linspace(1, 0, tail)
     write_audio(L, R, out)
     return {"passes": passes, "bpm": round(60.0 / period, 1), "seconds": round(n / synth.SR, 1),
-            "melody_start": round(float(conv(2 * tbar + f0)), 2)}
+            "melody_start": round(float(conv(2 * tbar + f0)), 2), "sung": sung_by,
+            "pass_starts": [round(float(conv(2 * tbar + k * pass_len + f0)), 2) for k in range(passes)]}

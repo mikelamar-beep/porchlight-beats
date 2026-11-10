@@ -1,0 +1,98 @@
+name: Sung hymn test
+
+# Three short sung demos (female, male, choir) posted to Slack. Creates the two channel voices on
+# first run and commits them to assets/voices/. Uses ~7 minutes of the ElevenLabs music budget.
+on:
+  workflow_dispatch:
+    inputs:
+      new_voices:
+        description: "Re-create the two singer voices"
+        type: boolean
+        default: false
+
+concurrency:
+  group: porchlight
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      SOULX_DIR: ${{ github.workspace }}/../SoulX-Singer
+      HF_HOME: ${{ github.workspace }}/../hf-cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg (fast cached static build)
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+          github-token: ${{ github.token }}
+      - name: Fallback ffmpeg install (only if the fast one failed)
+        if: steps.ffmpeg.outcome != 'success'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Fonts and Python packages
+        timeout-minutes: 10
+        run: |
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
+            timeout 120 sudo apt-get install -y -qq fonts-dejavu-core > /dev/null 2>&1 || echo "font install skipped (titles will be omitted)"
+          fi
+          pip install -q -r requirements-vocals.txt -r requirements.txt
+          python -c "import nltk; nltk.download('averaged_perceptron_tagger_eng', quiet=True); nltk.download('cmudict', quiet=True)"
+          ffmpeg -version | head -1
+      - name: SoulX-Singer code (pinned)
+        run: |
+          git clone -q https://github.com/Soul-AILab/SoulX-Singer "$SOULX_DIR"
+          git -C "$SOULX_DIR" checkout -q 81aeb3ae772c70093c3de74dc23c92d983801ae4
+      - name: Model cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}/../SoulX-Singer/pretrained_models
+            ${{ github.workspace }}/../hf-cache
+          key: soulx-singer-v1
+      - name: Download the singing model (first run only)
+        timeout-minutes: 30
+        run: |
+          if [ ! -f "$SOULX_DIR/pretrained_models/SoulX-Singer/model.pt" ]; then
+            hf download Soul-AILab/SoulX-Singer model.pt --local-dir "$SOULX_DIR/pretrained_models/SoulX-Singer" \
+              || huggingface-cli download Soul-AILab/SoulX-Singer model.pt --local-dir "$SOULX_DIR/pretrained_models/SoulX-Singer"
+          fi
+          python -c "from transformers import WhisperModel, WhisperFeatureExtractor as F; F.from_pretrained('openai/whisper-base'); WhisperModel.from_pretrained('openai/whisper-base')"
+          ls -la "$SOULX_DIR/pretrained_models/SoulX-Singer"
+      - name: New voices
+        if: inputs.new_voices
+        run: python -m porchlight voices --force
+      - name: Sing the demos
+        run: python -m porchlight vocaltest
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "porchlight-bot"
+          git config user.email "porchlight-bot@users.noreply.github.com"
+          git add state/ assets/voices/*.mp3 2>/dev/null || git add state/
+          if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+          git commit -m "state: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

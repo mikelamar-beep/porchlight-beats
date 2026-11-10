@@ -173,3 +173,31 @@ def drum_kit(bpm: float, seconds: float, seed: int = 0, swing: float = 0.58) -> 
             off = (h // 2) * beat + (swing * beat if h % 2 else 0)
             place(H, t0 + off, 0.8 if h % 2 == 0 else 0.5)
     return out * 0.6
+
+
+def vocal_bus(L: np.ndarray, R: np.ndarray, seed: int = 1) -> tuple[np.ndarray, np.ndarray]:
+    """Clean-ish lofi vocal: low cut, soft presence, gentle compression, a touch of room and a slap echo."""
+    rng = np.random.default_rng(seed)
+    hb, ha = signal.butter(2, 110 / (SR / 2), "high")
+    lb, la = signal.butter(2, 9000 / (SR / 2), "low")
+    outs = []
+    for ch in (L, R):
+        ch = signal.lfilter(lb, la, signal.lfilter(hb, ha, ch))
+        peak = np.max(np.abs(ch)) + 1e-9
+        ch = np.tanh(ch / peak * 1.6) * peak / 1.6
+        outs.append(ch)
+    L, R = outs
+    n = len(L)
+    ir_n = int(1.4 * SR)
+    ir_t = np.arange(ir_n) / SR
+    res = []
+    for ch, d in ((L, 0.21), (R, 0.23)):
+        ir = rng.standard_normal(ir_n) * np.exp(-ir_t / 0.38)
+        ir = signal.lfilter(*signal.butter(1, 4000 / (SR / 2), "low"), ir)
+        ir /= np.sqrt(np.sum(ir ** 2))
+        wet = signal.fftconvolve(ch, ir)[:n] * 0.22
+        k = int(d * SR)
+        echo = np.zeros(n)
+        echo[k:] = ch[:-k] * 0.12
+        res.append(ch + wet + echo)
+    return res[0], res[1]

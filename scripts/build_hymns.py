@@ -94,11 +94,13 @@ def credits(lines: list[str]) -> tuple[str, list[int], bool]:
     return c, years, released
 
 
-def split_voices(lines: list[str]) -> tuple[list[str], dict[str, list[str]], list[str]]:
-    header, voices, verse1 = [], {}, []
+def split_voices(lines: list[str]) -> tuple[list[str], dict[str, list[str]], list[str], list[list[str]]]:
+    header, voices, verse1, groups = [], {}, [], []
     cur, inbody, want_lyric = None, False, False
     for ln in lines:
         if ln.startswith("w:"):
+            if cur == "S1V1" and groups:
+                groups[-1].append(ln[2:].strip())
             if want_lyric:
                 verse1.append(ln[2:].strip())
                 want_lyric = False
@@ -117,6 +119,8 @@ def split_voices(lines: list[str]) -> tuple[list[str], dict[str, list[str]], lis
             cur = mm.group(1)
             voices.setdefault(cur, []).append(mm.group(2))
             want_lyric = cur == "S1V1"
+            if cur == "S1V1":
+                groups.append([])
             continue
         if ln.startswith("V:"):
             cur = ln[2:].split()[0]
@@ -127,7 +131,41 @@ def split_voices(lines: list[str]) -> tuple[list[str], dict[str, list[str]], lis
             continue
         if cur and ln.strip():
             voices[cur].append(ln)
-    return header, voices, verse1
+    return header, voices, verse1, groups
+
+
+def _tokens(wl: str) -> list[str]:
+    wl = re.sub(r"^\s*\d+\.\s*~?", "", wl)
+    wl = wl.replace("\\-", "\u2011")
+    out = []
+    for tok in wl.split():
+        if tok == "|":
+            continue
+        # "A-maz-ing" written without spaces still means three syllables
+        held = len(tok) - len(tok.rstrip("_"))  # "cious_" = syllable, then held over the next note
+        tok = tok.rstrip("_")
+        parts = re.findall(r"[^-]+-|[^-]+$|-", tok) if tok else []
+        out.extend(p for p in parts if p)
+        out.extend(["_"] * held)
+    return out
+
+
+def aligned_verses(groups: list[list[str]], n_notes: int) -> list[list[str | None]]:
+    """Per verse, one entry per soprano note: the syllable sung there ('-' suffix = word continues),
+    or None where the previous syllable is held (ABC '*' or '_')."""
+    n_verses = max((len(g) for g in groups), default=0)
+    verses = []
+    for k in range(n_verses):
+        toks = []
+        for g in groups:
+            if not g:
+                return verses
+            toks += _tokens(g[k] if k < len(g) else g[0])  # refrain lines are written once
+        out = [None if t in ("*", "_") else t.replace("~", " ").replace("_", "").replace("\\", "") for t in toks]
+        if len(out) != n_notes or not any(out):
+            break
+        verses.append(out)
+    return verses
 
 
 def lyric_text(wlines: list[str]) -> str:
@@ -166,11 +204,13 @@ def parse_voice(header: list[str], body_lines: list[str]):
     return m.converter.parse("\n".join(header) + "\n" + body, format="abc")
 
 
-def notes_of(s) -> list[list[float]]:
+def notes_of(s, top_only: bool = False) -> list[list[float]]:
     out = []
     flat = s.flatten().stripTies()
     for n in flat.notes:
         pitches = [p.midi for p in (n.pitches if n.isChord else [n.pitch])]
+        if top_only:  # a divided melody line: the top note is the tune
+            pitches = [max(pitches)]
         for p in pitches:
             out.append([round(float(n.offset), 4), round(float(n.quarterLength), 4), p])
     return out
@@ -193,7 +233,7 @@ def main(root: Path) -> None:
         if any(y > PD_CUTOFF for y in setting_years):
             skipped.append((d, f"dated after {PD_CUTOFF}: {[y for y in years if y > PD_CUTOFF]}"))
             continue
-        header, voices, verse1 = split_voices(lines)
+        header, voices, verse1, groups = split_voices(lines)
         meter = next((h[2:].strip() for h in header if h.startswith("M:")), "none")
         if meter not in ("4/4", "2/2", "2/4", "3/4", "6/8", "6/4", "C", "C|"):
             skipped.append((d, f"meter {meter}"))
@@ -203,7 +243,7 @@ def main(root: Path) -> None:
             skipped.append((d, f"voices {list(voices)}"))
             continue
         parsed = [parse_voice(header, voices[v]) for v in names]
-        parts = [notes_of(p) for p in parsed]
+        parts = [notes_of(p, top_only=(i == 0)) for i, p in enumerate(parsed)]
         total = max(max(o + q for o, q, _ in p) for p in parts)
         measures = parsed[0].recurse().getElementsByClass("Measure")
         bar = {"4/4": 4, "C": 4, "2/2": 4, "C|": 4, "2/4": 2, "3/4": 3, "6/8": 3, "6/4": 6}[meter]
@@ -211,6 +251,21 @@ def main(root: Path) -> None:
         pickup = first if 0 < first < bar else 0.0
         key = parsed[0].analyze("key")
         mel = [p for _, _, p in parts[0]]
+        raw = list(parsed[0].flatten().notes)  # lyrics align to every written note, tied ones included
+        starts = [not (n.tie is not None and n.tie.type in ("stop", "continue")) for n in raw]
+        verses = aligned_verses(groups, len(raw)) if sum(starts) == len(parts[0]) else []
+        verses = [[syl for syl, st in zip(v, starts) if st] for v in verses]
+        # refrain pickups ("It is well…") are often written only under verse 1; later verses show '*' there
+        for v in verses[1:]:
+            filling = False
+            for i, syl in enumerate(v):
+                if syl is None and verses[0][i] is not None:
+                    prev = next((x for x in reversed(v[:i]) if x), "")
+                    if filling or prev.rstrip().endswith((".", "!", "?", ";")):
+                        v[i] = verses[0][i]
+                        filling = True
+                        continue
+                filling = False
         hymns.append({
             "id": d.lower(), "title": title, "theme": theme, "season": season,
             "tune": (re.search(r"Music(?: and Setting)?:\s*'([^']+)'", credit) or [None, ""])[1],
@@ -219,8 +274,9 @@ def main(root: Path) -> None:
             "range": [min(mel), max(mel)],
             "voices": {"soprano": parts[0], "alto": parts[1], "tenor": parts[2], "bass": parts[3]},
             "verse1": lyric_text(verse1),
+            "sung": verses,
         })
-        print(f"ok   {title:42s} {meter:4s} pickup={pickup} beats={total} key={key}")
+        print(f"ok   {title:42s} {meter:4s} pickup={pickup} beats={total} key={key} sung_verses={len(verses)}")
     for d, why in skipped:
         print(f"skip {d}: {why}")
     out = Path(__file__).resolve().parent.parent / "porchlight" / "data" / "hymns.json"
