@@ -1,4 +1,4 @@
-"""CLI: python -m porchlight {daily|poll|weekly|selftest}"""
+"""CLI: python -m porchlight {daily|poll|weekly|selftest|preview [hymn_id] [seconds]}"""
 from __future__ import annotations
 
 import sys
@@ -51,6 +51,33 @@ def selftest(cfg: dict) -> None:
         sys.exit(1)
 
 
+def preview(cfg: dict, hymn_id: str | None, seconds: int) -> None:
+    """Make one hymn arrangement and post the MP3 to Slack. Nothing is published or added to the queue."""
+    import datetime as dt
+    import random
+    import tempfile
+    from pathlib import Path
+
+    from . import concept, hymn, music
+    state = st.load()
+    day = pipeline.now(cfg).date()
+    h = hymn.by_id(hymn_id) if hymn_id else hymn.pick(state, day, random.Random())
+    c = concept.make_hymn_concept(cfg, h, day)
+    bpm = random.randint(*cfg["schedule"].get("bpm", [72, 80]))
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        drums = music.generate_drums(cfg, bpm, c["drum_flavor"], seconds, tmp / "drums.mp3")
+        st.add_usage(state, day.strftime("%Y-%m"), seconds)
+        st.save(state)
+        info = hymn.render_track(h, drums, bpm, tmp / f"{h['id']}.mp3", seed=random.randint(0, 10**6))
+        ts = slack.post(f"🎧 *Preview:* {h['title']} as a lofi hymn · {info['bpm']:.0f} BPM · "
+                        f"{info['seconds']:.0f}s (not queued, nothing gets published)\n"
+                        f"_Drums: {c['drum_flavor']}_")
+        slack.upload(tmp / f"{h['id']}.mp3", ts, title=f"{h['title']} (preview).mp3")
+        slack.upload(drums, ts, title="drum groove only.mp3")
+    print(info)
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "daily"
     cfg = load_config()
@@ -65,6 +92,10 @@ def main() -> None:
             st.save(state)
         elif cmd == "selftest":
             selftest(cfg)
+        elif cmd == "preview":
+            hid = sys.argv[2] if len(sys.argv) > 2 and sys.argv[2] not in ("", "random") else None
+            secs = int(sys.argv[3]) if len(sys.argv) > 3 and sys.argv[3] else 120
+            preview(cfg, hid, secs)
         else:
             raise SystemExit(f"unknown command {cmd}")
     except SystemExit:

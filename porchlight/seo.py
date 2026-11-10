@@ -1,0 +1,158 @@
+"""YouTube titles, descriptions and tags for Porchlight Hymns, written for search.
+
+What people actually type: "<hymn> lofi", "<hymn> instrumental", "lofi hymns", "christian lofi",
+"hymns for sleep", "hymns for studying", "peaceful hymns", "prayer music". The hymn name goes first
+(that's the search term), the use case second, and the first two description lines repeat both,
+because that's what YouTube shows in search results.
+"""
+from __future__ import annotations
+
+import datetime as dt
+
+from . import video
+
+USES = {
+    "evening": "Sleep & Evening Prayer",
+    "peace": "Prayer, Rest & Peace",
+    "prayer": "Prayer & Quiet Time",
+    "trust": "Prayer, Study & Rest",
+    "grace": "Prayer, Study & Sleep",
+    "devotion": "Quiet Time & Devotion",
+    "worship": "Worship, Prayer & Study",
+    "joy": "Morning Devotion & Study",
+    "cross": "Reflection & Prayer",
+    "creation": "Morning Devotion & Study",
+    "thanks": "Thanksgiving & Prayer",
+    "heaven": "Rest & Reflection",
+    "childlike": "Sleep & Rest",
+    "christmas": "a Cozy Christmas",
+    "advent": "Advent & Christmas Prayer",
+}
+
+BASE_TAGS = ["lofi hymns", "christian lofi", "hymn instrumental", "lofi worship", "hymns for sleep",
+             "hymns for studying", "peaceful hymns", "prayer music", "bible study music",
+             "christian study music", "relaxing hymns", "porchlight hymns"]
+XMAS_TAGS = ["christmas lofi", "lofi christmas", "christmas hymns", "christmas carols instrumental"]
+
+
+def _cap(s: str, n: int) -> str:
+    return s if len(s) <= n else s[: n - 1].rstrip(" ,·&|-") + "…"
+
+
+def track_title(h: dict) -> str:
+    """e.g. 'Amazing Grace (Lofi Hymn) 🌙 Peaceful Christian Lofi for Prayer, Study & Sleep'"""
+    name = h["title"]
+    use = USES.get(h["theme"], "Prayer, Study & Sleep")
+    if h["theme"] in ("christmas", "advent"):
+        t = f"{name} (Lofi Christmas Hymn) 🎄 Peaceful Lofi for {use}"
+    else:
+        t = f"{name} (Lofi Hymn) 🌙 Peaceful Christian Lofi for {use}"
+    if len(t) > 100:
+        t = f"{name} (Lofi Hymn) 🌙 Christian Lofi for {use}"
+    return _cap(t, 100)
+
+
+def short_title(h: dict) -> str:
+    return _cap(f"{h['title']}, but it's a cozy lofi hymn 🌙 #shorts #lofihymns #christianlofi", 100)
+
+
+def _credit(h: dict) -> str:
+    c = h.get("credit", "")
+    return c.replace("  ", " ").strip()
+
+
+def track_description(cfg: dict, h: dict, blurb: str, real_len: float, plays: int) -> str:
+    use = USES.get(h["theme"], "prayer, study & sleep").lower()
+    lines = [
+        f"{h['title']} as a peaceful lofi hymn — soft Rhodes piano, warm bass and gentle beats for {use}.",
+        "A new public-domain hymn reimagined on the porch every day. 🕯️",
+        "",
+        blurb.strip(),
+        "",
+    ]
+    if plays > 1:
+        lines.append("⏱️ Chapters")
+        for i in range(plays):
+            start = 0 if i == 0 else i * (real_len - 6.0)
+            label = h["title"] if i == 0 else f"{h['title']} (play {i + 1})"
+            lines.append(f"{video.fmt_ts(start)} {label}")
+        lines.append("")
+    if h.get("verse1"):
+        lines += ["📖 Lyrics (verse 1, public domain)", h["verse1"], ""]
+    lines += [f"🎵 About the hymn: {_credit(h)}",
+              "",
+              f"🎧 {cfg['brand']} — lofi hymns for prayer, study and sleep. Subscribe for a new one every day.",
+              "",
+              cfg["youtube"]["disclosure"],
+              "",
+              "#lofihymns #christianlofi #hymns"]
+    return "\n".join(lines)[:4900]
+
+
+def short_description(cfg: dict, h: dict) -> str:
+    return (f"{h['title']} reimagined as a cozy lofi hymn. Full version on the channel 🌙\n\n"
+            f"{cfg['youtube']['disclosure']}\n\n#shorts #lofihymns #christianlofi #hymns")
+
+
+def track_tags(h: dict, extra: list[str]) -> list[str]:
+    name = h["title"].split(" (")[0].replace("!", "").replace(",", "")
+    tags = [name, f"{name} lofi", f"{name} instrumental", f"{name} hymn", f"{name} piano"]
+    tags += XMAS_TAGS if h["theme"] in ("christmas", "advent") else []
+    tags += BASE_TAGS + [t.lower() for t in extra]
+    out, total = [], 0
+    for t in dict.fromkeys(tags):  # YouTube allows ~500 characters of tags
+        if total + len(t) + 2 > 480:
+            break
+        out.append(t)
+        total += len(t) + 2
+    return out
+
+
+# ---------------------------------------------------------------- compilations
+
+COMPILATIONS = {
+    "sleep": {"title": "Lofi Hymns for Sleep 🌙 {dur} of Peaceful Christian Lofi to Rest & Pray",
+              "hook": "Peaceful lofi hymns to fall asleep to: soft Rhodes, warm bass and gentle beats.",
+              "scene": "the porch late at night, a single lantern glowing, rocking chair with a folded quilt, "
+                       "a sky full of stars and fireflies, deep blue and amber tones"},
+    "study": {"title": "Lofi Hymns for Study & Bible Reading 📖 {dur} of Christian Lofi for Focus",
+              "hook": "Calm lofi hymns for studying, Bible reading and focused work.",
+              "scene": "an old leather hymnal and a mug of coffee on a small table on the porch at golden hour, "
+                       "warm string lights, soft focus mountains"},
+    "sunday": {"title": "Sunday Morning Lofi Hymns ☀️ {dur} of Peaceful Christian Lofi for Quiet Time",
+               "hook": "Slow Sunday-morning lofi hymns for quiet time, prayer and a second cup of coffee.",
+               "scene": "the porch at sunrise, soft pink and gold sky over misty mountains, a distant white "
+                        "country church steeple, dew on the railing"},
+}
+
+
+def dur_label(seconds: float) -> str:
+    h = seconds / 3600
+    if h >= 1.9:
+        return f"{int(round(h))} Hours"
+    if h >= 0.95:
+        return "1 Hour"
+    return f"{int(round(seconds / 60))} Minutes"
+
+
+def compilation_title(theme: str, seconds: float, day: dt.date) -> str:
+    t = COMPILATIONS[theme]["title"].format(dur=dur_label(seconds))
+    if day.month == 12 and theme != "study":
+        t = t.replace("Lofi Hymns", "Christmas Lofi Hymns", 1)
+    return _cap(t, 100)
+
+
+def compilation_description(cfg: dict, theme: str, chapters: list[tuple[float, str]], n_hymns: int) -> str:
+    lines = [COMPILATIONS[theme]["hook"],
+             f"{n_hymns} public-domain hymns reimagined as lofi, back to back. 🕯️", "", "⏱️ Tracklist"]
+    lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
+    lines += ["", f"🎧 {cfg['brand']} — a new lofi hymn every day. Subscribe and stay a while.", "",
+              cfg["youtube"]["disclosure"], "", "#lofihymns #christianlofi #hymns"]
+    return "\n".join(lines)[:4900]
+
+
+def compilation_tags(theme: str) -> list[str]:
+    t = {"sleep": ["hymns for sleep", "sleep music christian", "1 hour hymns", "lofi sleep"],
+         "study": ["hymns for studying", "bible study music", "christian study music", "lofi study"],
+         "sunday": ["sunday morning hymns", "quiet time music", "morning devotion music", "lofi morning"]}[theme]
+    return list(dict.fromkeys(t + BASE_TAGS + ["lofi hymns mix", "hymn compilation", "1 hour lofi hymns"]))

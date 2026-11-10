@@ -1,14 +1,21 @@
 # Porchlight Beats — automation settings
 # Edit this file on GitHub (pencil icon) to change behavior. No code changes needed.
 
-artist: "Porchlight Beats"
+artist: "Porchlight Beats"          # artist name on Spotify/DistroKid (keep it the same forever)
+brand: "Porchlight Hymns"           # how the channel describes itself in titles/descriptions
+format: "hymns"                     # hymns = public-domain hymns arranged as lofi · lofi = original lofi beats
 timezone: "America/New_York"
 
 schedule:
   daily_hour: 9            # local hour the daily track is generated and posted to Slack
-  vocal_weekdays: [4]      # 0=Mon ... 6=Sun. Friday gets soft vocals; other days instrumental
-  weekly_weekday: 6        # Sunday: weekly mix + Spotify EP kit
-  track_seconds: [234, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
+  vocal_weekdays: [4]      # lofi format only: 0=Mon ... 6=Sun. Friday gets soft vocals
+  weekly_weekday: 6        # Sunday: Spotify EP kit (hymns) / weekly mix + kit (lofi)
+  compilations:            # hymns format: long compilation videos built from approved hymns (no extra music cost)
+    1: sleep               # Tuesday
+    3: study               # Thursday
+    6: sunday              # Sunday
+  bpm: [72, 80]            # hymn arrangement tempo range
+  track_seconds: [228, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
   video_plays: 3             # daily YouTube video plays the song 3× with crossfades (~12 min)
 
 music:                      # ElevenLabs Eleven Music (official API)
@@ -19,6 +26,11 @@ music:                      # ElevenLabs Eleven Music (official API)
     lofi hip hop, chillhop, warm mellow jazzy Rhodes chords,
     soft boom-bap drums with swing, deep warm bass, relaxed 70-85 BPM,
     cozy Southern evening feel, subtle nature ambience, clean hi-fi studio mix, crisp clear high end, no vinyl crackle, no tape hiss, no distortion, no clipping
+  drum_style: >              # hymns format: ElevenLabs only makes the drum groove; the hymn is played by our synths
+    Lofi hip hop drum groove only, 4/4 at a steady {bpm} BPM the whole way through:
+    dusty warm boom-bap kick and snare with a relaxed swing, soft closed hi-hats, light shaker,
+    warm room tone, clean hi-fi mix. Percussion only: no chords, no piano, no keys, no guitar,
+    no bass, no melody, no pads, no vocals, no vinyl crackle, no tape hiss, no distortion.
 
 art:                        # OpenAI Images API
   model: "gpt-image-2"
@@ -27,7 +39,7 @@ art:                        # OpenAI Images API
   quality: "high"           # sharper art (a few cents more per image)
   base_style: >
     cozy hand-painted anime-style illustration, a wooden Southern front porch at dusk
-    in the North Georgia mountains, warm string lights, rocking chair, glowing fireflies,
+    in the North Georgia mountains, warm string lights, rocking chair, glowing fireflies, quiet reverent mood,
     soft purple-orange sky, lush trees, peaceful and nostalgic, lofi aesthetic,
     rich detail, no text, no letters, no logos, no people facing camera
 
@@ -42,13 +54,24 @@ youtube:
   privacy: "public"
   category_id: "10"         # Music
   tags: ["lofi", "lofi hip hop", "chillhop", "study music", "relaxing music",
-         "focus music", "chill beats", "porchlight beats"]
-  disclosure: "Music and artwork created with AI tools and hand-picked by Porchlight Beats."
+         "focus music", "chill beats", "porchlight beats"]   # lofi format only; hymn tags come from seo.py
+  disclosure: >-
+    Hymn melodies and harmonies are in the public domain (via the Open Hymnal Project) and arranged by
+    Porchlight Beats. Drum grooves are made with AI (ElevenLabs) and artwork with AI tools; every track is hand-picked.
+
+shorts:                     # hymns format: a 45-second vertical Short with every approved hymn
+  enabled: true
+  seconds: 45
+
+compilations:
+  minutes: 60               # target length of each compilation video
+  min_tracks: 3             # approved hymns needed before compilations start
+  crossfade_seconds: 5
 
 weekly:
   min_tracks: 3             # need at least this many approved tracks for a mix/EP
   crossfade_seconds: 4
-  ep_name_template: "Porch Sessions, Vol. {n}"
+  ep_name_template: "Porch Hymns, Vol. {n}"     # hymns format (lofi format used "Porch Sessions, Vol. {n}")
   mix_title_template: "Porch Sessions Vol. {n} 🌙 lofi beats to relax & study to"
 
 slack:

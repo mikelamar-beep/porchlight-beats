@@ -23,7 +23,7 @@ permissions:
 jobs:
   daily:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -55,14 +55,14 @@ jobs:
           sudo apt-get update -qq -o Acquire::Retries=3
           sudo apt-get install -y -qq ffmpeg > /dev/null
       - name: Fonts and Python packages
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: |
           if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
             timeout 120 sudo apt-get install -y -qq fonts-dejavu-core > /dev/null 2>&1 || echo "font install skipped (titles will be omitted)"
           fi
           pip install -q -r requirements.txt
           ffmpeg -version | head -1
-      - name: Make today's track (and the weekly mix on Sundays)
+      - name: Make today's hymn (plus compilations Tue/Thu/Sun and the Spotify kit on Sundays)
         run: python -m porchlight daily
       - name: Save state
         if: always()

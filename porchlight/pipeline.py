@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import art, concept, music, slack, state as st, video, youtube
+from . import art, concept, hymn, music, seo, slack, state as st, video, youtube
 from .storage import get_storage
 
 
@@ -44,12 +44,27 @@ def daily(cfg: dict) -> None:
                 t["status"] = "replaced"
         create_track(cfg, state, n.date(), len(same_day))
         st.save(state)
-    if n.weekday() == cfg["schedule"]["weekly_weekday"]:
+    if is_hymns(cfg):
+        theme = {int(k): v for k, v in cfg["schedule"].get("compilations", {}).items()}.get(n.weekday())
+        if theme:
+            compilation(cfg, state, n.date(), theme)
+            st.save(state)
+        if n.weekday() == cfg["schedule"]["weekly_weekday"]:
+            hymn_ep(cfg, state, n.date())
+            st.save(state)
+    elif n.weekday() == cfg["schedule"]["weekly_weekday"]:
         weekly(cfg, state, n.date())
         st.save(state)
 
 
-def create_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) -> dict | None:
+def is_hymns(cfg: dict) -> bool:
+    return cfg.get("format", "lofi") == "hymns"
+
+
+def create_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
+                 hymn_id: str | None = None) -> dict | None:
+    if is_hymns(cfg):
+        return create_hymn_track(cfg, state, day, attempt, hymn_id)
     month = day.strftime("%Y-%m")
     lo, hi = cfg["schedule"]["track_seconds"]
     seconds = random.randint(lo, hi)
@@ -111,14 +126,20 @@ def poll(cfg: dict) -> None:
             slack.post("❌ Skipped — nothing will be posted.", item["slack_ts"])
         elif d == "reroll" and item["kind"] == "track":
             item["status"] = "replaced"
-            slack.post("🔁 Making a new version…", item["slack_ts"])
+            slack.post("🔁 Making a new version (same hymn, new groove and art)…" if item.get("hymn_id")
+                       else "🔁 Making a new version…", item["slack_ts"])
             st.save(state)
-            create_track(cfg, state, dt.date.fromisoformat(item["date"]), item.get("attempt", 0) + 1)
+            create_track(cfg, state, dt.date.fromisoformat(item["date"]), item.get("attempt", 0) + 1,
+                         hymn_id=item.get("hymn_id"))
         elif d == "reroll":
             slack.post("🔁 Re-rolls only work on daily tracks. React ✅ or ❌ on the mix.", item["slack_ts"])
             continue
+        elif item["kind"] == "track" and item.get("hymn_id"):
+            publish_hymn_track(cfg, item)
         elif item["kind"] == "track":
             publish_track(cfg, item)
+        elif item.get("comp"):
+            publish_compilation(cfg, item)
         else:
             publish_mix(cfg, item, state)
         st.save(state)
@@ -127,23 +148,41 @@ def poll(cfg: dict) -> None:
 def _footer(cfg: dict) -> str:
     y = cfg["youtube"]
     return (f"\n\n🎧 {cfg['artist']} — a new cozy lofi beat on the porch every day. Subscribe and stay a while."
-            f"\n\n{y['disclosure']}\n\n#lofi #chillhop #studymusic")
+            "\n\nMusic and artwork created with AI tools and hand-picked by Porchlight Beats.\n\n#lofi #chillhop #studymusic")
 
 
-def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: str, tags: list[str]) -> None:
+SLACK_MAX_BYTES = 900 * 1024 * 1024
+
+
+def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: str, tags: list[str],
+             short: dict | None = None) -> None:
     ts = item["slack_ts"]
     if cfg["youtube"].get("mode") == "api":
         vid = youtube.upload(cfg, mp4, title, desc, tags, thumb)
         item["youtube_id"] = vid
-        slack.post(f"✅ Live on YouTube: https://youtu.be/{vid}", ts)
+        msg = f"✅ Live on YouTube: https://youtu.be/{vid}"
+        if short:
+            sid = youtube.upload(cfg, short["mp4"], short["title"], short["desc"], short["tags"])
+            item["short_id"] = sid
+            msg += f"\n📱 Short: https://youtube.com/shorts/{sid}"
+        slack.post(msg, ts)
     else:
-        slack.upload(mp4, ts, title=f"{title}.mp4")
+        if mp4.stat().st_size > SLACK_MAX_BYTES:  # too big for Slack: park it in the GitHub release
+            get_storage().add(item["tag"], [mp4])
+            where = f"Too big for Slack, so download it here: {get_storage().url(item['tag'])}"
+        else:
+            slack.upload(mp4, ts, title=f"{title[:60]}.mp4")
+            where = "Save the MP4 above to your phone (tap it → ⋯ → Download / Save video)."
         slack.upload(thumb, ts, title="thumbnail.jpg")
-        slack.post("✅ Approved. Save the MP4 above to your phone (tap it → ⋯ → Download / Save video), "
-                   "upload it in the YouTube app, then paste:\n"
+        slack.post(f"✅ Approved. {where} Upload it in the YouTube app, then paste:\n"
                    f"*Title*\n```{title}```\n*Description*\n```{desc}```\n"
                    f"*Tags*\n```{', '.join(tags)}```\n"
                    "Turn on *Altered or synthetic content → Yes* in the upload settings.", ts)
+        if short:
+            slack.upload(short["mp4"], ts, title="short.mp4")
+            slack.post("📱 *YouTube Short* (vertical, 45 s): upload the clip above with the YouTube app's "
+                       "*Create → Upload a video* (it becomes a Short automatically), then paste:\n"
+                       f"*Title*\n```{short['title']}```\n*Description*\n```{short['desc']}```", ts)
     item["status"] = "approved"
     item["approved_at"] = dt.datetime.utcnow().isoformat() + "Z"
 
@@ -263,3 +302,202 @@ def weekly(cfg: dict, state: dict, day: dt.date) -> None:
         for t in ready:
             t["ep_id"] = f"ep-{n}"
     state["counters"]["weekly"] = n
+
+
+# ================================================================ Porchlight Hymns
+
+def create_hymn_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
+                      hymn_id: str | None = None) -> dict | None:
+    month = day.strftime("%Y-%m")
+    lo, hi = cfg["schedule"]["track_seconds"]
+    rng = random.Random(f"{day.isoformat()}-{attempt}")
+    seconds = rng.randint(lo, hi)
+    budget = cfg["music"]["monthly_minutes_budget"]
+    used = st.minutes_used(state, month)
+    if used + seconds / 60 > budget:
+        slack.post(f"⚠️ Monthly music budget reached ({used:.0f}/{budget} min). "
+                   f"No new hymn for {day:%b %d}. It resets next month — or raise "
+                   "`monthly_minutes_budget` in config.yaml if you upgrade your ElevenLabs plan.")
+        return None
+
+    h = hymn.by_id(hymn_id) if hymn_id else hymn.pick(state, day, rng)
+    c = concept.make_hymn_concept(cfg, h, day)
+    c["title"] = h["title"]
+    bpm = rng.randint(*cfg["schedule"].get("bpm", [72, 80]))
+    tid = day.isoformat() + (f"-r{attempt}" if attempt else "")
+    tag = f"track-{tid}"
+
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        drums = music.generate_drums(cfg, bpm, c["drum_flavor"], seconds, tmp / "drums.mp3")
+        st.add_usage(state, month, seconds)  # count it as soon as ElevenLabs bills it
+        info = hymn.render_track(h, drums, bpm, tmp / "audio.mp3", seed=day.toordinal() * 10 + attempt)
+        image = art.generate(cfg, c, tmp / "art.png")
+        c["render"] = info
+        (tmp / "concept.json").write_text(json.dumps(c, indent=2, ensure_ascii=False))
+        get_storage().put(tag, [tmp / "audio.mp3", image, tmp / "concept.json"], title=f"{h['title']} ({tid})")
+        real_len = video.duration(tmp / "audio.mp3")
+
+        used = st.minutes_used(state, month)
+        note = "\n_(Claude was unavailable — used a backup description)_" if c.get("fallback") else ""
+        ts = slack.post(
+            f"🕯️ *{h['title']}* · lofi hymn  ·  {day:%a %b %d}  ·  {_mmss(real_len)}  ·  {info['bpm']:.0f} BPM\n"
+            f"_{h.get('credit', '')[:160]}_\n"
+            f"▶️ Listen + see the art in the thread.\n"
+            f"React ✅ to publish   🔁 new groove + art, same hymn   ❌ to skip today\n"
+            f"_Music budget: {used:.0f}/{budget} min this month_{note}")
+        slack.upload(image, ts, title=f"{h['title']} — art")
+        slack.upload(tmp / "audio.mp3", ts, title=f"{h['title']} (lofi hymn).mp3")
+
+    track = {"id": tid, "kind": "track", "series": "hymns", "date": day.isoformat(), "status": "pending",
+             "title": h["title"], "hymn_id": h["id"], "concept": c, "seconds": round(real_len, 1),
+             "vocal": False, "melody_start": info["melody_start"], "tag": tag, "slack_ts": ts,
+             "attempt": attempt, "created_at": dt.datetime.utcnow().isoformat() + "Z"}
+    state["tracks"].append(track)
+    return track
+
+
+def publish_hymn_track(cfg: dict, item: dict) -> None:
+    slack.post("⏳ Approved — rendering the video and the Short…", item["slack_ts"])
+    h = hymn.by_id(item["hymn_id"])
+    c = item["concept"]
+    plays = cfg["schedule"].get("video_plays", 1)
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        get_storage().get(item["tag"], tmp)
+        mp4 = video.render_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4",
+                                 f"{h['title']} · lofi hymn", cfg["brand"], plays=plays)
+        thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", h["title"], subtitle="LOFI HYMN")
+        short_mp4 = video.render_short(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", h["title"],
+                                       start=item.get("melody_start", 6.0) - 0.8,
+                                       seconds=cfg["shorts"].get("seconds", 45))
+        title = seo.track_title(h)
+        desc = seo.track_description(cfg, h, c.get("description", ""), item["seconds"], plays)
+        tags = seo.track_tags(h, c.get("tags", []))
+        short = {"mp4": short_mp4, "title": seo.short_title(h), "desc": seo.short_description(cfg, h),
+                 "tags": tags[:12]} if cfg["shorts"].get("enabled", True) else None
+        _deliver(cfg, item, mp4, thumb, title, desc, tags, short)
+
+
+def _hymn_library(state: dict) -> list[dict]:
+    return [t for t in state["tracks"] if t.get("hymn_id") and t["status"] == "approved"]
+
+
+def compilation(cfg: dict, state: dict, day: dt.date, theme: str) -> None:
+    cid = f"comp-{day.isoformat()}-{theme}"
+    if any(m["id"] == cid for m in state["mixes"]):
+        print(f"[compilation] {cid} already exists")
+        return
+    cc = cfg["compilations"]
+    lib = sorted(_hymn_library(state), key=lambda t: t["date"], reverse=True)
+    if len(lib) < cc["min_tracks"]:
+        slack.post(f"📼 {theme.title()} compilation skipped: only {len(lib)} approved hymn(s) so far "
+                   f"(need {cc['min_tracks']}). It starts once the library grows.")
+        state["mixes"].append({"id": cid, "kind": "mix", "comp": theme, "week": cid, "status": "skipped-few"})
+        return
+    rng = random.Random(cid)
+    newest, rest = lib[0], lib[1:]
+    rng.shuffle(rest)
+    order, total = [], 0.0
+    target = cc["minutes"] * 60
+    while total < target and len(order) < 60:  # loop the library until the target length is reached
+        for t in ([newest] + rest) if not order else (rng.sample(lib, len(lib))):
+            if order and order[-1]["id"] == t["id"]:
+                continue
+            order.append(t)
+            total += t["seconds"] - cc["crossfade_seconds"]
+            if total >= target:
+                break
+    storage = get_storage()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        files = {}
+        for t in {t["id"]: t for t in order}.values():
+            files[t["id"]] = storage.get(t["tag"], tmp / t["id"]) / "audio.mp3"
+        starts = video.make_mix([files[t["id"]] for t in order], tmp / "mix.mp3", cc["crossfade_seconds"])
+        mix_art = art.generate(cfg, {"art_scene": seo.COMPILATIONS[theme]["scene"]}, tmp / "art.png")
+        storage.put(cid, [tmp / "mix.mp3", mix_art], title=f"{theme.title()} compilation {day}")
+        length = video.duration(tmp / "mix.mp3")
+        title = seo.compilation_title(theme, length, day)
+        chapters = [(s, t["title"]) for s, t in zip(starts, order)]
+        ts = slack.post(f"📼 *{title}*\n{len(order)} tracks ({len({t['hymn_id'] for t in order})} hymns)  ·  "
+                        f"{_mmss(length)}\nReact ✅ to publish it, ❌ to skip.")
+        slack.upload(mix_art, ts, title="compilation art")
+    state["mixes"].append({"id": cid, "kind": "mix", "comp": theme, "week": cid, "status": "pending",
+                           "title": title, "tag": cid, "slack_ts": ts, "chapters": chapters,
+                           "n_hymns": len({t["hymn_id"] for t in order}), "seconds": round(length, 1),
+                           "track_ids": [t["id"] for t in order]})
+
+
+def publish_compilation(cfg: dict, item: dict) -> None:
+    slack.post("⏳ Approved — rendering the compilation video (long ones take a few minutes)…", item["slack_ts"])
+    theme = item["comp"]
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        get_storage().get(item["tag"], tmp)
+        label = {"sleep": "Lofi Hymns for Sleep", "study": "Lofi Hymns for Study",
+                 "sunday": "Sunday Morning Lofi Hymns"}[theme]
+        mp4 = video.render_video(tmp / "art.png", tmp / "mix.mp3", tmp / "mix.mp4", label, cfg["brand"],
+                                 size=(1920, 1080), crf=22)
+        thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", label,
+                                subtitle=seo.dur_label(item["seconds"]).upper())
+        desc = seo.compilation_description(cfg, theme, item["chapters"], item["n_hymns"])
+        _deliver(cfg, item, mp4, thumb, item["title"], desc, seo.compilation_tags(theme))
+
+
+def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
+    """Sunday Spotify/DistroKid kit from this week's new hymns."""
+    if any(e.get("created") == day.isoformat() for e in state["eps"]):
+        return
+    w = cfg["weekly"]
+    ready = [t for t in _hymn_library(state) if not t.get("ep_id")][:14]
+    if len(ready) < w["min_tracks"]:
+        slack.post(f"💿 Spotify kit skipped: only {len(ready)} new approved hymn(s) this week "
+                   f"(need {w['min_tracks']}). They'll roll into next week's release.")
+        return
+    n = state["counters"].get("hymn_ep", 0) + 1
+    ep_name = w["ep_name_template"].format(n=n)
+    storage = get_storage()
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        kit_dir = tmp / "kit"
+        kit_dir.mkdir()
+        cover = art.generate(cfg, {"art_scene": "an old open hymnal resting on a rocking chair on the porch at dusk, "
+                                                "warm string lights, fireflies, misty mountains"}, tmp / "art.png")
+        lines, credits = [], []
+        for i, t in enumerate(ready, 1):
+            d = storage.get(t["tag"], tmp / t["id"])
+            safe = "".join(ch for ch in t["title"] if ch.isalnum() or ch in " -'").strip()
+            video.to_master(d / "audio.mp3", kit_dir / f"{i:02d} - {safe}.flac")
+            h = hymn.by_id(t["hymn_id"])
+            lines.append(f"{i:02d}. {t['title']} (Lofi Hymn)")
+            credits.append(f"{t['title']}: {h.get('credit', '')}")
+        video.square_cover(cover, kit_dir / "cover-3000x3000.jpg")
+        (kit_dir / "RELEASE-INFO.txt").write_text(
+            f"Release title: {ep_name}\nArtist: {cfg['artist']}\n"
+            f"Type: {'EP' if len(ready) <= 6 else 'Album'}\n"
+            "Genre: Christian & Gospel (secondary: Hip Hop/Rap) — or 'Lo-Fi' if offered\n\n"
+            "Tracklist (upload in this order)\n" + "\n".join(lines) + "\n\n"
+            "These are new arrangements of PUBLIC-DOMAIN hymns (melody and harmony published before 1931).\n"
+            "When DistroKid asks about covers, choose its public-domain option (no cover license is needed),\n"
+            "and credit the original composer below, with your legal name as arranger.\n\n"
+            "Original credits\n" + "\n".join(credits) + "\n\n"
+            "DistroKid AI disclosure — answer YES for AI-generated audio (the drum grooves are made with\n"
+            "Eleven Music by ElevenLabs, commercial plan). Lyrics: none (instrumental).\n"
+            "No explicit content, release date = 1 week out.\n"
+            "Skip DistroKid's YouTube Content ID add-on (it can claim your own videos).\n", encoding="utf-8")
+        kit = tmp / f"{ep_name.replace(',', '').replace(' ', '_')}_DistroKid_kit.zip"
+        with zipfile.ZipFile(kit, "w", zipfile.ZIP_STORED) as z:
+            for f in sorted(kit_dir.iterdir()):
+                z.write(f, f.name)
+        storage.put(f"hymn-ep-{n}", [kit], title=f"{ep_name} — DistroKid kit")
+        ets = slack.post(
+            f"💿 *Spotify release kit: {ep_name}* ({len(ready)} hymns)\n"
+            f"Download: {storage.url(f'hymn-ep-{n}')}\n"
+            "On a computer: distrokid.com → Upload → drop in the FLACs and cover, copy details from "
+            "RELEASE-INFO.txt (it explains the public-domain and AI questions). About 5 minutes.")
+    state["eps"].append({"id": f"hymn-ep-{n}", "n": n, "name": ep_name, "track_ids": [t["id"] for t in ready],
+                         "slack_ts": ets, "created": day.isoformat()})
+    for t in ready:
+        t["ep_id"] = f"hymn-ep-{n}"
+    state["counters"]["hymn_ep"] = n

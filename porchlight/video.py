@@ -83,19 +83,19 @@ def prepare_audio(audio: Path, out: Path, plays: int = 1, crossfade: float = 6.0
 
 
 def render_video(image: Path, audio: Path, out: Path, title: str, artist: str,
-                 plays: int = 1) -> Path:
+                 plays: int = 1, size: tuple[int, int] = (2560, 1440), crf: int = 18) -> Path:
     """1440p video: a seamless 20s slow 'breathing' zoom loop, stream-copied for the full length.
     1440p (not 1080p) makes YouTube use its higher-quality encoder, so the art stays sharp.
     Rendering only 20s keeps even hour-long mixes fast and cheap on GitHub's runners."""
     out.parent.mkdir(parents=True, exist_ok=True)
-    W, H = 2560, 1440
+    W, H = size
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         frames = FPS * LOOP_SECONDS
         z = f"1.0+0.03*(1-cos(2*PI*on/{frames}))/2"
         layer = _text_layer(tmp / "text.png", W, H, [
-            (artist, 40, "80", "66"),
-            (title, 72, "80", "-94"),
+            (artist, int(40 * H / 1440), str(int(80 * W / 2560)), str(int(66 * H / 1440))),
+            (title, int(72 * H / 1440), str(int(80 * W / 2560)), str(int(-94 * H / 1440))),
         ])
         # Upscale well beyond the output size first so zoompan's pixel rounding doesn't shimmer/blur.
         fc = (f"[0:v]crop=iw:iw*9/16,scale={W*2}:{H*2}:flags=lanczos,"
@@ -104,7 +104,7 @@ def render_video(image: Path, audio: Path, out: Path, title: str, artist: str,
         loop = tmp / "loop.mp4"
         _run(["-i", str(image), "-i", str(layer), "-filter_complex", fc, "-map", "[v]",
               "-frames:v", str(frames), "-c:v", "libx264", "-preset", "fast",
-              "-tune", "stillimage", "-crf", "18", "-maxrate", "8M", "-bufsize", "16M",
+              "-tune", "stillimage", "-crf", str(crf), "-maxrate", "8M", "-bufsize", "16M",
               "-g", str(FPS * 2), str(loop)])
         wav = prepare_audio(audio, tmp / "audio.wav", plays)
         # explicit -t (not -shortest): with an infinite stream-copied loop, -shortest can run forever
@@ -116,12 +116,59 @@ def render_video(image: Path, audio: Path, out: Path, title: str, artist: str,
     return out
 
 
-def thumbnail(image: Path, out: Path, title: str) -> Path:
+def thumbnail(image: Path, out: Path, title: str, subtitle: str | None = None) -> Path:
     with tempfile.TemporaryDirectory() as td:
-        layer = _text_layer(Path(td) / "text.png", 1280, 720, [(title, 96, "center", "-90")])
+        title = title.split(" (")[0]
+        size = 96
+        try:  # shrink until the title fits the frame with margins
+            from PIL import ImageFont
+            fp = _font()
+            while size > 40 and fp and ImageFont.truetype(fp, size).getlength(title) > 1180:
+                size -= 4
+        except Exception:
+            size = 96 if len(title) <= 22 else 72 if len(title) <= 30 else 56
+        lines = [(title, size, "center", "-90")]
+        if subtitle:
+            lines = [(subtitle, 46, "center", "60"), (title, size, "center", "-90")]
+        layer = _text_layer(Path(td) / "text.png", 1280, 720, lines)
         _run(["-i", str(image), "-i", str(layer), "-filter_complex",
               "[0:v]crop=iw:iw*9/16,scale=1280:720:flags=lanczos,vignette=PI/5[bg];[bg][1:v]overlay=0:0",
               "-frames:v", "1", "-q:v", "3", str(out)])
+    return out
+
+
+def render_short(image: Path, audio: Path, out: Path, title: str, start: float,
+                 seconds: float = 45.0, tag: str = "lofi hymn") -> Path:
+    """Vertical 1080x1920 YouTube Short: blurred art background, the art in the middle, big title."""
+    W, H = 1080, 1920
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        words, rows, cur = title.split(), [], ""
+        for w in words:  # wrap the title to ~16 characters per line
+            if len(cur) + len(w) + 1 > 16 and cur:
+                rows.append(cur)
+                cur = w
+            else:
+                cur = f"{cur} {w}".strip()
+        rows.append(cur)
+        lines = [(r, 86, "center", str(300 + i * 104)) for i, r in enumerate(rows[:4])]
+        lines.append((tag, 52, "center", "-330"))
+        layer = _text_layer(tmp / "text.png", W, H, lines)
+        # compose the still frame once, then encode it (per-frame blur filters are slow)
+        frame = tmp / "frame.png"
+        fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=28:2,"
+              "eq=brightness=-0.08[bg];"
+              f"[0:v]scale={W}:-2:flags=lanczos[fg];[bg][fg]overlay=0:(H-h)/2[m];"
+              "[m][1:v]overlay=0:0[v]")
+        _run(["-i", str(image), "-i", str(layer), "-filter_complex", fc, "-map", "[v]",
+              "-frames:v", "1", str(frame)])
+        af = (f"afade=t=in:d=1.5,afade=t=out:st={seconds - 2.5}:d=2.5,"
+              "loudnorm=I=-14:TP=-1.5,aresample=48000")
+        _run(["-loop", "1", "-framerate", "30", "-i", str(frame), "-ss", f"{max(0.0, start):.2f}",
+              "-t", f"{seconds:.2f}", "-i", str(audio), "-map", "0:v", "-map", "1:a", "-af", af,
+              "-c:v", "libx264", "-preset", "fast", "-tune", "stillimage", "-crf", "20",
+              "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k",
+              "-t", f"{seconds:.2f}", "-movflags", "+faststart", str(out)])
     return out
 
 

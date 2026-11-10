@@ -1,22 +1,49 @@
-# 🌙 Porchlight Beats — daily AI lofi, on autopilot
+# 🕯️ Porchlight Hymns — lofi hymns, on autopilot
 
-Every morning at 9 AM ET a new lofi track and porch-at-dusk artwork land in Slack.
-React ✅ and it's published. Sundays you also get a weekly mix and a ready-to-upload Spotify kit.
+Every morning at 9 AM ET a public-domain hymn, rearranged as cozy lofi, lands in Slack with its artwork.
+React ✅ and the full video **plus a YouTube Short** are published. Tuesdays, Thursdays and Sundays you also get a
+one-hour compilation, and Sundays a ready-to-upload Spotify kit.
 
 ```
  9:00 AM  GitHub Actions wakes up
-          ├─ Claude writes today's brief (title, sound, scene, description; lyrics on Fridays)
-          ├─ ElevenLabs makes the song (official API, licensed for streaming)
-          ├─ OpenAI paints the cover art
-          └─ Slack: "🌙 Firefly Hum · instrumental · 3:12" + audio + art
- You      react ✅ publish · 🔁 new version · ❌ skip today
- ≤20 min  video rendered (slow-zoom animated art + title) → YouTube
- Sunday   + weekly crossfaded mix with chapters → Slack for ✅
-          + Spotify kit (FLAC masters, 3000×3000 cover, release info) → DistroKid
+          ├─ picks today's hymn (no repeats; carols from Nov 20 to Jan 6, about every other day in December)
+          ├─ ElevenLabs makes an original lofi drum groove (drums only, nothing copyrighted in the prompt)
+          ├─ the real hymn melody + its public-domain 4-part harmony is played on Rhodes / bell / guitar / bass
+          │  synths, locked to the drums' beat grid, through a warm lofi mix bus
+          ├─ Claude writes the hymn-aware description, tags and art scene
+          ├─ OpenAI paints the porch artwork
+          └─ Slack: "🕯️ Amazing Grace · lofi hymn · 3:52" + audio + art
+ You      react ✅ publish · 🔁 new groove + art (same hymn) · ❌ skip today
+ ≤20 min  12-min video (song plays 3× with chapters) + 45-s vertical Short → YouTube (or Slack, in manual mode)
+ Tue/Thu/Sun  1-hour compilation (Sleep · Study & Bible Reading · Sunday Morning) from approved hymns → Slack for ✅
+ Sunday   Spotify kit (FLAC masters, 3000×3000 cover, public-domain credits) → DistroKid
 ```
 
+**Why it's built this way**
+- *Copyright:* every melody and harmony comes from the [Open Hymnal Project](https://openhymnal.org) and was checked
+  to be published in 1930 or earlier (U.S. public domain), or released to the public domain by its arranger.
+  ElevenLabs never sees a song title, lyric or melody; it only makes drums.
+- *Accuracy:* AI music models can't reliably play a specific melody, so the hymn is played note-for-note from the score.
+- *YouTube monetization:* one hand-approved, genuinely different arrangement a day, with compilations made from
+  your library, avoids the "mass-produced / repetitive content" pattern that gets AI channels demonetized.
+
+**Search optimization (in `porchlight/seo.py`)**
+- Titles lead with what people search: `Amazing Grace (Lofi Hymn) 🌙 Peaceful Christian Lofi for Prayer, Study & Sleep`
+- The first two description lines repeat the hymn name and use case (that's what search results show),
+  then the hymn's story, chapters, the public-domain first verse (lyrics searches), credits and 3 hashtags.
+- Tags: `<hymn> lofi`, `<hymn> instrumental`, `lofi hymns`, `christian lofi`, `hymns for sleep` …, kept under YouTube's limit.
+- Shorts: `<Hymn>, but it's a cozy lofi hymn 🌙 #shorts #lofihymns`, starting right where the melody comes in.
+
+**Try a hymn without publishing:** Actions → **Hymn preview** → Run workflow (optionally type a hymn id like
+`it_is_well_with_my_soul`). The MP3 shows up in Slack in ~5 minutes. Uses ~2 minutes of music budget.
+
+**Add more hymns:** `git clone --depth 1 https://github.com/mzealey/openhymnal /tmp/openhymnal`, add entries to
+`CURATED` in `scripts/build_hymns.py`, run `python scripts/build_hymns.py /tmp/openhymnal/Complete`.
+
+**Switch back to original lofi beats:** set `format: "lofi"` in `config.yaml`.
+
 **Your time:** ~1 minute a day (listen + react) and ~5 minutes on Sundays (DistroKid upload).
-**Cost:** about $27/month: ElevenLabs Creator $22, OpenAI ~$2–3, Claude <$1, plus DistroKid (~$25/yr). GitHub and Slack are free.
+**Cost:** unchanged, about $27/month: ElevenLabs Creator $22 (drums use the same ~4 min/day), OpenAI ~$3–4, Claude <$1.
 
 ---
 
@@ -136,10 +163,12 @@ Edit **`config.yaml`** on GitHub. No coding needed:
 
 ```
 config.yaml                 ← all settings
-porchlight/                 ← the code (concept, music, art, video, slack, youtube, pipeline)
+porchlight/                 ← the code (concept, music, hymn, synth, seo, art, video, slack, youtube, pipeline)
+porchlight/data/hymns.json  ← the public-domain hymn catalog (built by scripts/build_hymns.py)
 .github/workflows/          ← daily.yml, poll.yml (approvals), selftest.yml
 state/tracks.json           ← history and status (updated automatically)
 scripts/get_youtube_token.py
 slack-app-manifest.yaml
-tests/test_dry_run.py       ← simulated week, no API keys needed: PORCHLIGHT_DRY_RUN=1 python tests/test_dry_run.py
+tests/test_hymns_dry_run.py ← simulated hymn week, no API keys needed: python tests/test_hymns_dry_run.py
+tests/test_dry_run.py       ← same for the original lofi format
 ```

@@ -112,3 +112,63 @@ def make_concept(cfg: dict, d: dt.date, vocal: bool, recent: list[str]) -> dict:
         c = _fallback(d, vocal, recent)
         c["fallback"] = True
         return c
+
+
+# ---------------------------------------------------------------- Porchlight Hymns
+
+HYMN_SYSTEM = """You are the creative director of "{brand}", a cozy lofi channel that reimagines
+public-domain Christian hymns. Brand world: a Southern front porch in the North Georgia mountains —
+string lights, rocking chair, fireflies, an old hymnal, distant country church, quiet reverence.
+Warm, sincere and peaceful; never preachy, never cheesy. Never name real artists or modern songs.
+Reply with ONLY a JSON object, no commentary."""
+
+HYMN_USER = """Today's hymn: "{title}" (theme: {theme}). Date: {date}, season: {season}.
+About it: {credit}
+First verse: {verse}
+
+Return JSON with exactly these keys:
+- "art_scene": one sentence describing today's porch scene that quietly echoes this hymn's imagery
+  (light, weather, season, objects such as an open hymnal, a lantern, a distant steeple). No people's faces, no text.
+- "description": 2-3 warm sentences for the YouTube description: what this hymn means to people and
+  inviting viewers to pray, study, rest or unwind with it. Mention the hymn by name once. No hashtags.
+- "tags": 6 short YouTube search tags specific to this hymn and its mood (lowercase)
+- "drum_flavor": one short phrase varying today's drum groove, e.g. "brushed snare and soft rimshots"
+  or "muted kick with gentle shaker, a little slower in feel" (drums only, no instruments)"""
+
+
+def _hymn_fallback(h: dict, d: dt.date) -> dict:
+    return {
+        "art_scene": f"{_season(d).capitalize()} evening on the porch, an open hymnal on the rocking chair, "
+                     "string lights glowing and a distant church steeple against the dusk sky.",
+        "description": f"\"{h['title']}\" has carried believers through joy and sorrow for generations. "
+                       "Here it is slowed down on the porch, for prayer, study, or simply resting a while.",
+        "tags": ["old hymns", "peaceful music", "quiet time", "faith music", "calm hymns", "worship instrumental"],
+        "drum_flavor": "soft brushed snare, warm muted kick, gentle shaker",
+    }
+
+
+def make_hymn_concept(cfg: dict, h: dict, d: dt.date) -> dict:
+    if dry_run():
+        return _hymn_fallback(h, d)
+    prompt = HYMN_USER.format(title=h["title"], theme=h["theme"], date=d.isoformat(), season=_season(d),
+                              credit=h.get("credit", ""), verse=(h.get("verse1") or "").replace("\n", " / ")[:600])
+    try:
+        r = request("POST", "https://api.anthropic.com/v1/messages",
+                    headers={"x-api-key": env("ANTHROPIC_API_KEY"),
+                             "anthropic-version": "2023-06-01",
+                             "content-type": "application/json"},
+                    json={"model": cfg["concept"]["model"], "max_tokens": 800,
+                          "system": HYMN_SYSTEM.format(brand=cfg.get("brand", cfg["artist"])),
+                          "messages": [{"role": "user", "content": prompt}]})
+        text = "".join(b.get("text", "") for b in r.json().get("content", []))
+        c = _parse_json(text)
+        for key in ("art_scene", "description", "drum_flavor"):
+            if not isinstance(c.get(key), str) or not c[key].strip():
+                raise ValueError(f"missing {key}")
+        c["tags"] = [str(t)[:30] for t in c.get("tags", [])][:8]
+        return c
+    except Exception as e:  # never let the brief kill the day
+        print(f"[concept] Claude failed, using fallback: {e}")
+        c = _hymn_fallback(h, d)
+        c["fallback"] = True
+        return c
