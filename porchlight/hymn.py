@@ -238,8 +238,16 @@ def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: in
     """Builds the finished song from the drum bed. Returns facts for the Slack/YouTube copy."""
     drums = load_audio(drums_path)
     perc, beats = beat_grid(drums, bpm_hint)
-    conv, period = beats_to_seconds(beats)
-    avail_beats = (len(drums) / synth.SR - beats[0]) / period
+    conv0, period = beats_to_seconds(beats)
+    _, tbar0, _ = _mapper(h)
+    # if the groove has a quiet lead-in, start the keys right away (whole bars before the first
+    # detected beat, extrapolated at the same tempo) so the drums "enter" under the music
+    lead = np.floor(beats[0] / (period * tbar0)) * tbar0
+
+    def conv(b):
+        return conv0(np.asarray(b, dtype=float) - lead)
+
+    avail_beats = (len(drums) / synth.SR) / period
     # as many full passes as the drum bed allows (at least 2)
     _, _, pass_len = arrange(h, 1, seed)
     f, tbar, f0 = _mapper(h)
@@ -270,7 +278,7 @@ def render_track(h: dict, drums_path: Path, bpm_hint: float, out: Path, seed: in
     d *= drum_level * music_peak / drum_peak
     # gentle sidechain-ish pump: music dips a touch on each beat
     t = np.arange(n) / synth.SR
-    phase = (t - beats[0]) / period
+    phase = (t - beats[0]) / period  # beat-synced pump
     pump = 1 - 0.06 * np.exp(-((phase - np.floor(phase)) * period) / 0.12)
     L = L * pump + d
     R = R * pump + d
