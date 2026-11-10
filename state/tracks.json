@@ -139,6 +139,32 @@
       "slack_ts": "1794234169.402489",
       "attempt": 0,
       "created_at": "2026-11-09T14:22:51.070669Z"
+    },
+    {
+      "id": "2026-11-10",
+      "kind": "track",
+      "date": "2026-11-10",
+      "status": "pending",
+      "title": "Porch Swing Lullaby",
+      "concept": {
+        "title": "Porch Swing Lullaby",
+        "music_prompt": "A slow 74 BPM lofi groove built on a warm, slightly detuned electric piano playing gentle seventh chords, with a soft brushed snare, rounded sub bass, and a muted nylon guitar tracing sparse melodies between phrases. Light vinyl crackle, faint tape wobble, and a low hum of distant crickets sit underneath, giving it a hushed, nostalgic late-autumn feel. Strictly instrumental.",
+        "art_scene": "A weathered porch swing sways gently under a strand of amber string lights, with a folded wool blanket draped over one arm, a mason jar of sweet tea on the rail, and the last copper leaves drifting across the boards as a pale violet dusk settles over the dark North Georgia ridgeline.",
+        "description": "Pull the blanket up, settle into the swing, and let the evening slow down with you. This one's for quiet study sessions, late-night reading, or simply watching the last leaves fall. Stay as long as you like, the porchlight's on.",
+        "tags": [
+          "autumn lofi",
+          "porch swing",
+          "november chill",
+          "cozy study music",
+          "dusk ambience"
+        ]
+      },
+      "seconds": 235.0,
+      "vocal": false,
+      "tag": "track-2026-11-10",
+      "slack_ts": "1794320085.287099",
+      "attempt": 0,
+      "created_at": "2026-11-10T14:14:47.791274Z"
     }
   ],
   "mixes": [
@@ -178,7 +204,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 1124
+    "2026-11": 1359
   },
   "counters": {
     "weekly": 1
