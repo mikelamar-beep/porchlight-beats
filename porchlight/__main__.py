@@ -187,6 +187,28 @@ def vocal_test(cfg: dict) -> None:
         print(hid, mode, info, f"{mins:.1f} min")
 
 
+def approve(cfg: dict, item_id: str) -> None:
+    """Approve and publish a queued item without a Slack reaction (e.g. when you approve in chat)."""
+    state = st.load()
+    item = next(i for i in state["tracks"] + state["mixes"] if i["id"] == item_id)
+    item["status"] = "approved"
+    item["decided_at"] = pipeline.now(cfg).isoformat()
+    st.save(state)
+    slack.post("✅ Approved (outside Slack).", item["slack_ts"])
+    if item["kind"] == "track" and item.get("song"):
+        pipeline.publish_song_track(cfg, item)
+    elif item["kind"] == "track" and item.get("hymn_id"):
+        pipeline.publish_hymn_track(cfg, item)
+    elif item["kind"] == "track":
+        pipeline.publish_track(cfg, item)
+    elif item.get("comp"):
+        pipeline.publish_compilation(cfg, item)
+    else:
+        pipeline.publish_mix(cfg, item, state)
+    st.save(state)
+    print(item_id, item.get("youtube_id"), item.get("short_id"))
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "daily"
     cfg = load_config()
@@ -201,6 +223,8 @@ def main() -> None:
             st.save(state)
         elif cmd == "selftest":
             selftest(cfg)
+        elif cmd == "approve":
+            approve(cfg, sys.argv[2])
         elif cmd == "voices":
             print(make_voices(cfg, force="--force" in sys.argv))
         elif cmd == "vocaltest":
