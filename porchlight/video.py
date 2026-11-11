@@ -172,6 +172,78 @@ def render_short(image: Path, audio: Path, out: Path, title: str, start: float,
     return out
 
 
+def _wrap(text: str, width: int) -> list[str]:
+    words, rows, cur = text.split(), [], ""
+    for w in words:
+        if len(cur) + len(w) + 1 > width and cur:
+            rows.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        rows.append(cur)
+    return rows
+
+
+def _lyric_layer(path: Path, w: int, h: int, lines: list[str], header: str, size: int) -> Path:
+    rows = [r for ln in lines for r in _wrap(ln, 46 if w > h else 24)]
+    while len(rows) * size * 1.35 > h * 0.62 and size > 30:
+        size -= 4
+    block = len(rows) * int(size * 1.35)
+    top = (h - block) // 2 + (int(h * 0.04) if w > h else int(h * 0.12))
+    spec = [(header, int(size * 0.55), "center", str(top - int(size * 1.4)))] if header else []
+    spec += [(r, size, "center", str(top + i * int(size * 1.35))) for i, r in enumerate(rows)]
+    return _text_layer(path, w, h, spec)
+
+
+def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict], title: str, artist: str,
+                       size: tuple[int, int] = (1920, 1080), start: float = 0.0, seconds: float | None = None,
+                       vertical_title: str | None = None) -> Path:
+    """Lyric video: the song's artwork, dimmed, with each section's lyrics shown while it plays.
+    sections: [{start, end, name, lines}]. With start/seconds it renders an excerpt (used for Shorts)."""
+    W, H = size
+    total = seconds if seconds is not None else duration(audio) - start
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        # background: art filling the frame, darkened so white lyrics read well
+        bg = tmp / "bg.png"
+        fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
+              "eq=brightness=-0.16:saturation=0.9[v]")
+        if H > W:  # vertical: blurred fill + art in the middle
+            fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=26:2,"
+                  f"eq=brightness=-0.2[b];[0:v]scale={W}:-2[f];[b][f]overlay=0:(H-h)/2,eq=brightness=-0.12[v]")
+        _run(["-i", str(image), "-filter_complex", fc, "-map", "[v]", "-frames:v", "1", str(bg)])
+        title_layer = _text_layer(tmp / "title.png", W, H,
+                                  [(vertical_title or title, int(H * (0.05 if H > W else 0.06)), "center",
+                                    str(int(H * (0.1 if H > W else 0.09))))] if (vertical_title or W > H) else [])
+        artist_layer = _text_layer(tmp / "artist.png", W, H,
+                                   [(artist, int(H * 0.028), "center", str(-int(H * (0.05 if H > W else 0.06))))])
+        inputs = ["-loop", "1", "-framerate", "24", "-i", str(bg), "-i", str(title_layer), "-i", str(artist_layer)]
+        chain, last = [], "[0:v]"
+        idx = 3
+        win0, win1 = start, start + total
+        shown = [s for s in sections if s["lines"] and s["end"] > win0 and s["start"] < win1]
+        for k, s in enumerate(shown):
+            lay = _lyric_layer(tmp / f"l{k}.png", W, H, s["lines"], "", int(H * (0.034 if H > W else 0.05)))
+            inputs += ["-i", str(lay)]
+            a, b = max(0.0, s["start"] - start - 0.3), min(total, s["end"] - start - 0.2)
+            chain.append(f"{last}[{idx}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{k}]")
+            last = f"[o{k}]"
+            idx += 1
+        # the title shows until the first lyrics appear (and in Shorts the whole time)
+        first = (shown[0]["start"] - start - 0.3) if (shown and H < W) else total
+        chain.append(f"{last}[1:v]overlay=0:0:enable='lt(t,{max(0.0, first):.2f})'[t]")
+        chain.append("[t][2:v]overlay=0:0,format=yuv420p[v]")
+        af = "loudnorm=I=-14:TP=-1.5,aresample=48000"
+        if seconds is not None:
+            af = f"afade=t=in:d=0.8,afade=t=out:st={max(0.0, total - 2.0):.2f}:d=2," + af
+        _run(inputs + ["-ss", f"{start:.2f}", "-t", f"{total:.2f}", "-i", str(audio),
+                       "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{idx}:a", "-af", af,
+                       "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "20", "-r", "24",
+                       "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out)])
+    return out
+
+
 def square_cover(image: Path, out: Path) -> Path:
     """3000x3000 JPG for Spotify/DistroKid (no text, per store rules)."""
     _run(["-i", str(image), "-vf", "crop=ih:ih,scale=3000:3000:flags=lanczos",

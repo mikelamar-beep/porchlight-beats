@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import art, concept, hymn, music, seo, slack, state as st, video, youtube
+from . import art, concept, hymn, music, seo, slack, songs, state as st, video, youtube
 from .storage import get_storage
 
 
@@ -44,7 +44,7 @@ def daily(cfg: dict) -> None:
                 t["status"] = "replaced"
         create_track(cfg, state, n.date(), len(same_day))
         st.save(state)
-    if is_hymns(cfg):
+    if is_hymns(cfg) or is_songs(cfg):
         theme = {int(k): v for k, v in cfg["schedule"].get("compilations", {}).items()}.get(n.weekday())
         if theme:
             compilation(cfg, state, n.date(), theme)
@@ -61,8 +61,14 @@ def is_hymns(cfg: dict) -> bool:
     return cfg.get("format", "lofi") == "hymns"
 
 
+def is_songs(cfg: dict) -> bool:
+    return cfg.get("format", "lofi") == "songs"
+
+
 def create_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
                  hymn_id: str | None = None) -> dict | None:
+    if is_songs(cfg):
+        return create_song_track(cfg, state, day, attempt)
     if is_hymns(cfg):
         return create_hymn_track(cfg, state, day, attempt, hymn_id)
     month = day.strftime("%Y-%m")
@@ -126,7 +132,8 @@ def poll(cfg: dict) -> None:
             slack.post("❌ Skipped — nothing will be posted.", item["slack_ts"])
         elif d == "reroll" and item["kind"] == "track":
             item["status"] = "replaced"
-            slack.post("🔁 Making a new version (same hymn, new groove and art)…" if item.get("hymn_id")
+            slack.post("🔁 Writing a brand-new song…" if item.get("song")
+                       else "🔁 Making a new version (same hymn, new groove and art)…" if item.get("hymn_id")
                        else "🔁 Making a new version…", item["slack_ts"])
             st.save(state)
             create_track(cfg, state, dt.date.fromisoformat(item["date"]), item.get("attempt", 0) + 1,
@@ -134,6 +141,8 @@ def poll(cfg: dict) -> None:
         elif d == "reroll":
             slack.post("🔁 Re-rolls only work on daily tracks. React ✅ or ❌ on the mix.", item["slack_ts"])
             continue
+        elif item["kind"] == "track" and item.get("song"):
+            publish_song_track(cfg, item)
         elif item["kind"] == "track" and item.get("hymn_id"):
             publish_hymn_track(cfg, item)
         elif item["kind"] == "track":
@@ -275,7 +284,19 @@ def weekly(cfg: dict, state: dict, day: dt.date) -> None:
                  for i, t in enumerate(ready, 1)]
         lyrics = "\n\n".join(f"{t['title']}\n{t['concept']['lyrics']}" for t in ready
                              if t["vocal"] and t["concept"].get("lyrics"))
-        (kit_dir / "RELEASE-INFO.txt").write_text(
+        if ready[0].get("song"):
+            (kit_dir / "RELEASE-INFO.txt").write_text(
+                f"Release title: {ep_name}\nArtist: {cfg['artist']}\n"
+                f"Type: {'EP' if len(ready) <= 6 else 'Album'}\nGenre: Christian & Gospel\n\n"
+                "Tracklist (upload in this order)\n" + "\n".join(lines) + "\n\n"
+                "Songwriter: your legal name (the songs are original). Not covers.\n"
+                "DistroKid AI disclosure: answer YES (music and vocals made with Eleven Music by ElevenLabs,\n"
+                "commercial plan; lyrics written with AI assistance). No explicit content.\n"
+                "Release date = 1 week out. Skip the YouTube Content ID add-on (it can claim your own videos).\n\n"
+                "Lyrics (paste into DistroKid's lyrics field if you like)\n\n" + "\n\n".join(credits) + "\n",
+                encoding="utf-8")
+        else:
+            (kit_dir / "RELEASE-INFO.txt").write_text(
             f"Release title: {ep_name}\nArtist: {cfg['artist']}\n"
             f"Type: {'EP' if len(ready) <= 6 else 'Album'}\n"
             f"Genre: Hip Hop/Rap (secondary: Electronic) — or 'Lo-Fi' if offered\n"
@@ -380,6 +401,9 @@ def publish_hymn_track(cfg: dict, item: dict) -> None:
 
 
 def _hymn_library(state: dict) -> list[dict]:
+    """Approved tracks of the channel's current format (hymns or original songs)."""
+    if any(t.get("song") for t in state["tracks"]):
+        return [t for t in state["tracks"] if t.get("song") and t["status"] == "approved"]
     return [t for t in state["tracks"] if t.get("hymn_id") and t["status"] == "approved"]
 
 
@@ -415,17 +439,20 @@ def compilation(cfg: dict, state: dict, day: dt.date, theme: str) -> None:
         for t in {t["id"]: t for t in order}.values():
             files[t["id"]] = storage.get(t["tag"], tmp / t["id"]) / "audio.mp3"
         starts = video.make_mix([files[t["id"]] for t in order], tmp / "mix.mp3", cc["crossfade_seconds"])
-        mix_art = art.generate(cfg, {"art_scene": seo.COMPILATIONS[theme]["scene"]}, tmp / "art.png")
+        comps = seo.SONG_COMPILATIONS if is_songs(cfg) else seo.COMPILATIONS
+        mix_art = art.generate(cfg, {"art_scene": comps[theme]["scene"]}, tmp / "art.png")
         storage.put(cid, [tmp / "mix.mp3", mix_art], title=f"{theme.title()} compilation {day}")
         length = video.duration(tmp / "mix.mp3")
-        title = seo.compilation_title(theme, length, day)
+        title = (seo.song_compilation_title(theme, length) if is_songs(cfg)
+                 else seo.compilation_title(theme, length, day))
         chapters = [(s, t["title"]) for s, t in zip(starts, order)]
-        ts = slack.post(f"📼 *{title}*\n{len(order)} tracks ({len({t['hymn_id'] for t in order})} hymns)  ·  "
+        ts = slack.post(f"📼 *{title}*\n{len(order)} tracks ({len({t['id'] for t in order})} different)  ·  "
                         f"{_mmss(length)}\nReact ✅ to publish it, ❌ to skip.")
         slack.upload(mix_art, ts, title="compilation art")
     state["mixes"].append({"id": cid, "kind": "mix", "comp": theme, "week": cid, "status": "pending",
                            "title": title, "tag": cid, "slack_ts": ts, "chapters": chapters,
-                           "n_hymns": len({t["hymn_id"] for t in order}), "seconds": round(length, 1),
+                           "n_hymns": len({t["id"] for t in order}), "seconds": round(length, 1),
+                           "songs": is_songs(cfg),
                            "track_ids": [t["id"] for t in order]})
 
 
@@ -435,14 +462,22 @@ def publish_compilation(cfg: dict, item: dict) -> None:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         get_storage().get(item["tag"], tmp)
-        label = {"sleep": "Lofi Hymns for Sleep", "study": "Lofi Hymns for Study",
-                 "sunday": "Sunday Morning Lofi Hymns"}[theme]
+        if item.get("songs"):
+            label = seo.SONG_COMPILATIONS[theme]["label"]
+        else:
+            label = {"sleep": "Lofi Hymns for Sleep", "study": "Lofi Hymns for Study",
+                     "sunday": "Sunday Morning Lofi Hymns"}[theme]
         mp4 = video.render_video(tmp / "art.png", tmp / "mix.mp3", tmp / "mix.mp4", label, cfg["brand"],
                                  size=(1920, 1080), crf=22)
         thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", label,
                                 subtitle=seo.dur_label(item["seconds"]).upper())
-        desc = seo.compilation_description(cfg, theme, item["chapters"], item["n_hymns"])
-        _deliver(cfg, item, mp4, thumb, item["title"], desc, seo.compilation_tags(theme))
+        if item.get("songs"):
+            desc = seo.song_compilation_description(cfg, theme, item["chapters"], item["n_hymns"])
+            tags = seo.song_compilation_tags(theme)
+        else:
+            desc = seo.compilation_description(cfg, theme, item["chapters"], item["n_hymns"])
+            tags = seo.compilation_tags(theme)
+        _deliver(cfg, item, mp4, thumb, item["title"], desc, tags)
 
 
 def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
@@ -462,18 +497,34 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
         tmp = Path(td)
         kit_dir = tmp / "kit"
         kit_dir.mkdir()
-        cover = art.generate(cfg, {"art_scene": "an old open hymnal resting on a rocking chair on the porch at dusk, "
+        cover = art.generate(cfg, {"art_scene": "an old open Bible resting on a rocking chair on the porch at dusk, "
                                                 "warm string lights, fireflies, misty mountains"}, tmp / "art.png")
         lines, credits = [], []
         for i, t in enumerate(ready, 1):
             d = storage.get(t["tag"], tmp / t["id"])
             safe = "".join(ch for ch in t["title"] if ch.isalnum() or ch in " -'").strip()
             video.to_master(d / "audio.mp3", kit_dir / f"{i:02d} - {safe}.flac")
-            h = hymn.by_id(t["hymn_id"])
-            lines.append(f"{i:02d}. {t['title']} (Lofi Hymn)")
-            credits.append(f"{t['title']}: {h.get('credit', '')}")
+            if t.get("song"):
+                lines.append(f"{i:02d}. {t['title']}")
+                credits.append(f"[{t['title']}] ({t['song']['scripture']})\n{songs.lyrics_text(t['song'])}")
+            else:
+                h = hymn.by_id(t["hymn_id"])
+                lines.append(f"{i:02d}. {t['title']} (Lofi Hymn)")
+                credits.append(f"{t['title']}: {h.get('credit', '')}")
         video.square_cover(cover, kit_dir / "cover-3000x3000.jpg")
-        (kit_dir / "RELEASE-INFO.txt").write_text(
+        if ready[0].get("song"):
+            (kit_dir / "RELEASE-INFO.txt").write_text(
+                f"Release title: {ep_name}\nArtist: {cfg['artist']}\n"
+                f"Type: {'EP' if len(ready) <= 6 else 'Album'}\nGenre: Christian & Gospel\n\n"
+                "Tracklist (upload in this order)\n" + "\n".join(lines) + "\n\n"
+                "Songwriter: your legal name (the songs are original). Not covers.\n"
+                "DistroKid AI disclosure: answer YES (music and vocals made with Eleven Music by ElevenLabs,\n"
+                "commercial plan; lyrics written with AI assistance). No explicit content.\n"
+                "Release date = 1 week out. Skip the YouTube Content ID add-on (it can claim your own videos).\n\n"
+                "Lyrics (paste into DistroKid's lyrics field if you like)\n\n" + "\n\n".join(credits) + "\n",
+                encoding="utf-8")
+        else:
+            (kit_dir / "RELEASE-INFO.txt").write_text(
             f"Release title: {ep_name}\nArtist: {cfg['artist']}\n"
             f"Type: {'EP' if len(ready) <= 6 else 'Album'}\n"
             "Genre: Christian & Gospel (secondary: Hip Hop/Rap) — or 'Lo-Fi' if offered\n\n"
@@ -492,7 +543,7 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
                 z.write(f, f.name)
         storage.put(f"hymn-ep-{n}", [kit], title=f"{ep_name} — DistroKid kit")
         ets = slack.post(
-            f"💿 *Spotify release kit: {ep_name}* ({len(ready)} hymns)\n"
+            f"💿 *Spotify release kit: {ep_name}* ({len(ready)} songs)\n"
             f"Download: {storage.url(f'hymn-ep-{n}')}\n"
             "On a computer: distrokid.com → Upload → drop in the FLACs and cover, copy details from "
             "RELEASE-INFO.txt (it explains the public-domain and AI questions). About 5 minutes.")
@@ -501,3 +552,86 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
     for t in ready:
         t["ep_id"] = f"hymn-ep-{n}"
     state["counters"]["hymn_ep"] = n
+
+
+# ================================================================ Porchlight Worship (original songs)
+
+def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) -> dict | None:
+    month = day.strftime("%Y-%m")
+    rng = random.Random(f"song-{day.isoformat()}-{attempt}")
+    song = songs.write_song(cfg, day, state, rng)
+    chunks = songs.build_plan(song, song["style"], song["voice"], song["bpm"],
+                              max_seconds=cfg["schedule"].get("song_max_seconds", 230))
+    seconds = sum(c["duration_ms"] for c in chunks) / 1000
+    budget = cfg["music"]["monthly_minutes_budget"]
+    used = st.minutes_used(state, month)
+    if used + seconds / 60 > budget:
+        slack.post(f"⚠️ Monthly music budget reached ({used:.0f}/{budget} min). "
+                   f"No new song for {day:%b %d}. It resets next month — or raise "
+                   "`monthly_minutes_budget` in config.yaml if you upgrade your ElevenLabs plan.")
+        return None
+    tid = day.isoformat() + (f"-r{attempt}" if attempt else "")
+    tag = f"track-{tid}"
+    lyrics = songs.lyrics_text(song)
+    fallback_prompt = (f"{songs.STYLES[song['style']]['label']}, {', '.join(songs.STYLES[song['style']]['styles'])}, "
+                       f"{song['voice']}, about {song['bpm']} BPM, polished radio-ready mix. Lyrics:\n{lyrics}")
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        music.compose_song(cfg, chunks, tmp / "audio.mp3", fallback_prompt)
+        st.add_usage(state, month, seconds)
+        image = art.generate(cfg, {"art_scene": song["art_scene"], "title": song["title"]}, tmp / "art.png")
+        song["chunks"] = [{"start": c["_start"], "end": c["_start"] + c["duration_ms"] / 1000,
+                           "name": c["_name"], "lines": c["_lines"]} for c in chunks]
+        (tmp / "concept.json").write_text(songs.json_safe(song))
+        get_storage().put(tag, [tmp / "audio.mp3", image, tmp / "concept.json"], title=f"{song['title']} ({tid})")
+        real_len = video.duration(tmp / "audio.mp3")
+        used = st.minutes_used(state, month)
+        note = "\n_(Claude was unavailable — used a backup song)_" if song.get("fallback") else ""
+        ts = slack.post(
+            f"🎶 *{song['title']}* · {song['style_label']} · {song['voice']}  ·  {day:%a %b %d}  ·  "
+            f"{_mmss(real_len)}\n_{song['scripture']} · about {song['theme']}_\n"
+            "▶️ Listen + lyrics + art in the thread.\n"
+            "React ✅ to publish   🔁 write a new song   ❌ to skip today\n"
+            f"_Music budget: {used:.0f}/{budget} min this month_{note}")
+        slack.upload(tmp / "audio.mp3", ts, title=f"{song['title']}.mp3")
+        slack.upload(image, ts, title=f"{song['title']} — art")
+        slack.post(f"*Lyrics*\n```{lyrics[:3500]}```", ts)
+    track = {"id": tid, "kind": "track", "series": "songs", "date": day.isoformat(), "status": "pending",
+             "title": song["title"], "song": song, "song_style": song["style"], "song_voice": song["voice"],
+             "song_theme": song["theme"], "seconds": round(real_len, 1), "vocal": True, "tag": tag,
+             "slack_ts": ts, "attempt": attempt, "created_at": dt.datetime.utcnow().isoformat() + "Z"}
+    state["tracks"].append(track)
+    return track
+
+
+def publish_song_track(cfg: dict, item: dict) -> None:
+    slack.post("⏳ Approved — rendering the lyric video and the Short…", item["slack_ts"])
+    song = item["song"]
+    sections = song["chunks"]
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        get_storage().get(item["tag"], tmp)
+        mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", sections,
+                                       song["title"], cfg["brand"])
+        thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO")
+        c0 = next((c for c in sections if "chorus" in c["name"].lower()), sections[min(1, len(sections) - 1)])
+        short_len = min(cfg["shorts"].get("seconds", 45), max(20.0, c0["end"] - c0["start"] + 6))
+        short_mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", sections,
+                                             song["title"], cfg["brand"], size=(1080, 1920),
+                                             start=max(0.0, c0["start"] - 1.5), seconds=short_len,
+                                             vertical_title=song["title"])
+        chapters: list[tuple[float, str]] = []
+        for c in sections:  # YouTube chapters: first at 0:00, each at least 10 s long
+            if not chapters:
+                chapters.append((0.0, c["name"]))
+            elif c["start"] - chapters[-1][0] < 10:
+                chapters[-1] = (chapters[-1][0], f"{chapters[-1][1]} & {c['name']}")
+            else:
+                chapters.append((c["start"], c["name"]))
+        title = seo.song_title(song, cfg["brand"])
+        desc = seo.song_description(cfg, song, songs.lyrics_text(song), chapters)
+        tags = seo.song_tags(song)
+        short = {"mp4": short_mp4, "title": seo.song_short_title(song),
+                 "desc": seo.song_short_description(cfg, song), "tags": tags[:12]} \
+            if cfg["shorts"].get("enabled", True) else None
+        _deliver(cfg, item, mp4, thumb, title, desc, tags, short)

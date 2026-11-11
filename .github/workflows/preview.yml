@@ -1,12 +1,12 @@
-name: Hymn preview
+name: Preview
 
-# Try a hymn arrangement without queueing anything: Actions → Hymn preview → Run workflow.
-# Uses about 2 minutes of the ElevenLabs music budget.
+# Make one song (or hymn, in the hymns format) and post it to Slack without queueing anything:
+# Actions → Preview → Run workflow. A song uses ~3.5 minutes of the ElevenLabs music budget.
 on:
   workflow_dispatch:
     inputs:
       hymn:
-        description: "Hymn id from porchlight/data/hymns.json (e.g. amazing_grace), or blank for random"
+        description: "Hymns format only: hymn id (e.g. amazing_grace), or blank for random"
         type: string
         default: ""
       seconds:

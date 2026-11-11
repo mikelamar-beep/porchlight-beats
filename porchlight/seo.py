@@ -156,3 +156,110 @@ def compilation_tags(theme: str) -> list[str]:
          "study": ["hymns for studying", "bible study music", "christian study music", "lofi study"],
          "sunday": ["sunday morning hymns", "quiet time music", "morning devotion music", "lofi morning"]}[theme]
     return list(dict.fromkeys(t + BASE_TAGS + ["lofi hymns mix", "hymn compilation", "1 hour lofi hymns"]))
+
+
+# ================================================================ Porchlight Worship (original songs)
+
+SONG_KIND = {
+    "modern_worship": ("New Worship Song", "#worship"),
+    "acoustic_worship": ("Acoustic Worship Song", "#acousticworship"),
+    "country_gospel": ("Country Gospel Song", "#countrygospel"),
+    "ccm_pop": ("New Christian Song", "#christianmusic"),
+    "gospel_choir": ("Gospel Song", "#gospel"),
+    "piano_ballad": ("Worship Ballad", "#worship"),
+}
+
+SONG_TAGS = ["new christian music", "christian songs", "worship songs", "new worship songs",
+             "christian music with lyrics", "worship songs with lyrics", "praise and worship", "gospel music",
+             "christian music 2026", "porchlight worship"]
+
+
+def song_title(song: dict, brand: str) -> str:
+    kind = SONG_KIND.get(song.get("style"), ("New Christian Song", ""))[0]
+    for t in (f"{song['title']} (Lyric Video) | {kind} – {brand}", f"{song['title']} (Lyric Video) | {kind}",
+              f"{song['title']} | {kind}"):
+        if len(t) <= 100:
+            return t
+    return _cap(song["title"], 100)
+
+
+def song_short_title(song: dict) -> str:
+    tag = SONG_KIND.get(song.get("style"), ("", "#christianmusic"))[1]
+    return _cap(f"{song['title']} 🙏 new worship song #shorts {tag} #christianmusic", 100)
+
+
+def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[float, str]]) -> str:
+    kind = SONG_KIND.get(song.get("style"), ("New Christian Song", "#christianmusic"))
+    label = song.get("style_label", "worship song")
+    label = label if label.endswith(("anthem", "ballad", "song")) else f"{label} song"
+    lines = [f"\"{song['title']}\" — a new original {label} about "
+             f"{song.get('theme', 'faith')}, inspired by {song['scripture']}.",
+             f"Lyrics below 👇 · A new Christian song every day from {cfg['brand']}.", "",
+             song.get("description", "").strip(), ""]
+    if len(chapters) >= 3:
+        lines.append("⏱️ Song sections")
+        lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
+        lines.append("")
+    lines += ["📖 Lyrics", lyrics, "",
+              f"🎵 Written and produced by {cfg['brand']} · {song['scripture']}",
+              f"🔔 Subscribe for a new worship song every day.", "",
+              cfg["youtube"]["song_disclosure"], "",
+              f"#worship #christianmusic {kind[1] if kind[1] not in ('#worship', '#christianmusic') else '#newmusic'}"]
+    return "\n".join(lines)[:4900]
+
+
+def song_short_description(cfg: dict, song: dict) -> str:
+    return (f"\"{song['title']}\" — full lyric video on the channel 🙏 ({song['scripture']})\n\n"
+            f"{cfg['youtube']['song_disclosure']}\n\n#shorts #worship #christianmusic")
+
+
+def song_tags(song: dict) -> list[str]:
+    t = song["title"].lower().replace(",", "")
+    kind = SONG_KIND.get(song.get("style"), ("new christian song", ""))[0].lower()
+    tags = [t, f"{t} lyrics", f"{t} song", kind, f"songs about {song.get('theme', 'faith')}",
+            song["scripture"].lower()] + SONG_TAGS + list(song.get("tags", []))
+    out, total = [], 0
+    for x in dict.fromkeys(tags):
+        if total + len(x) + 2 > 480:
+            break
+        out.append(x)
+        total += len(x) + 2
+    return out
+
+
+SONG_COMPILATIONS = {
+    "sleep": {"title": "Peaceful Worship Songs for Prayer 🕯️ {dur} of Calm Christian Music",
+              "hook": "Calm, prayerful worship songs for quiet time, prayer and winding down.",
+              "label": "Peaceful Worship Songs",
+              "scene": "the porch late at night, a single lantern glowing on an open Bible, rocking chair with a quilt, "
+                       "stars and fireflies over dark mountains, deep blue and amber tones"},
+    "study": {"title": "Morning Worship ☀️ {dur} of Uplifting New Christian Songs",
+              "hook": "Uplifting new Christian songs to start the day with coffee, prayer and praise.",
+              "label": "Morning Worship",
+              "scene": "sunrise over misty North Georgia mountains from the porch, coffee mug on the railing, "
+                       "golden light, dew on the grass"},
+    "sunday": {"title": "Sunday Worship Songs 🙏 {dur} of New Christian Worship Music",
+               "hook": "A Sunday playlist of brand-new worship songs, back to back.",
+               "label": "Sunday Worship Songs",
+               "scene": "a small white country church with its doors open on a Sunday morning, seen from a porch "
+                        "across the valley, soft sun and autumn trees"},
+}
+
+
+def song_compilation_title(theme: str, seconds: float) -> str:
+    return _cap(SONG_COMPILATIONS[theme]["title"].format(dur=dur_label(seconds)), 100)
+
+
+def song_compilation_description(cfg: dict, theme: str, chapters: list[tuple[float, str]], n: int) -> str:
+    lines = [SONG_COMPILATIONS[theme]["hook"], f"{n} original songs from {cfg['brand']}. 🙏", "", "⏱️ Tracklist"]
+    lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
+    lines += ["", f"🔔 Subscribe for a new worship song every day.", "", cfg["youtube"]["song_disclosure"], "",
+              "#worship #christianmusic #worshipsongs"]
+    return "\n".join(lines)[:4900]
+
+
+def song_compilation_tags(theme: str) -> list[str]:
+    extra = {"sleep": ["peaceful worship songs", "prayer music", "calm christian music"],
+             "study": ["morning worship songs", "uplifting christian songs", "morning devotion music"],
+             "sunday": ["sunday worship songs", "worship playlist", "church songs"]}[theme]
+    return list(dict.fromkeys(extra + SONG_TAGS + ["worship songs playlist", "1 hour worship songs"]))

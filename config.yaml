@@ -1,9 +1,10 @@
 # Porchlight Beats — automation settings
 # Edit this file on GitHub (pencil icon) to change behavior. No code changes needed.
 
-artist: "Porchlight Beats"          # artist name on Spotify/DistroKid (keep it the same forever)
-brand: "Porchlight Hymns"           # how the channel describes itself in titles/descriptions
-format: "hymns"                     # hymns = public-domain hymns arranged as lofi · lofi = original lofi beats
+artist: "Porchlight Worship"        # artist name on Spotify/DistroKid (keep it the same forever)
+brand: "Porchlight Worship"         # how the channel describes itself in titles/descriptions
+format: "songs"                     # songs = brand-new original Christian songs with vocals (current)
+                                    # hymns = public-domain hymns as lofi · lofi = original lofi beats
 timezone: "America/New_York"
 
 schedule:
@@ -15,11 +16,14 @@ schedule:
     3: study               # Thursday
     6: sunday              # Sunday
   bpm: [72, 80]            # hymn arrangement tempo range
+  song_max_seconds: 230    # songs format: longest song (~3:50); typical songs land around 3:00-3:40
   track_seconds: [228, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
   video_plays: 3             # daily YouTube video plays the song 3× with crossfades (~12 min)
 
 music:                      # ElevenLabs Eleven Music (official API)
   model_id: "music_v2_5"
+  song_model_id: "music_v2_5"      # songs format: composition plans need music_v2 / music_v2_5
+  song_output_format: "mp3_48000_192"
   output_format: "mp3_44100_192"
   monthly_minutes_budget: 125   # Creator plan ≈134 min; keep a little headroom
   base_style: >
@@ -59,7 +63,11 @@ youtube:
     Hymn melodies and harmonies are in the public domain (via the Open Hymnal Project) and arranged by
     Porchlight Beats. Drum grooves are made with AI (ElevenLabs) and artwork with AI tools; every track is hand-picked.
 
-shorts:                     # hymns format: a 45-second vertical Short with every approved hymn
+  song_disclosure: >-
+    Original song: lyrics written and the song produced with AI tools (Claude, ElevenLabs Eleven Music),
+    artwork made with AI; every song is reviewed and hand-picked by Porchlight Worship.
+
+shorts:                     # a 45-second vertical Short with every approved song (chorus, with lyrics)
   enabled: true
   seconds: 45
 
@@ -71,7 +79,7 @@ compilations:
 weekly:
   min_tracks: 3             # need at least this many approved tracks for a mix/EP
   crossfade_seconds: 4
-  ep_name_template: "Porch Hymns, Vol. {n}"     # hymns format (lofi format used "Porch Sessions, Vol. {n}")
+  ep_name_template: "Porch Worship, Vol. {n}"   # (hymns used "Porch Hymns", lofi "Porch Sessions")
   mix_title_template: "Porch Sessions Vol. {n} 🌙 lofi beats to relax & study to"
 
 slack:
