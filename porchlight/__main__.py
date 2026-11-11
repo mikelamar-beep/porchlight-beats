@@ -286,6 +286,13 @@ def main() -> None:
             st.save(state)
         elif cmd == "selftest":
             selftest(cfg)
+        elif cmd == "ytauth":
+            from . import ytauth
+            code = sys.argv[2] if len(sys.argv) > 2 else ""
+            if code:
+                ytauth.exchange(code)
+            else:
+                print("OPEN THIS LINK:", ytauth.auth_url())
         elif cmd == "brandkit":
             brand_kit(cfg)
         elif cmd == "approve":

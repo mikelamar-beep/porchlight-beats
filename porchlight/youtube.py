@@ -10,9 +10,11 @@ def _client():
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
 
+    from .ytauth import stored_refresh_token
+
     creds = Credentials(
         token=None,
-        refresh_token=env("YT_REFRESH_TOKEN"),
+        refresh_token=stored_refresh_token() or env("YT_REFRESH_TOKEN"),
         client_id=env("YT_CLIENT_ID"),
         client_secret=env("YT_CLIENT_SECRET"),
         token_uri="https://oauth2.googleapis.com/token",
