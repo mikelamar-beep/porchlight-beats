@@ -71,13 +71,33 @@ SYSTEM = """You are an award-winning Christian songwriter writing ORIGINAL songs
 warm, Southern, front-porch heart (North Georgia mountains, string lights, open Bibles, small-town churches).
 Write singable, sincere, Bible-grounded lyrics with fresh imagery: never quote or closely echo any existing song,
 never name real artists, and avoid worn-out clichés. Scripture may be paraphrased or quoted from the KJV or WEB.
-Reply with ONLY a JSON object, no commentary."""
+Always answer by calling the write_song tool."""
+
+SONG_TOOL = {
+    "name": "write_song",
+    "description": "Deliver the finished song.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "title": {"type": "string"},
+            "scripture": {"type": "string"},
+            "sections": {"type": "array", "items": {"type": "object", "properties": {
+                "name": {"type": "string"},
+                "lines": {"type": "array", "items": {"type": "string"}},
+                "feel": {"type": "string"}}, "required": ["name", "lines"]}},
+            "art_scene": {"type": "string"},
+            "description": {"type": "string"},
+            "tags": {"type": "array", "items": {"type": "string"}},
+        },
+        "required": ["title", "scripture", "sections", "art_scene", "description", "tags"],
+    },
+}
 
 USER = """Write today's song.
 Date: {date} ({season}). Theme to explore: {theme}. Sound: {style_label}. Vocals: {voice}. Tempo: about {bpm} BPM.
 Recent titles to avoid repeating or resembling: {recent}
 
-Return JSON with exactly these keys:
+Call the write_song tool with:
 - "title": short, memorable, original (2-5 words)
 - "scripture": the verse reference it is built on, e.g. "Lamentations 3:22-23"
 - "sections": an ordered list of song sections. Use this shape (you may add a Pre-Chorus or Tag):
@@ -207,10 +227,14 @@ def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict
                 r = request("POST", "https://api.anthropic.com/v1/messages",
                             headers={"x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01",
                                      "content-type": "application/json"},
-                            json={"model": cfg["concept"]["model"], "max_tokens": 2500,
-                                  "system": SYSTEM.format(brand=cfg["brand"]),
-                                  "messages": [{"role": "user", "content": prompt}]}, timeout=180)
-                c = _parse_json("".join(b.get("text", "") for b in r.json().get("content", [])))
+                            json={"model": cfg["concept"].get("song_model", cfg["concept"]["model"]),
+                                  "max_tokens": 4000, "system": SYSTEM.format(brand=cfg["brand"]),
+                                  "tools": [SONG_TOOL], "tool_choice": {"type": "tool", "name": "write_song"},
+                                  "messages": [{"role": "user", "content": prompt}]}, timeout=240)
+                blocks = r.json().get("content", [])
+                c = next((b["input"] for b in blocks if b.get("type") == "tool_use"), None)
+                if c is None:
+                    c = _parse_json("".join(b.get("text", "") for b in blocks))
                 _validate(c)
                 song = c
                 break

@@ -49,6 +49,7 @@ art:                        # OpenAI Images API
 
 concept:                    # Claude writes titles, prompts, descriptions, lyrics
   model: "claude-sonnet-5-5"
+  song_model: "claude-opus-5-5"     # songs format: the songwriter (one call a day, ~10¢)
 
 youtube:
   # manual = after you approve, Slack gets the finished MP4 + copy/paste title & description
