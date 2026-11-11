@@ -166,6 +166,49 @@
       "attempt": 0,
       "created_at": "2026-11-10T14:14:47.791274Z",
       "approved_at": "2026-11-10T15:12:17.979499Z"
+    },
+    {
+      "id": "2026-11-11",
+      "kind": "track",
+      "series": "hymns",
+      "date": "2026-11-11",
+      "status": "pending",
+      "title": "Be Thou My Vision",
+      "hymn_id": "be_thou_my_vision",
+      "concept": {
+        "art_scene": "On a late-fall evening in the North Georgia mountains, a single glowing lantern sits on the worn porch rail beside an open hymnal, its pages lit gold while strings of warm lights glow against the dusk, and a distant white steeple catches the last light above the misty ridgeline as a few final fireflies drift past the rocking chair.",
+        "description": "Be Thou My Vision is an ancient Irish prayer that has comforted believers for generations, asking for nothing more than God's presence to be the light of every waking and sleeping hour. Settle onto the porch with us as these gentle lofi arrangements carry that simple devotion into your evening. Let it be a quiet backdrop for prayer, Scripture study, rest, or simply unwinding after a long day.",
+        "tags": [
+          "be thou my vision lofi",
+          "lofi hymns",
+          "christian lofi",
+          "devotion hymn instrumental",
+          "cozy hymn music",
+          "peaceful prayer music"
+        ],
+        "drum_flavor": "soft brushed snare with a muted kick and a slow, unhurried shaker, settling into a gentle late-fall sway",
+        "title": "Be Thou My Vision",
+        "render": {
+          "passes": 4,
+          "bpm": 76.0,
+          "seconds": 239.2,
+          "melody_start": 7.14,
+          "sung": [],
+          "pass_starts": [
+            7.14,
+            63.99,
+            120.83,
+            177.68
+          ]
+        }
+      },
+      "seconds": 239.2,
+      "vocal": false,
+      "melody_start": 7.14,
+      "tag": "track-2026-11-11",
+      "slack_ts": "1794406780.128299",
+      "attempt": 0,
+      "created_at": "2026-11-11T14:19:41.780065Z"
     }
   ],
   "mixes": [
@@ -205,7 +248,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 2027
+    "2026-11": 2266
   },
   "counters": {
     "weekly": 1
