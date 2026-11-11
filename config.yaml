@@ -55,7 +55,7 @@ youtube:
   # manual = after you approve, Slack gets the finished MP4 + copy/paste title & description
   #          (use this until Google approves your API audit — see SETUP.md step 7)
   # api    = after you approve, it uploads and publishes to YouTube automatically
-  mode: "manual"
+  mode: "api"
   privacy: "public"
   category_id: "10"         # Music
   tags: ["lofi", "lofi hip hop", "chillhop", "study music", "relaxing music",

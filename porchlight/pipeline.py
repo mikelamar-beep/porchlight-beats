@@ -167,7 +167,13 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
              short: dict | None = None) -> None:
     ts = item["slack_ts"]
     if cfg["youtube"].get("mode") == "api":
-        vid = youtube.upload(cfg, mp4, title, desc, tags, thumb)
+        try:
+            vid = youtube.upload(cfg, mp4, title, desc, tags, thumb)
+        except Exception as e:  # never lose an approved video: fall back to the manual hand-off
+            slack.post(f"⚠️ YouTube upload failed ({str(e)[:180]}). Here's the manual version instead.", ts)
+            _deliver({**cfg, "youtube": {**cfg["youtube"], "mode": "manual"}}, item, mp4, thumb, title, desc,
+                     tags, short)
+            return
         item["youtube_id"] = vid
         msg = f"✅ Live on YouTube: https://youtu.be/{vid}"
         if short:
