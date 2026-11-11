@@ -1,11 +1,11 @@
 name: Daily track
 
-# Runs at 13:05 and 14:05 UTC so it lands at ~9 AM New York time in both EDT and EST.
+# Runs at 10:55 and 11:55 UTC: 6:55 AM New York time in both EDT and EST, so the song is in Slack by ~7 AM.
 # The script itself checks the local hour and skips if today's track already exists.
 on:
   schedule:
-    - cron: "5 13 * * *"
-    - cron: "5 14 * * *"
+    - cron: "55 10 * * *"
+    - cron: "55 11 * * *"
   workflow_dispatch:
     inputs:
       force:

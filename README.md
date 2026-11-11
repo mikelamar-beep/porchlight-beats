@@ -1,11 +1,11 @@
 # 🕯️ Porchlight Hymns — lofi hymns, on autopilot
 
-Every morning at 9 AM ET a public-domain hymn, rearranged as cozy lofi, lands in Slack with its artwork.
+Every morning at 7 AM ET a public-domain hymn, rearranged as cozy lofi, lands in Slack with its artwork.
 React ✅ and the full video **plus a YouTube Short** are published. Tuesdays, Thursdays and Sundays you also get a
 one-hour compilation, and Sundays a ready-to-upload Spotify kit.
 
 ```
- 9:00 AM  GitHub Actions wakes up
+ 7:00 AM  GitHub Actions wakes up
           ├─ picks today's hymn (no repeats; carols from Nov 20 to Jan 6, about every other day in December)
           ├─ ElevenLabs makes an original lofi drum groove (drums only, nothing copyrighted in the prompt)
           ├─ the real hymn melody + its public-domain 4-part harmony is played on Rhodes / bell / guitar / bass

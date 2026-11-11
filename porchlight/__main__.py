@@ -61,23 +61,10 @@ def preview(cfg: dict, hymn_id: str | None, seconds: int) -> None:
     from . import concept, hymn, music
     state = st.load()
     day = pipeline.now(cfg).date()
-    if pipeline.is_songs(cfg):  # original-song format: write and produce one song, post it, queue nothing
-        from . import songs
-        song = songs.write_song(cfg, day, state, random.Random())
-        chunks = songs.build_plan(song, song["style"], song["voice"], song["bpm"],
-                                  max_seconds=cfg["schedule"].get("song_max_seconds", 230))
-        secs = sum(c["duration_ms"] for c in chunks) / 1000
-        lyrics = songs.lyrics_text(song)
-        with tempfile.TemporaryDirectory() as td:
-            out = Path(td) / "song.mp3"
-            music.compose_song(cfg, chunks, out, f"{song['style_label']}, {song['voice']}. Lyrics:\n{lyrics}")
-            st.add_usage(state, day.strftime("%Y-%m"), secs)
-            st.save(state)
-            ts = slack.post(f"🎧 *Preview:* {song['title']} · {song['style_label']} · {song['voice']} · "
-                            f"{song['scripture']} (not queued, nothing gets published)")
-            slack.upload(out, ts, title=f"{song['title']} (preview).mp3")
-            slack.post(f"*Lyrics*\n```{lyrics[:3500]}```", ts)
-        print(song["title"], song["style"], secs)
+    if pipeline.is_songs(cfg):  # original-song format: a bonus song that goes through the normal ✅ flow
+        track = pipeline.create_song_track(cfg, state, day, preview=True)
+        st.save(state)
+        print(track and (track["id"], track["title"]))
         return
     h = hymn.by_id(hymn_id) if hymn_id else hymn.pick(state, day, random.Random())
     c = concept.make_hymn_concept(cfg, h, day)

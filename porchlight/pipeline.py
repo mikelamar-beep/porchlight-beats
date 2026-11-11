@@ -34,11 +34,12 @@ def daily(cfg: dict) -> None:
         return
     state = st.load()
     today = n.date().isoformat()
-    if any(t["date"] == today for t in state["tracks"]) and not forced:
+    dailies = [t for t in state["tracks"] if t["date"] == today and not t.get("preview")]
+    if dailies and not forced:
         print(f"[daily] track for {today} already exists")
     else:
         # A forced re-make replaces today's earlier version(s) and needs a fresh asset tag.
-        same_day = [t for t in state["tracks"] if t["date"] == today]
+        same_day = dailies
         for t in same_day:
             if t["status"] in ("pending", "approved"):
                 t["status"] = "replaced"
@@ -66,9 +67,9 @@ def is_songs(cfg: dict) -> bool:
 
 
 def create_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
-                 hymn_id: str | None = None) -> dict | None:
+                 hymn_id: str | None = None, preview: bool = False) -> dict | None:
     if is_songs(cfg):
-        return create_song_track(cfg, state, day, attempt)
+        return create_song_track(cfg, state, day, attempt, preview=preview)
     if is_hymns(cfg):
         return create_hymn_track(cfg, state, day, attempt, hymn_id)
     month = day.strftime("%Y-%m")
@@ -137,7 +138,7 @@ def poll(cfg: dict) -> None:
                        else "🔁 Making a new version…", item["slack_ts"])
             st.save(state)
             create_track(cfg, state, dt.date.fromisoformat(item["date"]), item.get("attempt", 0) + 1,
-                         hymn_id=item.get("hymn_id"))
+                         hymn_id=item.get("hymn_id"), preview=bool(item.get("preview")))
         elif d == "reroll":
             slack.post("🔁 Re-rolls only work on daily tracks. React ✅ or ❌ on the mix.", item["slack_ts"])
             continue
@@ -563,9 +564,13 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
 
 # ================================================================ Porchlight Worship (original songs)
 
-def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) -> dict | None:
+def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
+                      preview: bool = False) -> dict | None:
+    """preview=True makes an extra song (from the Preview workflow): same Slack flow, ✅ publishes it as a
+    bonus upload, and it never stands in for the day's scheduled song."""
     month = day.strftime("%Y-%m")
-    rng = random.Random(f"song-{day.isoformat()}-{attempt}")
+    n_prev = sum(1 for t in state["tracks"] if t["date"] == day.isoformat() and t.get("preview"))
+    rng = random.Random(f"song-{day.isoformat()}-{attempt}" + (f"-p{n_prev}" if preview else ""))
     song = songs.write_song(cfg, day, state, rng)
     chunks = songs.build_plan(song, song["style"], song["voice"], song["bpm"],
                               max_seconds=cfg["schedule"].get("song_max_seconds", 230))
@@ -577,7 +582,7 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) ->
                    f"No new song for {day:%b %d}. It resets next month — or raise "
                    "`monthly_minutes_budget` in config.yaml if you upgrade your ElevenLabs plan.")
         return None
-    tid = day.isoformat() + (f"-r{attempt}" if attempt else "")
+    tid = f"{day.isoformat()}-p{n_prev + 1}" if preview else day.isoformat() + (f"-r{attempt}" if attempt else "")
     tag = f"track-{tid}"
     lyrics = songs.lyrics_text(song)
     fallback_prompt = (f"{songs.STYLES[song['style']]['label']}, {', '.join(songs.STYLES[song['style']]['styles'])}, "
@@ -594,11 +599,13 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) ->
         real_len = video.duration(tmp / "audio.mp3")
         used = st.minutes_used(state, month)
         note = "\n_(Claude was unavailable — used a backup song)_" if song.get("fallback") else ""
+        head = "🎧 *Preview (bonus song)*: " if preview else "🎶 "
+        skip = "❌ to discard it" if preview else "❌ to skip today"
         ts = slack.post(
-            f"🎶 *{song['title']}* · {song['style_label']} · {song['voice']}  ·  {day:%a %b %d}  ·  "
+            f"{head}*{song['title']}* · {song['style_label']} · {song['voice']}  ·  {day:%a %b %d}  ·  "
             f"{_mmss(real_len)}\n_{song['scripture']} · about {song['theme']}_\n"
             "▶️ Listen + lyrics + art in the thread.\n"
-            "React ✅ to publish   🔁 write a new song   ❌ to skip today\n"
+            f"React ✅ to publish   🔁 write a new song   {skip}\n"
             f"_Music budget: {used:.0f}/{budget} min this month_{note}")
         slack.upload(tmp / "audio.mp3", ts, title=f"{song['title']}.mp3")
         slack.upload(image, ts, title=f"{song['title']} — art")
@@ -607,6 +614,8 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0) ->
              "title": song["title"], "song": song, "song_style": song["style"], "song_voice": song["voice"],
              "song_theme": song["theme"], "seconds": round(real_len, 1), "vocal": True, "tag": tag,
              "slack_ts": ts, "attempt": attempt, "created_at": dt.datetime.utcnow().isoformat() + "Z"}
+    if preview:
+        track["preview"] = True
     state["tracks"].append(track)
     return track
 

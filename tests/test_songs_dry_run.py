@@ -18,6 +18,7 @@ os.environ["PORCHLIGHT_DRY_RUN"] = "1"
 os.environ["PORCHLIGHT_STATE"] = str(tmp / "tracks.json")
 cfg_text = (ROOT / "config.yaml").read_text()
 assert 'format: "songs"' in cfg_text
+cfg_text = cfg_text.replace('mode: "api"', 'mode: "manual"')  # check the Slack hand-off text too
 cfg_text = cfg_text.replace("song_max_seconds: 230", "song_max_seconds: 50").replace("minutes: 60 ", "minutes: 2 ")
 (tmp / "config.yaml").write_text(cfg_text)
 os.environ["PORCHLIGHT_CONFIG"] = str(tmp / "config.yaml")
@@ -85,4 +86,25 @@ assert "original" in info and "[Chorus]" in info, info[:400]
 log = "\n".join(json.loads(x)["text"] for x in (slack.FAKE_DIR / "messages.log").read_text().splitlines())
 assert log.count("short.mp4") == 5 and "(Lyric Video)" in log and "📖 Lyrics" in log and "*Lyrics*" in log
 assert "Intro & " in log or "00:00" in log
+
+# previews: a bonus song with the normal ✅ flow that never replaces the day's song
+os.environ["PORCHLIGHT_NOW"] = "2026-11-16T06:30:00"
+s = st.load()
+p = pipeline.create_song_track(cfg, s, dt.date(2026, 11, 16), preview=True)
+st.save(s)
+assert p["id"] == "2026-11-16-p1" and p["preview"]
+react(p["slack_ts"], "repeat")
+pipeline.poll(cfg)
+s = st.load()
+p2 = [t for t in s["tracks"] if t.get("preview") and t["status"] == "pending"][-1]
+assert p2["id"] == "2026-11-16-p2", p2["id"]
+react(p2["slack_ts"], "white_check_mark")
+pipeline.poll(cfg)
+s = st.load()
+assert next(t for t in s["tracks"] if t["id"] == "2026-11-16-p2")["status"] == "approved"
+os.environ["PORCHLIGHT_NOW"] = "2026-11-16T06:56:00"
+pipeline.daily(cfg)
+s = st.load()
+assert any(t["id"] == "2026-11-16" and t["status"] == "pending" for t in s["tracks"])  # daily still made
+assert next(t for t in s["tracks"] if t["id"] == "2026-11-16-p2")["status"] == "approved"
 print("\nALL CHECKS PASSED")

@@ -1,6 +1,6 @@
 name: Preview
 
-# Make one song (or hymn, in the hymns format) and post it to Slack without queueing anything:
+# Make a bonus song (or a hymn preview, in the hymns format) and post it to Slack; ✅ publishes it:
 # Actions → Preview → Run workflow. A song uses ~3.5 minutes of the ElevenLabs music budget.
 on:
   workflow_dispatch:

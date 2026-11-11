@@ -8,7 +8,7 @@ format: "songs"                     # songs = brand-new original Christian songs
 timezone: "America/New_York"
 
 schedule:
-  daily_hour: 9            # local hour the daily track is generated and posted to Slack
+  daily_hour: 6            # starts at 6:55 AM ET so the song is in Slack by ~7 AM (see daily.yml crons)
   vocal_weekdays: [4]      # lofi format only: 0=Mon ... 6=Sun. Friday gets soft vocals
   weekly_weekday: 6        # Sunday: Spotify EP kit (hymns) / weekly mix + kit (lofi)
   compilations:            # hymns format: long compilation videos built from approved hymns (no extra music cost)
