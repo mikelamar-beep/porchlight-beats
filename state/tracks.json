@@ -172,7 +172,7 @@
       "kind": "track",
       "series": "hymns",
       "date": "2026-11-11",
-      "status": "pending",
+      "status": "replaced",
       "title": "Be Thou My Vision",
       "hymn_id": "be_thou_my_vision",
       "concept": {
@@ -209,6 +209,200 @@
       "slack_ts": "1794406780.128299",
       "attempt": 0,
       "created_at": "2026-11-11T14:19:41.780065Z"
+    },
+    {
+      "id": "2026-11-11-r1",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-11",
+      "status": "pending",
+      "title": "He's Making Room",
+      "song": {
+        "title": "He's Making Room",
+        "scripture": "John 14:2-3",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Warm Hammond, slow gospel piano"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Maple leaves on the gravel road,",
+              "Woodsmoke curling from the kitchen stove,",
+              "One more chair sits empty this November,",
+              "One more name I'm learning to remember."
+            ],
+            "feel": "Female lead, sparse piano, brushed drums"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ],
+            "feel": "Full band, male harmony enters"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Granddaddy's Bible with the pages worn thin,",
+              "Coffee-ringed margins where his prayers had been,",
+              "He penciled a circle round fourteen and two,",
+              "Said, \"Baby, the Carpenter's building for you.\""
+            ],
+            "feel": "Pull back, bass walks gently"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ],
+            "feel": "Handclaps, organ swells, harmony"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Every wall is mercy, every beam is grace,",
+              "Every nail He carried has prepared my place,",
+              "I'm going home, I'm going home,",
+              "Where nobody's ever left alone."
+            ],
+            "feel": "Call-and-response, choir builds, modulate up"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ],
+            "feel": "Biggest, full choir, soaring lead"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Leaves keep falling, Lord, I'm coming home."
+            ],
+            "feel": "Solo piano, soft hum"
+          }
+        ],
+        "art_scene": "A weathered farmhouse porch on a late-fall North Georgia evening, its lamp glowing gold through the window, maple leaves scattered over the steps, and an open Bible resting on a rocking chair under string lights.",
+        "description": "This one is for anybody setting an extra plate this season, or looking at a chair nobody sits in anymore. Built on Jesus' promise in John 14:2-3, \"In my Father's house are many mansions... I go to prepare a place for you,\" it's a front-porch gospel reminder that the Carpenter is still building, and there's a room with your name on it. Pull up a rocker and sing along.",
+        "tags": [
+          "songs about heaven",
+          "gospel songs about home",
+          "john 14 song",
+          "christian songs about grief",
+          "southern gospel worship",
+          "songs about losing a loved one",
+          "heaven is my home",
+          "new christian worship song"
+        ],
+        "style": "gospel_choir",
+        "style_label": "gospel",
+        "voice": "female lead vocals with male harmony",
+        "bpm": 95,
+        "theme": "home and heaven",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 6.653,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 6.65,
+            "end": 29.061999999999998,
+            "name": "Verse 1",
+            "lines": [
+              "Maple leaves on the gravel road,",
+              "Woodsmoke curling from the kitchen stove,",
+              "One more chair sits empty this November,",
+              "One more name I'm learning to remember."
+            ]
+          },
+          {
+            "start": 29.07,
+            "end": 51.482,
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ]
+          },
+          {
+            "start": 51.48,
+            "end": 73.892,
+            "name": "Verse 2",
+            "lines": [
+              "Granddaddy's Bible with the pages worn thin,",
+              "Coffee-ringed margins where his prayers had been,",
+              "He penciled a circle round fourteen and two,",
+              "Said, \"Baby, the Carpenter's building for you.\""
+            ]
+          },
+          {
+            "start": 73.89,
+            "end": 96.30199999999999,
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ]
+          },
+          {
+            "start": 96.3,
+            "end": 118.71199999999999,
+            "name": "Bridge",
+            "lines": [
+              "Every wall is mercy, every beam is grace,",
+              "Every nail He carried has prepared my place,",
+              "I'm going home, I'm going home,",
+              "Where nobody's ever left alone."
+            ]
+          },
+          {
+            "start": 118.72,
+            "end": 141.132,
+            "name": "Chorus",
+            "lines": [
+              "He's making room in His Father's house,",
+              "Lighting the lamps with the table laid out,",
+              "Not a single door that the weary can't find,",
+              "He's making room, and one of them is mine."
+            ]
+          },
+          {
+            "start": 141.13,
+            "end": 150.001,
+            "name": "Outro",
+            "lines": [
+              "Leaves keep falling, Lord, I'm coming home."
+            ]
+          }
+        ]
+      },
+      "song_style": "gospel_choir",
+      "song_voice": "female lead vocals with male harmony",
+      "song_theme": "home and heaven",
+      "seconds": 150.0,
+      "vocal": true,
+      "tag": "track-2026-11-11-r1",
+      "slack_ts": "1794408587.005419",
+      "attempt": 1,
+      "created_at": "2026-11-11T14:49:48.641729Z"
     }
   ],
   "mixes": [
@@ -248,7 +442,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 2788
+    "2026-11": 2937
   },
   "counters": {
     "weekly": 1
