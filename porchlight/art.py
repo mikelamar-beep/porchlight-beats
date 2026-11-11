@@ -12,6 +12,8 @@ URL = "https://api.openai.com/v1/images/generations"
 
 
 def build_prompt(cfg: dict, concept: dict) -> str:
+    if concept.get("raw_prompt"):
+        return concept["raw_prompt"]
     base = " ".join(cfg["art"]["base_style"].split())
     return f"{base}. Today's scene: {concept['art_scene']}"
 
@@ -29,7 +31,7 @@ def generate(cfg: dict, concept: dict, out: Path) -> Path:
         try:
             r = request("POST", URL, headers=headers, timeout=300, json={
                 "model": model, "prompt": build_prompt(cfg, concept),
-                "size": a.get("size", "1536x1024"), "quality": a.get("quality", "medium"), "n": 1})
+                "size": concept.get("size", a.get("size", "1536x1024")), "quality": concept.get("quality", a.get("quality", "medium")), "n": 1})
             item = r.json()["data"][0]
             if item.get("b64_json"):
                 out.write_bytes(base64.b64decode(item["b64_json"]))

@@ -209,6 +209,69 @@ def approve(cfg: dict, item_id: str) -> None:
     print(item_id, item.get("youtube_id"), item.get("short_id"))
 
 
+LOGO_STYLE = ("Professional channel logo for a Christian worship music brand, centered icon on a solid "
+              "background, bold simple shapes that read clearly at 98x98 pixels, flat vector style with soft "
+              "warm glow, high contrast, no text, no letters, no words, no watermark. Concept: ")
+LOGOS = [
+    ("lantern-cross", "a glowing old-fashioned porch lantern whose warm light forms a subtle cross, deep navy "
+                      "background, amber and gold light"),
+    ("porch-badge", "a round badge showing a front porch with a rocking chair under a string of warm lights, "
+                    "a small cross on the gable, dusk purple and amber palette"),
+    ("mountain-sunrise", "layered blue mountain ridges with a sunrise behind them and a simple cross rising "
+                         "in the sun, gold and deep blue palette"),
+    ("bulb-dove", "a single glowing porch light bulb with a small white dove in flight inside its glow, "
+                  "charcoal background, warm amber light"),
+    ("open-bible-light", "an open Bible whose pages give off warm light shaped like rays, set on a porch "
+                         "railing silhouette, deep green and gold palette"),
+]
+BANNER_STYLE = ("Wide cinematic YouTube banner background, painterly warm illustration, the center third kept "
+                "calm and uncluttered (dark sky or soft bokeh) so text can sit on it, no text, no letters, "
+                "no people's faces. Scene: ")
+BANNERS = [
+    ("porch-dusk", "a Southern front porch at dusk in the North Georgia mountains, string lights, rocking chairs, "
+                   "fireflies, misty blue ridges and a fading amber sky"),
+    ("church-valley", "a small white country church with its windows glowing at golden hour, seen across a "
+                      "valley of autumn trees, soft sun rays"),
+    ("sunrise-ridges", "sunrise over layered Blue Ridge mountains, mist in the valleys, gold light breaking "
+                       "through clouds, a lone porch lantern in the foreground"),
+    ("starry-porch", "a quiet porch at night under a sky full of stars, a single lantern and an open Bible on a "
+                     "small table, deep blue and amber tones"),
+    ("candle-hymnal", "close, warm, shallow-focus scene of candles and an old leather hymnal on a wooden porch "
+                      "table, bokeh string lights behind, rich amber and brown tones"),
+]
+
+
+def brand_kit(cfg: dict) -> None:
+    """Five logo and five banner options, posted to Slack and saved to assets/brand/."""
+    from pathlib import Path
+
+    from . import art, video
+    out = Path(__file__).resolve().parent.parent / "assets" / "brand"
+    out.mkdir(parents=True, exist_ok=True)
+    ts = slack.post("🎨 *Porchlight Worship brand options*: 5 logos and 5 banners coming up. Reply with your picks.")
+    for i, (name, concept) in enumerate(LOGOS, 1):
+        raw = out / f"logo-{i}-{name}-raw.png"
+        art.generate(cfg, {"raw_prompt": LOGO_STYLE + concept, "size": "1024x1024", "quality": "high"}, raw)
+        final = out / f"logo-{i}-{name}.png"
+        video._run(["-i", str(raw), "-vf", "scale=800:800:flags=lanczos", str(final)])
+        raw.unlink()
+        slack.upload(final, ts, title=f"Logo {i}: {name}")
+    for i, (name, concept) in enumerate(BANNERS, 1):
+        raw = out / f"banner-{i}-{name}-raw.png"
+        art.generate(cfg, {"raw_prompt": BANNER_STYLE + concept, "size": "1536x1024", "quality": "high"}, raw)
+        bg = out / f"banner-{i}-{name}-bg.png"
+        video._run(["-i", str(raw), "-vf", "scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
+                    "eq=brightness=-0.04", str(bg)])
+        layer = video._text_layer(out / "text.png", 2560, 1440, [
+            ("Porchlight Worship", 120, "center", "560"),
+            ("New Christian songs every day", 54, "center", "720")])
+        final = out / f"banner-{i}-{name}.png"
+        video._run(["-i", str(bg), "-i", str(layer), "-filter_complex", "[0][1]overlay=0:0", str(final)])
+        for f in (raw, bg, out / "text.png"):
+            f.unlink(missing_ok=True)
+        slack.upload(final, ts, title=f"Banner {i}: {name}")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "daily"
     cfg = load_config()
@@ -223,6 +286,8 @@ def main() -> None:
             st.save(state)
         elif cmd == "selftest":
             selftest(cfg)
+        elif cmd == "brandkit":
+            brand_kit(cfg)
         elif cmd == "approve":
             approve(cfg, sys.argv[2])
         elif cmd == "voices":
