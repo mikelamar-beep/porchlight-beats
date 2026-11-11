@@ -292,6 +292,11 @@ def main() -> None:
             if code:
                 ytauth.exchange(code)
             else:
+                import os
+                cid = os.environ.get("YT_CLIENT_ID", "")
+                print("client id is the Porchlight Uploader client:",
+                      cid.startswith("199806272480-6rsgv6ul"), "| secret ends:",
+                      os.environ.get("YT_CLIENT_SECRET", "")[-4:] == "egYa" and "newer" or "older/other")
                 print("OPEN THIS LINK:", ytauth.auth_url())
         elif cmd == "brandkit":
             brand_kit(cfg)
