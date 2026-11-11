@@ -57,8 +57,10 @@ jobs:
           fi
           pip install -q -r requirements.txt
           ffmpeg -version | head -1
-      - name: YouTube sign-in
-        run: python -m porchlight approve "${{ inputs.id }}"
+      - name: Sign in
+        env:
+          CODE: ${{ inputs.code }}
+        run: python -m porchlight ytauth "$CODE"
       - name: Save state
         if: always()
         run: |
