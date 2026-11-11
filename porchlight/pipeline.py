@@ -170,6 +170,7 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
         try:
             vid = youtube.upload(cfg, mp4, title, desc, tags, thumb)
         except Exception as e:  # never lose an approved video: fall back to the manual hand-off
+            print(f"[youtube] upload failed: {e!r}")
             slack.post(f"⚠️ YouTube upload failed ({str(e)[:180]}). Here's the manual version instead.", ts)
             _deliver({**cfg, "youtube": {**cfg["youtube"], "mode": "manual"}}, item, mp4, thumb, title, desc,
                      tags, short)
