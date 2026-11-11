@@ -1,8 +1,8 @@
 """Re-authorize YouTube uploads without anyone handling tokens by hand.
 
 1. Actions → YouTube sign-in → Run workflow (blank code): the log prints a Google sign-in link.
-2. Open it, choose the channel's account, Allow. The browser lands on an http://localhost/... page that
-   doesn't load; that's expected. Copy the `code=` value from its address bar.
+2. Open it, choose the channel's account, Allow. The browser lands on Google's OAuth Playground page
+   (the redirect registered on the client). Copy the `code=` value from its address bar.
 3. Run the workflow again with that code. The new refresh token is encrypted with YT_CLIENT_SECRET and
    stored in state/youtube_token.enc, which the uploader prefers over the YT_REFRESH_TOKEN secret.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 from .config import env
 from .http import request
 
-REDIRECT = "http://localhost:8765/"
+REDIRECT = "https://developers.google.com/oauthplayground"  # the redirect URI registered on the OAuth client
 SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube"
 TOKEN_FILE = Path(__file__).resolve().parent.parent / "state" / "youtube_token.enc"
 

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       code:
-        description: "Leave blank first; then paste the code= value (or the whole localhost address)"
+        description: "Leave blank first; then paste the code= value (or the whole address it landed on)"
         type: string
         default: ""
 
