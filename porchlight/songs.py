@@ -229,7 +229,7 @@ def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict
                                      "content-type": "application/json"},
                             json={"model": cfg["concept"].get("song_model", cfg["concept"]["model"]),
                                   "max_tokens": 4000, "system": SYSTEM.format(brand=cfg["brand"]),
-                                  "tools": [SONG_TOOL], "tool_choice": {"type": "tool", "name": "write_song"},
+                                  "tools": [SONG_TOOL], "tool_choice": {"type": "auto"},
                                   "messages": [{"role": "user", "content": prompt}]}, timeout=240)
                 blocks = r.json().get("content", [])
                 c = next((b["input"] for b in blocks if b.get("type") == "tool_use"), None)
