@@ -312,8 +312,17 @@ def main() -> None:
         elif cmd == "ytauth":
             from . import ytauth
             code = sys.argv[2] if len(sys.argv) > 2 else ""
-            if code:
+            if code == "whoami":
+                from . import youtube
+                me = youtube._client().channels().list(part="id,snippet", mine=True).execute()["items"][0]
+                print("SIGNED-IN CHANNEL:", me["snippet"]["title"], me["id"])
+            elif code:
                 ytauth.exchange(code)
+                from . import youtube
+                try:
+                    print("SIGNED-IN CHANNEL:", youtube.check_channel(cfg), "(matches config)")
+                except Exception as e:  # noqa: BLE001
+                    print("CHANNEL CHECK:", e)
             else:
                 import os
                 cid = os.environ.get("YT_CLIENT_ID", "")
@@ -321,6 +330,11 @@ def main() -> None:
                       cid.startswith("199806272480-6rsgv6ul"), "| secret ends:",
                       os.environ.get("YT_CLIENT_SECRET", "")[-4:] == "egYa" and "newer" or "older/other")
                 print("OPEN THIS LINK:", ytauth.auth_url())
+        elif cmd == "ytwhoami":
+            from . import youtube
+            yt = youtube._client()
+            me = yt.channels().list(part="id,snippet", mine=True).execute()["items"][0]
+            print("SIGNED-IN CHANNEL:", me["snippet"]["title"], me["id"])
         elif cmd == "brandkit":
             brand_kit(cfg)
         elif cmd == "scan":
