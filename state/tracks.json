@@ -407,6 +407,210 @@
       "approved_at": "2026-11-11T17:12:52.756985Z",
       "youtube_id": "_NBYijV3TRY",
       "short_id": "GGQeeKxxJ1M"
+    },
+    {
+      "id": "2026-11-12",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-12",
+      "status": "pending",
+      "title": "What the Maples Know",
+      "song": {
+        "title": "What the Maples Know",
+        "scripture": "John 12:24",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, distant ambient swells"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "November wind along the ridge,",
+              "Leaves come drifting past the old creek bridge,",
+              "Every maple standing bare and still,",
+              "Giving up its color to Your will.",
+              "And here I am with knuckles white,",
+              "Holding summer through a winter night."
+            ],
+            "feel": "intimate vocal, sparse keys"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ],
+            "feel": "drums enter, warm pads lift"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "The porch light hums, my Bible's open wide,",
+              "I lay my reasons down here at Your side,",
+              "The dreams I built, the name I tried to make,",
+              "The fears that keep me up till morning breaks.",
+              "You never asked for part of me,",
+              "You held back nothing on the tree."
+            ],
+            "feel": "steady pulse, electric guitar shimmer"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ],
+            "feel": "fuller band, harmonies join"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Take it all, take it all,",
+              "Every leaf and every wall,",
+              "Bury what I thought was me,",
+              "Raise a harvest only You can see."
+            ],
+            "feel": "builds steadily, toms swelling"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ],
+            "feel": "full anthem, soaring lead vocal"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Empty branches, open hands,",
+              "Resting where Your mercy stands."
+            ],
+            "feel": "band drops, piano fades"
+          }
+        ],
+        "art_scene": "A quiet wooden porch at dusk with string lights glowing, an open Bible on a rocking chair, and bare maple branches dropping their last red leaves over misty North Georgia ridges.",
+        "description": "Late fall shows us something about surrender: the maples let go of everything and trust that spring will come. Built on John 12:24, where Jesus says a seed has to fall into the ground before it can bear fruit, this song is a prayer to open our hands and hand our plans, fears and dreams over to the One who gave everything for us. Pull up a chair on the porch and let go with us.",
+        "tags": [
+          "songs about surrender",
+          "letting go worship song",
+          "christian song about trust",
+          "john 12:24 song",
+          "modern worship anthem",
+          "female worship vocals",
+          "fall worship song",
+          "surrender to god"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "warm female lead vocals",
+        "bpm": 76,
+        "theme": "surrender",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 6.315,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 6.32,
+            "end": 44.214,
+            "name": "Verse 1",
+            "lines": [
+              "November wind along the ridge,",
+              "Leaves come drifting past the old creek bridge,",
+              "Every maple standing bare and still,",
+              "Giving up its color to Your will.",
+              "And here I am with knuckles white,",
+              "Holding summer through a winter night."
+            ]
+          },
+          {
+            "start": 44.21,
+            "end": 69.473,
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ]
+          },
+          {
+            "start": 69.47,
+            "end": 107.364,
+            "name": "Verse 2",
+            "lines": [
+              "The porch light hums, my Bible's open wide,",
+              "I lay my reasons down here at Your side,",
+              "The dreams I built, the name I tried to make,",
+              "The fears that keep me up till morning breaks.",
+              "You never asked for part of me,",
+              "You held back nothing on the tree."
+            ]
+          },
+          {
+            "start": 107.37,
+            "end": 132.633,
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ]
+          },
+          {
+            "start": 132.63,
+            "end": 157.893,
+            "name": "Bridge",
+            "lines": [
+              "Take it all, take it all,",
+              "Every leaf and every wall,",
+              "Bury what I thought was me,",
+              "Raise a harvest only You can see."
+            ]
+          },
+          {
+            "start": 157.89,
+            "end": 183.153,
+            "name": "Chorus",
+            "lines": [
+              "So teach me what the maples know,",
+              "That glory comes from letting go,",
+              "A seed must fall to rise and grow,",
+              "Lord, I'm learning what the maples know."
+            ]
+          },
+          {
+            "start": 183.16,
+            "end": 198.94899999999998,
+            "name": "Outro",
+            "lines": [
+              "Empty branches, open hands,",
+              "Resting where Your mercy stands."
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "warm female lead vocals",
+      "song_theme": "surrender",
+      "seconds": 199.0,
+      "vocal": true,
+      "tag": "track-2026-11-12",
+      "slack_ts": "1794484077.240539",
+      "attempt": 0,
+      "created_at": "2026-11-12T11:47:58.174495Z"
     }
   ],
   "mixes": [
@@ -429,6 +633,13 @@
       "title": "Porch Sessions Vol. 1 🌙 lofi beats to relax & study to",
       "tag": "mix-2026-W45",
       "slack_ts": "1794148659.211599"
+    },
+    {
+      "id": "comp-2026-11-12-study",
+      "kind": "mix",
+      "comp": "study",
+      "week": "comp-2026-11-12-study",
+      "status": "skipped-few"
     }
   ],
   "eps": [
@@ -446,7 +657,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 2937
+    "2026-11": 3135
   },
   "counters": {
     "weekly": 1
