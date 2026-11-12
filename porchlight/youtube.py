@@ -24,6 +24,17 @@ def _client():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def check_channel(cfg: dict, yt=None) -> str:
+    """Refuse to upload if the signed-in channel isn't the one config names (youtube.channel_id)."""
+    want = cfg["youtube"].get("channel_id")
+    yt = yt or _client()
+    got = yt.channels().list(part="id,snippet", mine=True).execute()["items"][0]
+    if want and got["id"] != want:
+        raise RuntimeError(f"signed in to '{got['snippet']['title']}', not the configured channel {want}; "
+                           "run the YouTube sign-in workflow for the right channel")
+    return got["snippet"]["title"]
+
+
 def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str],
            thumb: Path | None = None) -> str:
     if dry_run():
@@ -32,6 +43,7 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
     from googleapiclient.http import MediaFileUpload
 
     yt = _client()
+    check_channel(cfg, yt)
     y = cfg["youtube"]
     body = {
         "snippet": {"title": title[:100], "description": description[:4900],

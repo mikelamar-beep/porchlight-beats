@@ -572,8 +572,9 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
     n_prev = sum(1 for t in state["tracks"] if t["date"] == day.isoformat() and t.get("preview"))
     rng = random.Random(f"song-{day.isoformat()}-{attempt}" + (f"-p{n_prev}" if preview else ""))
     song = songs.write_song(cfg, day, state, rng)
+    P = songs.persona(cfg)
     chunks = songs.build_plan(song, song["style"], song["voice"], song["bpm"],
-                              max_seconds=cfg["schedule"].get("song_max_seconds", 230))
+                              max_seconds=cfg["schedule"].get("song_max_seconds", 230), styles=P.STYLES)
     seconds = sum(c["duration_ms"] for c in chunks) / 1000
     budget = cfg["music"]["monthly_minutes_budget"]
     used = st.minutes_used(state, month)
@@ -585,7 +586,7 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
     tid = f"{day.isoformat()}-p{n_prev + 1}" if preview else day.isoformat() + (f"-r{attempt}" if attempt else "")
     tag = f"track-{tid}"
     lyrics = songs.lyrics_text(song)
-    fallback_prompt = (f"{songs.STYLES[song['style']]['label']}, {', '.join(songs.STYLES[song['style']]['styles'])}, "
+    fallback_prompt = (f"{P.STYLES[song['style']]['label']}, {', '.join(P.STYLES[song['style']]['styles'])}, "
                        f"{song['voice']}, about {song['bpm']} BPM, polished radio-ready mix. Lyrics:\n{lyrics}")
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)

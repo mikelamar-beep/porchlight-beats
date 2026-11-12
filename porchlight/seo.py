@@ -175,7 +175,12 @@ SONG_TAGS = ["new christian music", "christian songs", "worship songs", "new wor
 
 
 def song_title(song: dict, brand: str) -> str:
-    kind = SONG_KIND.get(song.get("style"), ("New Christian Song", ""))[0]
+    kind = song.get("kind") or SONG_KIND.get(song.get("style"), ("New Christian Song", ""))[0]
+    if song.get("persona") == "still_chosen":  # an artist channel: "Song (Official Lyric Video) | Still Chosen"
+        for t in (f"{song['title']} (Official Lyric Video) | {brand} | {kind}",
+                  f"{song['title']} (Official Lyric Video) | {brand}", f"{song['title']} | {brand}"):
+            if len(t) <= 100:
+                return t
     for t in (f"{song['title']} (Lyric Video) | {kind} – {brand}", f"{song['title']} (Lyric Video) | {kind}",
               f"{song['title']} | {kind}"):
         if len(t) <= 100:
@@ -185,6 +190,8 @@ def song_title(song: dict, brand: str) -> str:
 
 def song_short_title(song: dict) -> str:
     tag = SONG_KIND.get(song.get("style"), ("", "#christianmusic"))[1]
+    if song.get("persona") == "still_chosen":
+        return _cap(f"{song['title']} 🙏 Still Chosen #shorts #christianmusic #testimony", 100)
     return _cap(f"{song['title']} 🙏 new worship song #shorts {tag} #christianmusic", 100)
 
 
@@ -192,17 +199,20 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
     kind = SONG_KIND.get(song.get("style"), ("New Christian Song", "#christianmusic"))
     label = song.get("style_label", "worship song")
     label = label if label.endswith(("anthem", "ballad", "song")) else f"{label} song"
+    tagline = (f"Lyrics below 👇 · Real story, real grace. Not disqualified. — {cfg['brand']}"
+               if song.get("persona") == "still_chosen"
+               else f"Lyrics below 👇 · A new Christian song every day from {cfg['brand']}.")
     lines = [f"\"{song['title']}\" — a new original {label} about "
              f"{song.get('theme', 'faith')}, inspired by {song['scripture']}.",
-             f"Lyrics below 👇 · A new Christian song every day from {cfg['brand']}.", "",
+             tagline, "",
              song.get("description", "").strip(), ""]
     if len(chapters) >= 3:
         lines.append("⏱️ Song sections")
         lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
         lines.append("")
     lines += ["📖 Lyrics", lyrics, "",
-              f"🎵 Written and produced by {cfg['brand']} · {song['scripture']}",
-              f"🔔 Subscribe for a new worship song every day.", "",
+              f"🎵 {cfg['brand']} · {song['scripture']}",
+              "🔔 Subscribe for more songs like this.", "",
               cfg["youtube"]["song_disclosure"], "",
               f"#worship #christianmusic {kind[1] if kind[1] not in ('#worship', '#christianmusic') else '#newmusic'}"]
     return "\n".join(lines)[:4900]

@@ -110,14 +110,35 @@ Call the write_song tool with:
 - "tags": 8 lowercase YouTube search tags about the song's theme (e.g. "songs about grace")"""
 
 
-def pick_style(day: dt.date, state: dict, rng: random.Random) -> tuple[str, str]:
-    recent = [t.get("song_style") for t in state["tracks"][-3:]]
-    keys = [k for k in STYLES if k not in recent] or list(STYLES)
-    if day.weekday() == 6:  # Sundays lean anthem
+class _Persona:
+    """The default Porchlight Worship songwriter (rotating styles and voices)."""
+    NAME = "porchlight_worship"
+    SINGER = None
+
+
+def persona(cfg: dict):
+    """The songwriter persona from config `persona:` (default: Porchlight Worship)."""
+    name = cfg.get("persona", "porchlight_worship")
+    if name == "still_chosen":
+        from .personas import still_chosen as P
+        return P
+    P = _Persona()
+    P.STYLES, P.VOICES, P.THEMES, P.SYSTEM, P.USER = STYLES, VOICES, THEMES, SYSTEM, USER
+    P.examples = lambda: ""
+    return P
+
+
+def pick_style(day: dt.date, state: dict, rng: random.Random, P=None) -> tuple[str, str]:
+    P = P or persona({})
+    styles = P.STYLES
+    recent = [t.get("song_style") for t in state["tracks"][-(min(3, len(styles) - 1)):]]
+    keys = [k for k in styles if k not in recent] or list(styles)
+    if P.NAME == "porchlight_worship" and day.weekday() == 6:  # Sundays lean anthem
         keys = [k for k in ("modern_worship", "gospel_choir", "piano_ballad") if k not in recent] or keys
-    style = rng.choice(keys)
+    weights = [styles[k].get("weight", 1) for k in keys]
+    style = rng.choices(keys, weights=weights)[0]
     recent_v = [t.get("song_voice") for t in state["tracks"][-1:]]
-    voice = rng.choice([v for v in VOICES if v not in recent_v])
+    voice = rng.choice([v for v in P.VOICES if v not in recent_v] or P.VOICES)
     return style, voice
 
 
@@ -134,10 +155,11 @@ def _section_seconds(name: str, n_lines: int, bpm: int) -> float:
     return 8 * beat * n_lines
 
 
-def build_plan(song: dict, style_key: str, voice: str, bpm: int, max_seconds: float = 230.0) -> list[dict]:
+def build_plan(song: dict, style_key: str, voice: str, bpm: int, max_seconds: float = 230.0,
+               styles: dict | None = None) -> list[dict]:
     """Composition plan in Eleven Music's 'chunks' format, with each section's start time recorded
     (used for the lyric video and to cut the Short at the chorus)."""
-    st = STYLES[style_key]
+    st = (styles or STYLES)[style_key]
     chunks, t = [], 0.0
     sections = song["sections"]
     total = sum(_section_seconds(s["name"], len(s.get("lines", [])), bpm) for s in sections)
@@ -149,7 +171,7 @@ def build_plan(song: dict, style_key: str, voice: str, bpm: int, max_seconds: fl
         secs = max(4.0, _section_seconds(s["name"], len(lines), bpm) * scale)
         secs = min(secs, 110.0)
         body = "\n".join(lines) if lines else "{instrumental}"
-        styles = ([f"{bpm} BPM", voice] + st["styles"]) if i == 0 else [voice.split(" with ")[0]]
+        styles = ([f"{bpm} BPM", voice] + st["styles"]) if i == 0 else [voice.split(" with ")[0].split(",")[0]]
         if s.get("feel"):
             styles.append(str(s["feel"])[:60])
         chunks.append({
@@ -211,16 +233,17 @@ def _fallback(day: dt.date) -> dict:
 
 
 def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict:
-    style, voice = pick_style(day, state, rng)
-    lo, hi = STYLES[style]["bpm"]
+    P = persona(cfg)
+    style, voice = pick_style(day, state, rng, P)
+    lo, hi = P.STYLES[style]["bpm"]
     bpm = rng.randint(lo, hi)
     used = [t.get("song_theme") for t in state["tracks"][-12:]]
-    theme = rng.choice([x for x in THEMES if x not in used] or THEMES)
+    theme = rng.choice([x for x in P.THEMES if x not in used] or P.THEMES)
     recent = [t["title"] for t in state["tracks"][-40:] if t.get("song_style")]
     song = None
     if not dry_run():
-        prompt = USER.format(date=day.isoformat(), season=_season(day), theme=theme,
-                             style_label=STYLES[style]["label"], voice=voice, bpm=bpm,
+        prompt = P.USER.format(date=day.isoformat(), season=_season(day), theme=theme,
+                             style_label=P.STYLES[style]["label"], voice=voice, bpm=bpm,
                              recent=", ".join(recent) or "none yet")
         for attempt in range(2):
             try:
@@ -228,7 +251,8 @@ def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict
                             headers={"x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01",
                                      "content-type": "application/json"},
                             json={"model": cfg["concept"].get("song_model", cfg["concept"]["model"]),
-                                  "max_tokens": 4000, "system": SYSTEM.format(brand=cfg["brand"]),
+                                  "max_tokens": 4000,
+                                  "system": P.SYSTEM.format(brand=cfg["brand"], examples=P.examples()),
                                   "tools": [SONG_TOOL], "tool_choice": {"type": "auto"},
                                   "messages": [{"role": "user", "content": prompt}]}, timeout=240)
                 blocks = r.json().get("content", [])
@@ -245,7 +269,10 @@ def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict
         song["fallback"] = True
     if song["title"].strip().lower() in {x.lower() for x in recent}:
         song["title"] += " (Porch Version)"
-    song.update({"style": style, "style_label": STYLES[style]["label"], "voice": voice, "bpm": bpm, "theme": theme})
+    song.update({"style": style, "style_label": P.STYLES[style]["label"], "voice": voice, "bpm": bpm,
+                 "theme": theme, "kind": P.STYLES[style].get("kind"), "persona": P.NAME})
+    if getattr(P, "ART_STYLE", None):
+        song["art_style"] = P.ART_STYLE
     song["tags"] = [str(t).lower()[:30] for t in song.get("tags", [])][:10]
     return song
 

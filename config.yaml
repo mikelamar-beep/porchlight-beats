@@ -1,8 +1,9 @@
 # Porchlight Beats — automation settings
 # Edit this file on GitHub (pencil icon) to change behavior. No code changes needed.
 
-artist: "Porchlight Worship"        # artist name on Spotify/DistroKid (keep it the same forever)
-brand: "Porchlight Worship"         # how the channel describes itself in titles/descriptions
+artist: "Still Chosen"              # artist name on Spotify/DistroKid (keep it the same forever)
+brand: "Still Chosen"               # how the channel describes itself in titles/descriptions
+persona: "still_chosen"             # songwriter: still_chosen (Mike's story, one male voice) or porchlight_worship
 format: "songs"                     # songs = brand-new original Christian songs with vocals (current)
                                     # hymns = public-domain hymns as lofi · lofi = original lofi beats
 timezone: "America/New_York"
@@ -42,12 +43,9 @@ art:                        # OpenAI Images API
   size: "1536x1024"
   quality: "high"           # sharper art (a few cents more per image)
   base_style: >
-    cozy hand-painted anime-style illustration, a wooden Southern front porch at dusk
-    in the North Georgia mountains, warm string lights, rocking chair, glowing fireflies, quiet reverent mood,
-    soft purple-orange sky, lush trees, peaceful and nostalgic, lofi aesthetic,
-    rich detail, no text, no letters, no logos, no people facing camera
-
-concept:                    # Claude writes titles, prompts, descriptions, lyrics
+    cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light,
+    light breaking through darkness, rugged Southern rural setting, hopeful and masculine,
+    no faces, no text, no logos
   model: "claude-sonnet-5-5"
   song_model: "claude-opus-5-5"     # songs format: the songwriter (one call a day, ~10¢)
 
@@ -56,6 +54,7 @@ youtube:
   #          (use this until Google approves your API audit — see SETUP.md step 7)
   # api    = after you approve, it uploads and publishes to YouTube automatically
   mode: "api"
+  channel_id: "UChoB-wpVwyNFkLT2R6ZzHRg"   # Still Chosen; uploads stop (manual hand-off) if signed in elsewhere
   privacy: "public"
   category_id: "10"         # Music
   tags: ["lofi", "lofi hip hop", "chillhop", "study music", "relaxing music",
@@ -65,8 +64,7 @@ youtube:
     Porchlight Beats. Drum grooves are made with AI (ElevenLabs) and artwork with AI tools; every track is hand-picked.
 
   song_disclosure: >-
-    Original song: lyrics written and the song produced with AI tools (Claude, ElevenLabs Eleven Music),
-    artwork made with AI; every song is reviewed and hand-picked by Porchlight Worship.
+    Original Still Chosen song, produced with AI-assisted music tools.
 
 shorts:                     # a 45-second vertical Short with every approved song (chorus, with lyrics)
   enabled: true
@@ -80,7 +78,7 @@ compilations:
 weekly:
   min_tracks: 3             # need at least this many approved tracks for a mix/EP
   crossfade_seconds: 4
-  ep_name_template: "Porch Worship, Vol. {n}"   # (hymns used "Porch Hymns", lofi "Porch Sessions")
+  ep_name_template: "Still Chosen, Vol. {n}"    # (Porchlight used "Porch Worship"/"Porch Hymns"/"Porch Sessions")
   mix_title_template: "Porch Sessions Vol. {n} 🌙 lofi beats to relax & study to"
 
 slack:
