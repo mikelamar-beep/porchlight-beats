@@ -46,6 +46,8 @@ art:                        # OpenAI Images API
     cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light,
     light breaking through darkness, rugged Southern rural setting, hopeful and masculine,
     no faces, no text, no logos
+
+concept:                    # Claude writes titles, prompts, descriptions, lyrics
   model: "claude-sonnet-5-5"
   song_model: "claude-opus-5-5"     # songs format: the songwriter (one call a day, ~10¢)
 
