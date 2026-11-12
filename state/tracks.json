@@ -611,6 +611,270 @@
       "slack_ts": "1794484077.240539",
       "attempt": 0,
       "created_at": "2026-11-12T11:47:58.174495Z"
+    },
+    {
+      "id": "2026-11-12-p1",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-12",
+      "status": "pending",
+      "title": "Before the House Wakes",
+      "song": {
+        "title": "Before the House Wakes",
+        "scripture": "Mark 1:35",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Fingerpicked acoustic, soft room tone"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Coffee's dripping slow at four forty-five",
+              "Frost is laying silver on the porch outside",
+              "Three teenage boys still sleeping down the hall",
+              "Size-twelve sneakers piled against the wall",
+              "I ease the back door so it doesn't creak",
+              "Climb in the truck cab, breathing out the steam"
+            ],
+            "feel": "Conversational vocal, light acoustic groove"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I used to fill the quiet just to drown it out",
+              "Now it's the only place I hear You loud"
+            ],
+            "feel": "Bass enters, gentle lift"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Your whisper over all the noise",
+              "That's where I hear You clearest, Lord",
+              "Before the house wakes up"
+            ],
+            "feel": "Full band, raspy open chorus"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "The old me kept the volume turned way up",
+              "'Cause the quiet made me face the mess I'd done",
+              "Now I park out by the gym before it opens",
+              "Headlights off, my Bible on the console open",
+              "Late fall leaves are scraping 'cross the lot",
+              "You remind me who I am and who I'm not"
+            ],
+            "feel": "Drums steady, pedal steel swells"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I used to fill the quiet just to drown it out",
+              "Now it's the only place I hear You loud"
+            ],
+            "feel": "Building, snare pickups"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Your whisper over all the noise",
+              "That's where I hear You clearest, Lord",
+              "Before the house wakes up"
+            ],
+            "feel": "Full band, bigger harmonies"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Not in the thunder, not in the storm",
+              "Not in the noise I used to run toward",
+              "You whisper, son, you're not disqualified",
+              "And it's louder than anything in my life",
+              "Speak, Lord, I'm listening",
+              "Speak, Lord, I'm listening"
+            ],
+            "feel": "Drop low, then build big"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Then I walk back in and wake my boys",
+              "Carrying Your peace into the noise",
+              "Before the house wakes up"
+            ],
+            "feel": "Key lift, full raspy power"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Kitchen light comes on, she's pouring coffee",
+              "I already heard You this morning"
+            ],
+            "feel": "Back to lone acoustic"
+          }
+        ],
+        "art_scene": "A pickup truck parked alone in a frosty gravel lot before dawn, cab glowing faintly from the dash, steam fogging the windshield, bare late-fall trees black against a deep blue sky.",
+        "description": "For years I kept the noise turned up so I wouldn't have to hear what God was trying to tell me. Now my favorite part of the day is the cold truck cab before the house wakes up, just me, my coffee, and His voice. Mark 1:35 says Jesus got up while it was still dark and went off to a quiet place to pray, and I'm learning to do the same.",
+        "tags": [
+          "christian country song",
+          "quiet time with god",
+          "morning prayer song",
+          "hearing gods voice",
+          "faith and family",
+          "redemption song",
+          "country worship",
+          "peace over pressure"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 97,
+        "theme": "the quiet place where I hear God",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.97,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.97,
+            "end": 35.512,
+            "name": "Verse 1",
+            "lines": [
+              "Coffee's dripping slow at four forty-five",
+              "Frost is laying silver on the porch outside",
+              "Three teenage boys still sleeping down the hall",
+              "Size-twelve sneakers piled against the wall",
+              "I ease the back door so it doesn't creak",
+              "Climb in the truck cab, breathing out the steam"
+            ]
+          },
+          {
+            "start": 35.51,
+            "end": 45.357,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I used to fill the quiet just to drown it out",
+              "Now it's the only place I hear You loud"
+            ]
+          },
+          {
+            "start": 45.36,
+            "end": 79.826,
+            "name": "Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Your whisper over all the noise",
+              "That's where I hear You clearest, Lord",
+              "Before the house wakes up"
+            ]
+          },
+          {
+            "start": 79.83,
+            "end": 109.372,
+            "name": "Verse 2",
+            "lines": [
+              "The old me kept the volume turned way up",
+              "'Cause the quiet made me face the mess I'd done",
+              "Now I park out by the gym before it opens",
+              "Headlights off, my Bible on the console open",
+              "Late fall leaves are scraping 'cross the lot",
+              "You remind me who I am and who I'm not"
+            ]
+          },
+          {
+            "start": 109.37,
+            "end": 119.217,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I used to fill the quiet just to drown it out",
+              "Now it's the only place I hear You loud"
+            ]
+          },
+          {
+            "start": 119.22,
+            "end": 153.686,
+            "name": "Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Your whisper over all the noise",
+              "That's where I hear You clearest, Lord",
+              "Before the house wakes up"
+            ]
+          },
+          {
+            "start": 153.68,
+            "end": 183.222,
+            "name": "Bridge",
+            "lines": [
+              "Not in the thunder, not in the storm",
+              "Not in the noise I used to run toward",
+              "You whisper, son, you're not disqualified",
+              "And it's louder than anything in my life",
+              "Speak, Lord, I'm listening",
+              "Speak, Lord, I'm listening"
+            ]
+          },
+          {
+            "start": 183.22,
+            "end": 217.686,
+            "name": "Final Chorus",
+            "lines": [
+              "Before the house wakes up",
+              "Before the phones start buzzing on the counter",
+              "You meet me in the quiet, no pressure, no crowd",
+              "Just a heater humming and a heart laid down",
+              "Then I walk back in and wake my boys",
+              "Carrying Your peace into the noise",
+              "Before the house wakes up"
+            ]
+          },
+          {
+            "start": 217.69,
+            "end": 229.999,
+            "name": "Outro",
+            "lines": [
+              "Kitchen light comes on, she's pouring coffee",
+              "I already heard You this morning"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "the quiet place where I hear God",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-11-12-p1",
+      "slack_ts": "1794487898.724479",
+      "attempt": 0,
+      "created_at": "2026-11-12T12:51:41.761811Z",
+      "preview": true
     }
   ],
   "mixes": [
@@ -657,7 +921,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 3135
+    "2026-11": 3364
   },
   "counters": {
     "weekly": 1
