@@ -259,6 +259,42 @@ def brand_kit(cfg: dict) -> None:
         slack.upload(final, ts, title=f"Banner {i}: {name}")
 
 
+def channel_scan(channel_id: str) -> None:
+    """Writes a public channel's videos (titles, descriptions, stats, tags, captions list) to
+    research/<channel_id>.json, for studying a channel's songs and voice."""
+    import json
+    from pathlib import Path
+
+    from . import youtube
+    yt = youtube._client()
+    ch = yt.channels().list(part="snippet,statistics,contentDetails,brandingSettings", id=channel_id).execute()["items"][0]
+    uploads = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids, token = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=uploads, maxResults=50, pageToken=token).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r["items"]]
+        token = r.get("nextPageToken")
+        if not token:
+            break
+    videos = []
+    for k in range(0, len(ids), 50):
+        r = yt.videos().list(part="snippet,statistics,contentDetails,topicDetails",
+                             id=",".join(ids[k:k + 50])).execute()
+        for v in r["items"]:
+            sn = v["snippet"]
+            videos.append({"id": v["id"], "title": sn["title"], "published": sn["publishedAt"],
+                           "description": sn.get("description", ""), "tags": sn.get("tags", []),
+                           "duration": v["contentDetails"]["duration"], "stats": v.get("statistics", {}),
+                           "category": sn.get("categoryId")})
+    out = Path(__file__).resolve().parent.parent / "research"
+    out.mkdir(exist_ok=True)
+    data = {"channel": {"title": ch["snippet"]["title"], "description": ch["snippet"].get("description", ""),
+                        "stats": ch.get("statistics", {}), "keywords": ch.get("brandingSettings", {})
+                        .get("channel", {}).get("keywords", "")}, "videos": videos}
+    (out / f"{channel_id}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    print(f"{ch['snippet']['title']}: {len(videos)} videos")
+
+
 def main() -> None:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "daily"
     cfg = load_config()
@@ -287,6 +323,8 @@ def main() -> None:
                 print("OPEN THIS LINK:", ytauth.auth_url())
         elif cmd == "brandkit":
             brand_kit(cfg)
+        elif cmd == "scan":
+            channel_scan(sys.argv[2])
         elif cmd == "approve":
             approve(cfg, sys.argv[2])
         elif cmd == "voices":
