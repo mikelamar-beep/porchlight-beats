@@ -1165,6 +1165,271 @@
       "youtube_id": "zi87T8UkEAw",
       "short_id": "6IO5uYlXvBU",
       "approved_at": "2026-11-13T14:09:24.294123Z"
+    },
+    {
+      "id": "2026-11-14",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-14",
+      "status": "pending",
+      "title": "Who I Am Now",
+      "song": {
+        "title": "Who I Am Now",
+        "scripture": "Romans 8:1",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "lo-fi piano, vinyl crackle, kick enters"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Five a.m., frost layin' thick on the windshield glass,",
+              "Heater barely kickin', and here comes the past.",
+              "Old voice in the quiet knows just where to press,",
+              "Says, \"You ain't changed, you just cleaned up the mess.\"",
+              "Says my boys gonna find out what I used to be,",
+              "Says the man at the table's just a costume on me.",
+              "I grip the wheel tight, let the engine idle low,",
+              "Then I tell that voice somethin' it already knows."
+            ],
+            "feel": "conversational rap, sparse boom-bap groove"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You can knock all night, but the lock's been changed,",
+              "The One who paid my debt already called my name."
+            ],
+            "feel": "half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Jesus over my past, that's who I am now."
+            ],
+            "feel": "full beat, raspy soaring sung hook"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Friday night lights, I'm up high in the stands,",
+              "Hood up, cold coffee warmin' both my hands.",
+              "Watch my son line up with his number on his back,",
+              "Hear a whisper in my ear: \"You don't deserve that.\"",
+              "Bonus son hollerin' from the fence by the gate,",
+              "Youngest grinnin' at me like his daddy's somethin' great.",
+              "Yeah, the enemy remembers every road that I've run,",
+              "But he can't erase the cross or the work that it's done."
+            ],
+            "feel": "bounce harder, crowd noise texture"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You can knock all night, but the lock's been changed,",
+              "The One who paid my debt already called my name."
+            ],
+            "feel": "half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Jesus over my past, that's who I am now."
+            ],
+            "feel": "full beat, raspy soaring sung hook"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Every time you bring it up, I'll bring up the blood,",
+              "Every time you say \"remember,\" I'll say \"it's done.\"",
+              "No condemnation, I'm in Christ, I'm free,",
+              "Not disqualified, still chosen, that's me.",
+              "Talk all you want, I got nothin' to prove,",
+              "The voice that I follow is the voice that's true."
+            ],
+            "feel": "build big, gang vocals, strings"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Heaven's got the final word, that's who I am now."
+            ],
+            "feel": "key lift, biggest raspy vocal"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Kitchen light on, boys asleep down the hall,",
+              "I know who I am now, after all."
+            ],
+            "feel": "piano alone, spoken softly"
+          }
+        ],
+        "art_scene": "A pickup idling in a dark small-town parking lot before dawn, its frosted windshield glowing amber from the dash lights while breath-fog drifts past a single gym light down the road.",
+        "description": "Some mornings the old voices show up before the sun does, telling me I'm still who I used to be. This song is me talking back, because Romans 8:1 says there's no condemnation for those in Christ, and I'm done letting my past decide who I am. If that voice has been loud for you lately, this one's for you: you're not disqualified.",
+        "tags": [
+          "christian hip hop",
+          "testimony rap",
+          "new identity in christ",
+          "no condemnation",
+          "redemption song",
+          "overcoming your past",
+          "christian dad song",
+          "not disqualified"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 91,
+        "theme": "when the old voices come back: who I am now",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.491,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.49,
+            "end": 44.115,
+            "name": "Verse 1",
+            "lines": [
+              "Five a.m., frost layin' thick on the windshield glass,",
+              "Heater barely kickin', and here comes the past.",
+              "Old voice in the quiet knows just where to press,",
+              "Says, \"You ain't changed, you just cleaned up the mess.\"",
+              "Says my boys gonna find out what I used to be,",
+              "Says the man at the table's just a costume on me.",
+              "I grip the wheel tight, let the engine idle low,",
+              "Then I tell that voice somethin' it already knows."
+            ]
+          },
+          {
+            "start": 44.12,
+            "end": 53.775999999999996,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You can knock all night, but the lock's been changed,",
+              "The One who paid my debt already called my name."
+            ]
+          },
+          {
+            "start": 53.77,
+            "end": 82.738,
+            "name": "Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Jesus over my past, that's who I am now."
+            ]
+          },
+          {
+            "start": 82.74,
+            "end": 121.365,
+            "name": "Verse 2",
+            "lines": [
+              "Friday night lights, I'm up high in the stands,",
+              "Hood up, cold coffee warmin' both my hands.",
+              "Watch my son line up with his number on his back,",
+              "Hear a whisper in my ear: \"You don't deserve that.\"",
+              "Bonus son hollerin' from the fence by the gate,",
+              "Youngest grinnin' at me like his daddy's somethin' great.",
+              "Yeah, the enemy remembers every road that I've run,",
+              "But he can't erase the cross or the work that it's done."
+            ]
+          },
+          {
+            "start": 121.37,
+            "end": 131.026,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You can knock all night, but the lock's been changed,",
+              "The One who paid my debt already called my name."
+            ]
+          },
+          {
+            "start": 131.02,
+            "end": 159.988,
+            "name": "Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Jesus over my past, that's who I am now."
+            ]
+          },
+          {
+            "start": 159.99,
+            "end": 188.958,
+            "name": "Bridge",
+            "lines": [
+              "Every time you bring it up, I'll bring up the blood,",
+              "Every time you say \"remember,\" I'll say \"it's done.\"",
+              "No condemnation, I'm in Christ, I'm free,",
+              "Not disqualified, still chosen, that's me.",
+              "Talk all you want, I got nothin' to prove,",
+              "The voice that I follow is the voice that's true."
+            ]
+          },
+          {
+            "start": 188.96,
+            "end": 217.928,
+            "name": "Final Chorus",
+            "lines": [
+              "That's not who I am now,",
+              "Grace already settled it, I'm not backin' down.",
+              "New name over old voice,",
+              "Freedom over fear, yeah, I made my choice.",
+              "Them chains you keep talkin' 'bout lay broken on the ground,",
+              "Heaven's got the final word, that's who I am now."
+            ]
+          },
+          {
+            "start": 217.93,
+            "end": 230.0,
+            "name": "Outro",
+            "lines": [
+              "Kitchen light on, boys asleep down the hall,",
+              "I know who I am now, after all."
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "when the old voices come back: who I am now",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-14",
+      "slack_ts": "1794655657.798859",
+      "attempt": 0,
+      "created_at": "2026-11-14T11:27:40.380838Z"
     }
   ],
   "mixes": [
@@ -1211,7 +1476,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 3593
+    "2026-11": 3822
   },
   "counters": {
     "weekly": 1
