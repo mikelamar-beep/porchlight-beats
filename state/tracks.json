@@ -2003,6 +2003,291 @@
       "slack_ts": "1794742225.113399",
       "attempt": 0,
       "created_at": "2026-11-15T11:30:27.201274Z"
+    },
+    {
+      "id": "2026-11-16",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-16",
+      "status": "pending",
+      "title": "Faith Over Sight",
+      "song": {
+        "title": "Faith Over Sight",
+        "scripture": "2 Corinthians 5:7",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Lone acoustic, soft steel swell"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Fog rolled in across the back roads",
+              "Couldn't see the bend ahead",
+              "Just enough light from my headlights",
+              "For the next few feet instead",
+              "I used to need the whole map",
+              "Every turn laid out in line",
+              "Now I'm learning You don't owe me",
+              "More than one step at a time"
+            ],
+            "feel": "Conversational vocal, sparse guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't have to see the morning",
+              "To believe the sun will rise",
+              "You already walked tomorrow",
+              "So I'll lean on You tonight"
+            ],
+            "feel": "Drums enter, gentle lift"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I'm walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight"
+            ],
+            "feel": "Full band, raspy open-throated"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Late November, trees are empty",
+              "Every branch stripped to the bone",
+              "Looks like nothing's growing out there",
+              "But You work where I don't know",
+              "I've stood at a closed door",
+              "Pounding till my hands were raw",
+              "Now I'm learning that Your silence",
+              "Doesn't mean You've left at all"
+            ],
+            "feel": "Pull back, steady kick drum"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't have to see the morning",
+              "To believe the sun will rise",
+              "You already walked tomorrow",
+              "So I'll lean on You tonight"
+            ],
+            "feel": "Building, harmonies creep in"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I'm walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight"
+            ],
+            "feel": "Big, wide, gritty lead"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "I can't see it, but I'll say it",
+              "You are good and You are near",
+              "I can't trace it, but I'll praise it",
+              "You've been faithful through the years",
+              "If the mountain moves or stands there",
+              "I will trust You either way",
+              "If the fog won't lift till morning",
+              "I will walk with You today"
+            ],
+            "feel": "Starts quiet, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "I'm still walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight",
+              "Yeah, I'll keep walking, faith over sight"
+            ],
+            "feel": "Key lift, full choir swell"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "One more step, Lord, You're the light",
+              "Faith over sight"
+            ],
+            "feel": "Acoustic and steel fade"
+          }
+        ],
+        "art_scene": "A lonely Georgia back road at dusk in late fall, thick fog swallowing the bend ahead, bare trees lining both sides, and a pickup's headlights lighting just a few feet of wet asphalt.",
+        "description": "For a long time I wanted the whole map before I'd take a step, and God kept giving me just enough light for the next few feet. This song comes from learning to trust Him in the fog, when the door stays closed and heaven feels quiet. Second Corinthians 5:7 says we walk by faith, not by sight, and I'm still learning how to live that one step at a time.",
+        "tags": [
+          "faith over sight",
+          "trusting god in the dark",
+          "country worship song",
+          "walk by faith not by sight",
+          "christian country music",
+          "surrender song",
+          "song about trusting god",
+          "hope in hard seasons"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 72,
+        "theme": "learning to trust when I can't see",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.0,
+            "end": 36.0,
+            "name": "Verse 1",
+            "lines": [
+              "Fog rolled in across the back roads",
+              "Couldn't see the bend ahead",
+              "Just enough light from my headlights",
+              "For the next few feet instead",
+              "I used to need the whole map",
+              "Every turn laid out in line",
+              "Now I'm learning You don't owe me",
+              "More than one step at a time"
+            ]
+          },
+          {
+            "start": 36.0,
+            "end": 52.0,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't have to see the morning",
+              "To believe the sun will rise",
+              "You already walked tomorrow",
+              "So I'll lean on You tonight"
+            ]
+          },
+          {
+            "start": 52.0,
+            "end": 80.0,
+            "name": "Chorus",
+            "lines": [
+              "I'm walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight"
+            ]
+          },
+          {
+            "start": 80.0,
+            "end": 112.0,
+            "name": "Verse 2",
+            "lines": [
+              "Late November, trees are empty",
+              "Every branch stripped to the bone",
+              "Looks like nothing's growing out there",
+              "But You work where I don't know",
+              "I've stood at a closed door",
+              "Pounding till my hands were raw",
+              "Now I'm learning that Your silence",
+              "Doesn't mean You've left at all"
+            ]
+          },
+          {
+            "start": 112.0,
+            "end": 128.0,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't have to see the morning",
+              "To believe the sun will rise",
+              "You already walked tomorrow",
+              "So I'll lean on You tonight"
+            ]
+          },
+          {
+            "start": 128.0,
+            "end": 156.0,
+            "name": "Chorus",
+            "lines": [
+              "I'm walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight"
+            ]
+          },
+          {
+            "start": 156.0,
+            "end": 188.0,
+            "name": "Bridge",
+            "lines": [
+              "I can't see it, but I'll say it",
+              "You are good and You are near",
+              "I can't trace it, but I'll praise it",
+              "You've been faithful through the years",
+              "If the mountain moves or stands there",
+              "I will trust You either way",
+              "If the fog won't lift till morning",
+              "I will walk with You today"
+            ]
+          },
+          {
+            "start": 188.0,
+            "end": 220.0,
+            "name": "Final Chorus",
+            "lines": [
+              "I'm still walking faith over sight",
+              "Through the dark and the long night",
+              "I can't see where this road bends",
+              "But I know who holds the end",
+              "When my eyes give out, I'll trust Your hand",
+              "Every step I don't understand",
+              "I'll keep walking, faith over sight",
+              "Yeah, I'll keep walking, faith over sight"
+            ]
+          },
+          {
+            "start": 220.0,
+            "end": 230.0,
+            "name": "Outro",
+            "lines": [
+              "One more step, Lord, You're the light",
+              "Faith over sight"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "learning to trust when I can't see",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-16",
+      "slack_ts": "1794830226.894239",
+      "attempt": 0,
+      "created_at": "2026-11-16T11:57:07.801538Z"
     }
   ],
   "mixes": [
@@ -2168,7 +2453,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 4281
+    "2026-11": 4511
   },
   "counters": {
     "weekly": 1,
