@@ -2288,6 +2288,279 @@
       "slack_ts": "1794830226.894239",
       "attempt": 0,
       "created_at": "2026-11-16T11:57:07.801538Z"
+    },
+    {
+      "id": "2026-11-17",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-17",
+      "status": "pending",
+      "title": "Hallway Hallelujah",
+      "song": {
+        "title": "Hallway Hallelujah",
+        "scripture": "Psalm 27:13-14",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Lo-fi piano, distant rain, vinyl crackle"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I been sittin' in the hallway with my hat in my hands",
+              "One door closed behind me, ain't no light where I stand",
+              "Used to kick at every lock till my knuckles turned red",
+              "Tryna force tomorrow open, couldn't rest in my bed",
+              "Now the leaves keep fallin' and the answer's still slow",
+              "But bare branches still got roots runnin' deep down below",
+              "So I'm done with all the pacin', done with countin' the days",
+              "If I gotta sit and wait, then I'ma sit here and praise"
+            ],
+            "feel": "Conversational rap, boom-bap kick, warm bass"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Door ain't open yet, but You're still God",
+              "Answer ain't here yet, but You're still good",
+              "I won't wait in silence, I won't wait in fear",
+              "I'ma lift my voice right here"
+            ],
+            "feel": "Sung, pads swell, drums drop"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I don't need to see the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ],
+            "feel": "Big raspy hook, full drums"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Two men in a prison, feet locked in the stocks",
+              "Midnight came, they started singin', and it shook all the locks",
+              "I know about the midnight, I been locked in my own",
+              "Every chain I ever wore, I picked out and called home",
+              "But grace walked in my cell when I ain't earned it at all",
+              "Now I don't need the door to move to know You're Lord of it all",
+              "So let the rain keep comin', let the long night stay",
+              "I ain't waitin' on the breakthrough just to give You praise"
+            ],
+            "feel": "Tighter flow, rain FX, building energy"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Door ain't open yet, but You're still God",
+              "Answer ain't here yet, but You're still good",
+              "I won't wait in silence, I won't wait in fear",
+              "I'ma lift my voice right here"
+            ],
+            "feel": "Sung, pads swell, drums drop"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I don't need to see the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ],
+            "feel": "Big raspy hook, gang vocals"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "If it's one more night, I'll praise",
+              "If it's one more year, I'll praise",
+              "If the door stays closed, You're still the way",
+              "I'ma praise You in the hallway",
+              "Before the walls come down",
+              "I'll shout it like they're fallin' now"
+            ],
+            "feel": "Stripped then huge build, claps"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I already know the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ],
+            "feel": "Key lift, full choir, raspy belt"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Door ain't open yet, but I'm still singin'",
+              "Hallway hallelujah"
+            ],
+            "feel": "Piano and rain fade"
+          }
+        ],
+        "art_scene": "A long, dim hallway at night with a closed wooden door at one end, rain on a tall window and bare late-fall branches outside, and a thin line of golden light coming from under the far door.",
+        "description": "I've spent a lot of time in the hallway, after one door closed and before the next one opened, and I used to fill that time with worry. This song is about choosing to praise God before the answer shows up, because He has been faithful before and He'll be faithful again. Psalm 27:13-14 reminds me to wait for the Lord, be strong, and take heart.",
+        "tags": [
+          "praise in the waiting",
+          "christian hip hop",
+          "testimony rap",
+          "worship while waiting",
+          "faith in hard seasons",
+          "trusting god's timing",
+          "redemption song",
+          "psalm 27 song"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 79,
+        "theme": "praise in the waiting",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.466,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.47,
+            "end": 40.198,
+            "name": "Verse 1",
+            "lines": [
+              "I been sittin' in the hallway with my hat in my hands",
+              "One door closed behind me, ain't no light where I stand",
+              "Used to kick at every lock till my knuckles turned red",
+              "Tryna force tomorrow open, couldn't rest in my bed",
+              "Now the leaves keep fallin' and the answer's still slow",
+              "But bare branches still got roots runnin' deep down below",
+              "So I'm done with all the pacin', done with countin' the days",
+              "If I gotta sit and wait, then I'ma sit here and praise"
+            ]
+          },
+          {
+            "start": 40.19,
+            "end": 58.054,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Door ain't open yet, but You're still God",
+              "Answer ain't here yet, but You're still good",
+              "I won't wait in silence, I won't wait in fear",
+              "I'ma lift my voice right here"
+            ]
+          },
+          {
+            "start": 58.06,
+            "end": 84.856,
+            "name": "Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I don't need to see the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ]
+          },
+          {
+            "start": 84.85,
+            "end": 120.578,
+            "name": "Verse 2",
+            "lines": [
+              "Two men in a prison, feet locked in the stocks",
+              "Midnight came, they started singin', and it shook all the locks",
+              "I know about the midnight, I been locked in my own",
+              "Every chain I ever wore, I picked out and called home",
+              "But grace walked in my cell when I ain't earned it at all",
+              "Now I don't need the door to move to know You're Lord of it all",
+              "So let the rain keep comin', let the long night stay",
+              "I ain't waitin' on the breakthrough just to give You praise"
+            ]
+          },
+          {
+            "start": 120.58,
+            "end": 138.444,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Door ain't open yet, but You're still God",
+              "Answer ain't here yet, but You're still good",
+              "I won't wait in silence, I won't wait in fear",
+              "I'ma lift my voice right here"
+            ]
+          },
+          {
+            "start": 138.45,
+            "end": 165.24599999999998,
+            "name": "Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I don't need to see the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ]
+          },
+          {
+            "start": 165.24,
+            "end": 192.036,
+            "name": "Bridge",
+            "lines": [
+              "If it's one more night, I'll praise",
+              "If it's one more year, I'll praise",
+              "If the door stays closed, You're still the way",
+              "I'ma praise You in the hallway",
+              "Before the walls come down",
+              "I'll shout it like they're fallin' now"
+            ]
+          },
+          {
+            "start": 192.04,
+            "end": 218.83599999999998,
+            "name": "Final Chorus",
+            "lines": [
+              "Hallway hallelujah, I'm singin' in the dark",
+              "Praise over panic, You still got my heart",
+              "Between the door that closed and the one You'll open wide",
+              "I'ma worship in the waiting, You're right here by my side",
+              "Hallway hallelujah, I already know the end",
+              "You were faithful in the last one, You'll be faithful again"
+            ]
+          },
+          {
+            "start": 218.83,
+            "end": 229.995,
+            "name": "Outro",
+            "lines": [
+              "Door ain't open yet, but I'm still singin'",
+              "Hallway hallelujah"
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "praise in the waiting",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-11-17",
+      "slack_ts": "1794915645.335539",
+      "attempt": 0,
+      "created_at": "2026-11-17T11:40:46.830004Z"
     }
   ],
   "mixes": [
@@ -2424,6 +2697,118 @@
         "2026-11-11-r1",
         "2026-11-13"
       ]
+    },
+    {
+      "id": "comp-2026-11-17-sleep",
+      "kind": "mix",
+      "comp": "sleep",
+      "week": "comp-2026-11-17-sleep",
+      "status": "pending",
+      "title": "Peaceful Worship Songs for Prayer 🕯️ 1 Hour of Calm Christian Music",
+      "tag": "comp-2026-11-17-sleep",
+      "slack_ts": "1794915873.733489",
+      "chapters": [
+        [
+          0.0,
+          "Stayed on You"
+        ],
+        [
+          224.944,
+          "He's Making Room"
+        ],
+        [
+          369.89599999999996,
+          "Before the House Wakes"
+        ],
+        [
+          595.0079999999999,
+          "He's Making Room"
+        ],
+        [
+          739.9599999999999,
+          "Stayed on You"
+        ],
+        [
+          964.9039999999999,
+          "Before the House Wakes"
+        ],
+        [
+          1190.0159999999998,
+          "He's Making Room"
+        ],
+        [
+          1334.9679999999998,
+          "Stayed on You"
+        ],
+        [
+          1559.9119999999998,
+          "Before the House Wakes"
+        ],
+        [
+          1785.024,
+          "He's Making Room"
+        ],
+        [
+          1929.9759999999999,
+          "Before the House Wakes"
+        ],
+        [
+          2155.0879999999997,
+          "Stayed on You"
+        ],
+        [
+          2380.0319999999997,
+          "Before the House Wakes"
+        ],
+        [
+          2605.144,
+          "Stayed on You"
+        ],
+        [
+          2830.0879999999997,
+          "He's Making Room"
+        ],
+        [
+          2975.04,
+          "Stayed on You"
+        ],
+        [
+          3199.984,
+          "Before the House Wakes"
+        ],
+        [
+          3425.096,
+          "He's Making Room"
+        ],
+        [
+          3570.048,
+          "Before the House Wakes"
+        ]
+      ],
+      "n_hymns": 3,
+      "seconds": 3800.2,
+      "songs": true,
+      "track_ids": [
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-12-p1"
+      ]
     }
   ],
   "eps": [
@@ -2453,7 +2838,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 4511
+    "2026-11": 4740
   },
   "counters": {
     "weekly": 1,
