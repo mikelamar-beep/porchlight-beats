@@ -3376,6 +3376,279 @@
       "slack_ts": "1795175274.260349",
       "attempt": 0,
       "created_at": "2026-11-20T11:47:57.033708Z"
+    },
+    {
+      "id": "2026-11-21",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-21",
+      "status": "pending",
+      "title": "Count It Loss",
+      "song": {
+        "title": "Count It Loss",
+        "scripture": "Philippians 3:7-8",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "muted keys, vinyl crackle, wind"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I used to measure my life by the things I could hold,",
+              "Stacking up trophies that rust and go cold.",
+              "Chasing a name that the wind blows away,",
+              "Building on sand at the end of the day.",
+              "Had the hustle, the pride, and the nerve,",
+              "Starving for things I was sure I deserved.",
+              "Then Jesus walked into the wreck that I made,",
+              "Showed me a treasure that never would fade."
+            ],
+            "feel": "laid-back boom-bap, conversational rasp"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now the leaves are letting go,",
+              "And I'm learning how to too.",
+              "Everything I thought was gold",
+              "Looks like dust next to You."
+            ],
+            "feel": "half-time, sung, building pads"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "Purpose over pride, whatever it costs,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "You're worth it all, so I count it loss."
+            ],
+            "feel": "full drums, big raspy sung hook"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Late fall wind on a two-lane road,",
+              "Fields gone bare, but I'm finally whole.",
+              "Used to be scared I would lose what I had,",
+              "Now my hands are open, there's no holding back.",
+              "Not living for likes or a spotlight's glow,",
+              "Living for a kingdom this world don't know.",
+              "If I lose it all but I gain more of You,",
+              "That's the richest trade this heart ever knew."
+            ],
+            "feel": "tighter flow, bass steps forward"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now the leaves are letting go,",
+              "And I'm learning how to too.",
+              "Everything I thought was gold",
+              "Looks like dust next to You."
+            ],
+            "feel": "half-time, sung, building pads"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "Purpose over pride, whatever it costs,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "You're worth it all, so I count it loss."
+            ],
+            "feel": "full drums, big raspy sung hook"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Take the name, take the praise,",
+              "Take the plans I made.",
+              "If it's dust, let it fall,",
+              "You are worth it all.",
+              "Every season, every cost,",
+              "Lord, I count it loss."
+            ],
+            "feel": "drums drop, then huge build"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "I was lost, but You found me whatever it cost,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "Jesus, You're worth it all, I count it loss."
+            ],
+            "feel": "key lift, gang vocals, soaring rasp"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Something bigger than me,",
+              "You're worth it all."
+            ],
+            "feel": "keys and wind fade out"
+          }
+        ],
+        "art_scene": "A lone figure's silhouette walks a two-lane back road at dusk under bare late-fall trees, with golden leaves blowing past toward a faint cross-shaped glow on the horizon.",
+        "description": "For a long time I measured my life by what I could hold, and none of it ever held me. Philippians 3:7-8 talks about counting everything as loss next to knowing Jesus, and this song is me finally letting go like the leaves in late fall. I was made for something bigger than me, and He's worth all of it.",
+        "tags": [
+          "christian hip hop",
+          "testimony rap",
+          "worth it all",
+          "philippians 3",
+          "living for jesus",
+          "surrender song",
+          "redemption song",
+          "faith over pride"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 90,
+        "theme": "worth it all: living for something bigger",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.012,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.01,
+            "end": 40.650999999999996,
+            "name": "Verse 1",
+            "lines": [
+              "I used to measure my life by the things I could hold,",
+              "Stacking up trophies that rust and go cold.",
+              "Chasing a name that the wind blows away,",
+              "Building on sand at the end of the day.",
+              "Had the hustle, the pride, and the nerve,",
+              "Starving for things I was sure I deserved.",
+              "Then Jesus walked into the wreck that I made,",
+              "Showed me a treasure that never would fade."
+            ]
+          },
+          {
+            "start": 40.65,
+            "end": 58.47,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now the leaves are letting go,",
+              "And I'm learning how to too.",
+              "Everything I thought was gold",
+              "Looks like dust next to You."
+            ]
+          },
+          {
+            "start": 58.47,
+            "end": 85.201,
+            "name": "Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "Purpose over pride, whatever it costs,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "You're worth it all, so I count it loss."
+            ]
+          },
+          {
+            "start": 85.21,
+            "end": 120.851,
+            "name": "Verse 2",
+            "lines": [
+              "Late fall wind on a two-lane road,",
+              "Fields gone bare, but I'm finally whole.",
+              "Used to be scared I would lose what I had,",
+              "Now my hands are open, there's no holding back.",
+              "Not living for likes or a spotlight's glow,",
+              "Living for a kingdom this world don't know.",
+              "If I lose it all but I gain more of You,",
+              "That's the richest trade this heart ever knew."
+            ]
+          },
+          {
+            "start": 120.85,
+            "end": 138.67,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now the leaves are letting go,",
+              "And I'm learning how to too.",
+              "Everything I thought was gold",
+              "Looks like dust next to You."
+            ]
+          },
+          {
+            "start": 138.67,
+            "end": 165.40099999999998,
+            "name": "Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "Purpose over pride, whatever it costs,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "You're worth it all, so I count it loss."
+            ]
+          },
+          {
+            "start": 165.4,
+            "end": 192.131,
+            "name": "Bridge",
+            "lines": [
+              "Take the name, take the praise,",
+              "Take the plans I made.",
+              "If it's dust, let it fall,",
+              "You are worth it all.",
+              "Every season, every cost,",
+              "Lord, I count it loss."
+            ]
+          },
+          {
+            "start": 192.13,
+            "end": 218.861,
+            "name": "Final Chorus",
+            "lines": [
+              "I count it loss, I count it loss,",
+              "Every crown I chased, I lay down at the cross.",
+              "I was lost, but You found me whatever it cost,",
+              "You're worth it all, so I count it loss.",
+              "I was made for something bigger than me,",
+              "Jesus, You're worth it all, I count it loss."
+            ]
+          },
+          {
+            "start": 218.86,
+            "end": 229.99800000000002,
+            "name": "Outro",
+            "lines": [
+              "Something bigger than me,",
+              "You're worth it all."
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "worth it all: living for something bigger",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-21",
+      "slack_ts": "1795261002.410699",
+      "attempt": 0,
+      "created_at": "2026-11-21T11:36:43.173207Z"
     }
   ],
   "mixes": [
@@ -3765,7 +4038,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 5428
+    "2026-11": 5657
   },
   "counters": {
     "weekly": 1,
