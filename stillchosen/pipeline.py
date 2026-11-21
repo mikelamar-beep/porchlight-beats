@@ -15,7 +15,7 @@ from .storage import get_storage
 
 
 def now(cfg: dict) -> dt.datetime:
-    fake = os.environ.get("PORCHLIGHT_NOW")  # testing hook, ISO format
+    fake = os.environ.get("STILLCHOSEN_NOW")  # testing hook, ISO format
     tz = ZoneInfo(cfg["timezone"])
     return dt.datetime.fromisoformat(fake).replace(tzinfo=tz) if fake else dt.datetime.now(tz)
 
@@ -28,7 +28,7 @@ def _mmss(sec: float) -> str:
 
 def daily(cfg: dict) -> None:
     n = now(cfg)
-    forced = os.environ.get("PORCHLIGHT_FORCE") == "1"
+    forced = os.environ.get("STILLCHOSEN_FORCE") == "1"
     if not forced and n.hour < cfg["schedule"]["daily_hour"]:
         print(f"[daily] {n:%H:%M} local is before {cfg['schedule']['daily_hour']}:00 — nothing to do")
         return
@@ -158,7 +158,7 @@ def poll(cfg: dict) -> None:
 def _footer(cfg: dict) -> str:
     y = cfg["youtube"]
     return (f"\n\n🎧 {cfg['artist']} — a new cozy lofi beat on the porch every day. Subscribe and stay a while."
-            "\n\nMusic and artwork created with AI tools and hand-picked by Porchlight Beats.\n\n#lofi #chillhop #studymusic")
+            "\n\nMusic and artwork created with AI tools and hand-picked by Still Chosen.\n\n#lofi #chillhop #studymusic")
 
 
 SLACK_MAX_BYTES = 900 * 1024 * 1024
@@ -333,7 +333,7 @@ def weekly(cfg: dict, state: dict, day: dt.date) -> None:
     state["counters"]["weekly"] = n
 
 
-# ================================================================ Porchlight Hymns
+# ================================================================ Still Chosen Hymns
 
 def create_hymn_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
                       hymn_id: str | None = None) -> dict | None:
@@ -562,7 +562,7 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
     state["counters"]["hymn_ep"] = n
 
 
-# ================================================================ Porchlight Worship (original songs)
+# ================================================================ Still Chosen (original songs)
 
 def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
                       preview: bool = False) -> dict | None:

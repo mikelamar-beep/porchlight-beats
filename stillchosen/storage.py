@@ -48,7 +48,7 @@ class GitHubReleaseStorage:
 
     def put(self, tag: str, files: list[Path], title: str = "", notes: str = "") -> None:
         self._gh("release", "create", tag, *[str(f) for f in files],
-                 "--title", title or tag, "--notes", notes or "Porchlight Beats asset storage",
+                 "--title", title or tag, "--notes", notes or "Still Chosen asset storage",
                  "--latest=false")
 
     def add(self, tag: str, files: list[Path]) -> None:

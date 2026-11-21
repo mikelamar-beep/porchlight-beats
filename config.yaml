@@ -1,4 +1,4 @@
-# Porchlight Beats — automation settings
+# Still Chosen — automation settings
 # Edit this file on GitHub (pencil icon) to change behavior. No code changes needed.
 
 artist: "Still Chosen"              # artist name on Spotify/DistroKid (keep it the same forever)
@@ -60,10 +60,10 @@ youtube:
   privacy: "public"
   category_id: "10"         # Music
   tags: ["lofi", "lofi hip hop", "chillhop", "study music", "relaxing music",
-         "focus music", "chill beats", "porchlight beats"]   # lofi format only; hymn tags come from seo.py
+         "focus music", "chill beats", "still chosen"]   # lofi format only; hymn tags come from seo.py
   disclosure: >-
     Hymn melodies and harmonies are in the public domain (via the Open Hymnal Project) and arranged by
-    Porchlight Beats. Drum grooves are made with AI (ElevenLabs) and artwork with AI tools; every track is hand-picked.
+    Still Chosen. Drum grooves are made with AI (ElevenLabs) and artwork with AI tools; every track is hand-picked.
 
   song_disclosure: >-
     Original Still Chosen song, produced with AI-assisted music tools.

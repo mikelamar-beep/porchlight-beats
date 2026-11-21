@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .config import ROOT
 
-STATE_PATH = Path(os.environ.get("PORCHLIGHT_STATE", ROOT / "state" / "tracks.json"))
+STATE_PATH = Path(os.environ.get("STILLCHOSEN_STATE", ROOT / "state" / "tracks.json"))
 
 EMPTY = {"tracks": [], "mixes": [], "eps": [], "ledger": {}, "counters": {"weekly": 0}}
 

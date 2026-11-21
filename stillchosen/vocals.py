@@ -1,4 +1,4 @@
-"""AI singing for Porchlight Hymns.
+"""AI singing for Still Chosen Hymns.
 
 The hymn's real melody and its public-domain words are sung by SoulX-Singer (Apache-2.0,
 github.com/Soul-AILab/SoulX-Singer), a score-conditioned singing-voice model: we hand it each note's
@@ -62,7 +62,7 @@ def words_on_notes(syllables: list[str | None]) -> list[tuple[str, int]]:
 
 
 def _phonemes(word: str) -> str:
-    if os.environ.get("PORCHLIGHT_DRY_RUN") == "1":
+    if os.environ.get("STILLCHOSEN_DRY_RUN") == "1":
         return "en_" + "-".join(["AH0"] * max(1, len(re.findall(r"[aeiouy]+", word.lower()))))
     from g2p_en import G2p
     global _G2P
@@ -238,7 +238,7 @@ def _fake_sing(notes: list[dict], length: float) -> np.ndarray:
 
 def sing(notes: list[dict], voice: str, length: float, steps: int | None = None) -> np.ndarray:
     """Returns mono float audio at 24 kHz, `length` seconds long, with the notes sung in place."""
-    if os.environ.get("PORCHLIGHT_DRY_RUN") == "1":
+    if os.environ.get("STILLCHOSEN_DRY_RUN") == "1":
         return _fake_sing(notes, length)
     import torch
 

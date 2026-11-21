@@ -1,10 +1,10 @@
 display_information:
-  name: Porchlight Bot
-  description: Posts the daily Porchlight Beats track for approval
+  name: Still Chosen
+  description: Posts the daily Still Chosen song for approval
   background_color: "#2b1d4e"
 features:
   bot_user:
-    display_name: Porchlight Bot
+    display_name: Still Chosen
     always_online: false
 oauth_config:
   scopes:

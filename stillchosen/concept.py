@@ -114,7 +114,7 @@ def make_concept(cfg: dict, d: dt.date, vocal: bool, recent: list[str]) -> dict:
         return c
 
 
-# ---------------------------------------------------------------- Porchlight Hymns
+# ---------------------------------------------------------------- Still Chosen Hymns
 
 HYMN_SYSTEM = """You are the creative director of "{brand}", a cozy lofi channel that reimagines
 public-domain Christian hymns. Brand world: a Southern front porch in the North Georgia mountains —

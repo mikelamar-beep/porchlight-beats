@@ -3,7 +3,7 @@
   pip install google-auth-oauthlib
   python scripts/get_youtube_token.py path/to/client_secret.json
 
-A browser opens; sign in with the Google account that owns the Porchlight Beats channel.
+A browser opens; sign in with the Google account that owns the Still Chosen channel.
 It prints YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN to paste into GitHub secrets.
 """
 import json

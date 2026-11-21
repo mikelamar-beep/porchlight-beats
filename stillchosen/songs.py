@@ -1,4 +1,4 @@
-"""Porchlight Worship: brand-new, original Christian songs, written and produced end to end.
+"""Still Chosen: brand-new, original Christian songs, written and produced end to end.
 
 Claude writes the song (title, scripture anchor, lyrics, song structure, style); Eleven Music performs it
 from a section-by-section composition plan (music_v2_5), so the vocals sing exactly the written lyrics
@@ -111,13 +111,13 @@ Call the write_song tool with:
 
 
 class _Persona:
-    """The default Porchlight Worship songwriter (rotating styles and voices)."""
+    """The default Still Chosen songwriter (rotating styles and voices)."""
     NAME = "porchlight_worship"
     SINGER = None
 
 
 def persona(cfg: dict):
-    """The songwriter persona from config `persona:` (default: Porchlight Worship)."""
+    """The songwriter persona from config `persona:` (default: Still Chosen)."""
     name = cfg.get("persona", "porchlight_worship")
     if name == "still_chosen":
         from .personas import still_chosen as P

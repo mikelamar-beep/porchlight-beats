@@ -55,7 +55,7 @@ def drum_prompt(cfg: dict, bpm: int, flavor: str) -> str:
 
 
 def generate_drums(cfg: dict, bpm: int, flavor: str, seconds: int, out: Path) -> Path:
-    """Porchlight Hymns: an original lofi drum groove only. The hymn itself is played by our own synths
+    """Still Chosen Hymns: an original lofi drum groove only. The hymn itself is played by our own synths
     (see hymn.py), so no song titles, lyrics or melodies are ever sent to ElevenLabs."""
     out.parent.mkdir(parents=True, exist_ok=True)
     if dry_run():
@@ -104,7 +104,7 @@ def _fake(seconds: int, out: Path) -> Path:
 
 
 def compose_song(cfg: dict, chunks: list[dict], out: Path, fallback_prompt: str) -> Path:
-    """Porchlight Worship: a full produced song from a section-by-section composition plan, so the
+    """Still Chosen: a full produced song from a section-by-section composition plan, so the
     vocals sing exactly the written lyrics. If the plan is rejected, falls back to a single prompt."""
     from .songs import plan_for_api
 
