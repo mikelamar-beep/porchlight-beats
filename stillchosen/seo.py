@@ -1,4 +1,4 @@
-"""YouTube titles, descriptions and tags for Porchlight Hymns, written for search.
+"""YouTube titles, descriptions and tags for Still Chosen Hymns, written for search.
 
 What people actually type: "<hymn> lofi", "<hymn> instrumental", "lofi hymns", "christian lofi",
 "hymns for sleep", "hymns for studying", "peaceful hymns", "prayer music". The hymn name goes first
@@ -31,7 +31,7 @@ USES = {
 
 BASE_TAGS = ["lofi hymns", "christian lofi", "hymn instrumental", "lofi worship", "hymns for sleep",
              "hymns for studying", "peaceful hymns", "prayer music", "bible study music",
-             "christian study music", "relaxing hymns", "porchlight hymns"]
+             "christian study music", "relaxing hymns", "still chosen hymns"]
 XMAS_TAGS = ["christmas lofi", "lofi christmas", "christmas hymns", "christmas carols instrumental"]
 
 
@@ -158,7 +158,7 @@ def compilation_tags(theme: str) -> list[str]:
     return list(dict.fromkeys(t + BASE_TAGS + ["lofi hymns mix", "hymn compilation", "1 hour lofi hymns"]))
 
 
-# ================================================================ Porchlight Worship (original songs)
+# ================================================================ Still Chosen (original songs)
 
 SONG_KIND = {
     "modern_worship": ("New Worship Song", "#worship"),
@@ -171,7 +171,7 @@ SONG_KIND = {
 
 SONG_TAGS = ["new christian music", "christian songs", "worship songs", "new worship songs",
              "christian music with lyrics", "worship songs with lyrics", "praise and worship", "gospel music",
-             "christian music 2026", "porchlight worship"]
+             "christian music 2026", "still chosen"]
 
 
 def song_title(song: dict, brand: str) -> str:

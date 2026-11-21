@@ -1,4 +1,4 @@
-"""Porchlight Hymns: public-domain hymn melodies arranged as lofi.
+"""Still Chosen Hymns: public-domain hymn melodies arranged as lofi.
 
 How a track is made:
   1. ElevenLabs makes an original lofi *drum* groove (no chords, no melody, no song titles in the prompt).

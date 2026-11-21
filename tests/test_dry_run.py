@@ -1,6 +1,6 @@
 """End-to-end dry run: a simulated week with fake APIs but real ffmpeg rendering.
 
-  PORCHLIGHT_DRY_RUN=1 python tests/test_dry_run.py
+  STILLCHOSEN_DRY_RUN=1 python tests/test_dry_run.py
 """
 import json
 import os
@@ -12,20 +12,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 tmp = Path(tempfile.mkdtemp())
-os.environ["PORCHLIGHT_DRY_RUN"] = "1"
-os.environ["PORCHLIGHT_STATE"] = str(tmp / "tracks.json")
+os.environ["STILLCHOSEN_DRY_RUN"] = "1"
+os.environ["STILLCHOSEN_STATE"] = str(tmp / "tracks.json")
 
 import yaml  # noqa: E402
 
 cfg_text = (ROOT / "config.yaml").read_text().replace("track_seconds: [228, 240]", "track_seconds: [12, 16]")
 cfg_text = cfg_text.replace('format: "hymns"', 'format: "lofi"')  # this test covers the original lofi format
 (tmp / "config.yaml").write_text(cfg_text)
-os.environ["PORCHLIGHT_CONFIG"] = str(tmp / "config.yaml")
+os.environ["STILLCHOSEN_CONFIG"] = str(tmp / "config.yaml")
 
 shutil.rmtree(ROOT / ".local_storage", ignore_errors=True)
 
-from porchlight import pipeline, slack, state as st  # noqa: E402
-from porchlight.config import load_config  # noqa: E402
+from stillchosen import pipeline, slack, state as st  # noqa: E402
+from stillchosen.config import load_config  # noqa: E402
 
 cfg = load_config()
 react_file = slack.FAKE_DIR / "reactions.json"
@@ -39,13 +39,13 @@ def react(ts, name):
 
 
 # Before 9 AM: nothing happens
-os.environ["PORCHLIGHT_NOW"] = "2026-11-09T08:30:00"
+os.environ["STILLCHOSEN_NOW"] = "2026-11-09T08:30:00"
 pipeline.daily(cfg)
 assert not st.load()["tracks"], "should not run before 9"
 
 # Mon..Sat: generate, approve (Tue gets a re-roll first, Wed skipped)
 for day in range(9, 15):
-    os.environ["PORCHLIGHT_NOW"] = f"2026-11-{day:02d}T09:10:00"
+    os.environ["STILLCHOSEN_NOW"] = f"2026-11-{day:02d}T09:10:00"
     pipeline.daily(cfg)
     pipeline.daily(cfg)  # second cron run must be a no-op
     s = st.load()
@@ -68,7 +68,7 @@ assert sum(v == "approved" for v in statuses.values()) == 5
 assert [t["vocal"] for t in s["tracks"] if t["date"] == "2026-11-13"][0] is True  # Friday
 
 # Sunday: daily + weekly mix + EP kit
-os.environ["PORCHLIGHT_NOW"] = "2026-11-15T09:10:00"
+os.environ["STILLCHOSEN_NOW"] = "2026-11-15T09:10:00"
 pipeline.daily(cfg)
 s = st.load()
 assert len(s["mixes"]) == 1 and s["mixes"][0]["status"] == "pending", s["mixes"]

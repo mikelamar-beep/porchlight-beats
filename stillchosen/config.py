@@ -10,14 +10,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_config(path: Path | None = None) -> dict:
-    path = path or Path(os.environ.get("PORCHLIGHT_CONFIG", ROOT / "config.yaml"))
+    path = path or Path(os.environ.get("STILLCHOSEN_CONFIG", ROOT / "config.yaml"))
     with open(path, "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
 
 
 def dry_run() -> bool:
     """Dry run replaces every external API with a local fake (for testing)."""
-    return os.environ.get("PORCHLIGHT_DRY_RUN", "") not in ("", "0", "false", "False")
+    return os.environ.get("STILLCHOSEN_DRY_RUN", "") not in ("", "0", "false", "False")
 
 
 def env(name: str, required: bool = True) -> str:

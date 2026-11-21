@@ -27,4 +27,4 @@ jobs:
       - name: Python packages
         run: pip install -q -r requirements.txt
       - name: Test every connection
-        run: python -m porchlight selftest
+        run: python -m stillchosen selftest

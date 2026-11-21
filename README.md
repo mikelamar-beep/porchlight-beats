@@ -1,4 +1,4 @@
-# 🕯️ Porchlight Hymns — lofi hymns, on autopilot
+# 🕯️ Still Chosen Hymns — lofi hymns, on autopilot
 
 Every morning at 7 AM ET a public-domain hymn, rearranged as cozy lofi, lands in Slack with its artwork.
 React ✅ and the full video **plus a YouTube Short** are published. Tuesdays, Thursdays and Sundays you also get a
@@ -27,7 +27,7 @@ one-hour compilation, and Sundays a ready-to-upload Spotify kit.
 - *YouTube monetization:* one hand-approved, genuinely different arrangement a day, with compilations made from
   your library, avoids the "mass-produced / repetitive content" pattern that gets AI channels demonetized.
 
-**Search optimization (in `porchlight/seo.py`)**
+**Search optimization (in `stillchosen/seo.py`)**
 - Titles lead with what people search: `Amazing Grace (Lofi Hymn) 🌙 Peaceful Christian Lofi for Prayer, Study & Sleep`
 - The first two description lines repeat the hymn name and use case (that's what search results show),
   then the hymn's story, chapters, the public-domain first verse (lyrics searches), credits and 3 hashtags.
@@ -63,23 +63,23 @@ Do this on a computer. Keep a notes file open to paste keys into; you'll add the
 
 ### 2. Slack bot (5 min)
 
-1. In Slack, create a channel, e.g. **#porchlight**.
+1. In Slack, create a channel, e.g. **#still-chosen**.
 2. Go to **api.slack.com/apps** → **Create New App** → **From a manifest** → pick your workspace → paste the contents of `slack-app-manifest.yaml` → Create.
 3. **Install to Workspace** → Allow.
 4. **OAuth & Permissions** → copy the **Bot User OAuth Token** (`xoxb-…`) → save as `SLACK_BOT_TOKEN`.
-5. In #porchlight, type `/invite @Porchlight Bot`.
+5. In #still-chosen, type `/invite @Still Chosen`.
 6. Click the channel name → scroll to the bottom → copy the **Channel ID** (`C0…`) → save as `SLACK_CHANNEL_ID`.
 
 ### 3. YouTube channel
 
-Create the **Porchlight Beats** channel at youtube.com (profile → Create a channel). To unlock custom thumbnails, verify it at youtube.com/verify. Nothing else is needed for now: the bot starts in **manual mode**, where finished MP4s plus copy/paste text arrive in Slack (Step 7 explains why).
+Create the **Still Chosen** channel at youtube.com (profile → Create a channel). To unlock custom thumbnails, verify it at youtube.com/verify. Nothing else is needed for now: the bot starts in **manual mode**, where finished MP4s plus copy/paste text arrive in Slack (Step 7 explains why).
 
 ### 4. GitHub repo
 
 1. github.com → **New repository** → name `porchlight-beats` → **Private** → Create.
 2. Upload this folder's contents. The easiest way, from a terminal in the unzipped folder:
    ```bash
-   git init && git add . && git commit -m "Porchlight Beats"
+   git init && git add . && git commit -m "Still Chosen"
    git branch -M main
    git remote add origin https://github.com/<you>/porchlight-beats.git
    git push -u origin main
@@ -98,7 +98,7 @@ Repo **Settings → Secrets and variables → Actions → New repository secret*
 ### 6. Test it
 
 1. **Actions** tab → **Setup check** → **Run workflow**. Slack should show ✅ for every service.
-2. **Actions** → **Daily track** → **Run workflow** → tick **force** → Run. About 3 minutes later, your first track appears in #porchlight.
+2. **Actions** → **Daily track** → **Run workflow** → tick **force** → Run. About 3 minutes later, your first track appears in #still-chosen.
 3. React ✅. Within 20 minutes the finished video arrives in the thread. *(To skip the wait: Actions → Check approvals → Run workflow.)*
 
 That's it. From now on it runs on its own every day.
@@ -109,14 +109,14 @@ Google locks every video uploaded through the YouTube API as **private** until y
 
 1. console.cloud.google.com → create a project named `porchlight-beats`.
 2. **APIs & Services → Library** → enable **YouTube Data API v3**.
-3. **OAuth consent screen** → External → app name "Porchlight Beats" → add your email → Save. Then click **Publish app** (set it to "In production"). *If you leave it in Testing, the login expires every 7 days.*
+3. **OAuth consent screen** → External → app name "Still Chosen" → add your email → Save. Then click **Publish app** (set it to "In production"). *If you leave it in Testing, the login expires every 7 days.*
 4. **Credentials → Create credentials → OAuth client ID → Desktop app** → download the JSON.
 5. On your computer:
    ```bash
    pip install google-auth-oauthlib
    python scripts/get_youtube_token.py ~/Downloads/client_secret_XXXX.json
    ```
-   Sign in with the account that owns the channel. Click through the "unverified app" warning (Advanced → Go to Porchlight Beats), since this is your own app. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+   Sign in with the account that owns the channel. Click through the "unverified app" warning (Advanced → Go to Still Chosen), since this is your own app. Add the three printed values as GitHub secrets: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
 6. Submit the **YouTube API Services – Audit and Quota Extension Form** (search that name). Describe it as: *"Personal tool that uploads my own original music videos to my own channel after I manually approve each one."*
 7. Once Google approves it, edit `config.yaml` on GitHub (pencil icon): change `mode: "manual"` to `mode: "api"` → Commit. From then on, ✅ means live on YouTube automatically.
 
@@ -163,8 +163,8 @@ Edit **`config.yaml`** on GitHub. No coding needed:
 
 ```
 config.yaml                 ← all settings
-porchlight/                 ← the code (concept, music, hymn, synth, seo, art, video, slack, youtube, pipeline)
-porchlight/data/hymns.json  ← the public-domain hymn catalog (built by scripts/build_hymns.py)
+stillchosen/                 ← the code (concept, music, hymn, synth, seo, art, video, slack, youtube, pipeline)
+stillchosen/data/hymns.json  ← the public-domain hymn catalog (built by scripts/build_hymns.py)
 .github/workflows/          ← daily.yml, poll.yml (approvals), selftest.yml
 state/tracks.json           ← history and status (updated automatically)
 scripts/get_youtube_token.py

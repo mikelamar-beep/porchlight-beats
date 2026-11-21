@@ -1,4 +1,4 @@
-"""End-to-end dry run of the Porchlight Hymns format: a simulated week with fake APIs
+"""End-to-end dry run of the Still Chosen Hymns format: a simulated week with fake APIs
 but real hymn arrangement, synthesis, ffmpeg video/Short rendering, compilations and the Spotify kit.
 
   python tests/test_hymns_dry_run.py
@@ -14,8 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 tmp = Path(tempfile.mkdtemp())
-os.environ["PORCHLIGHT_DRY_RUN"] = "1"
-os.environ["PORCHLIGHT_STATE"] = str(tmp / "tracks.json")
+os.environ["STILLCHOSEN_DRY_RUN"] = "1"
+os.environ["STILLCHOSEN_STATE"] = str(tmp / "tracks.json")
 
 cfg_text = (ROOT / "config.yaml").read_text()
 assert 'format: "hymns"' in cfg_text
@@ -23,11 +23,11 @@ cfg_text = cfg_text.replace("track_seconds: [228, 240]", "track_seconds: [40, 44
 cfg_text = cfg_text.replace("minutes: 60 ", "minutes: 3 ")
 cfg_text = cfg_text.replace("video_plays: 3", "video_plays: 2")
 (tmp / "config.yaml").write_text(cfg_text)
-os.environ["PORCHLIGHT_CONFIG"] = str(tmp / "config.yaml")
+os.environ["STILLCHOSEN_CONFIG"] = str(tmp / "config.yaml")
 shutil.rmtree(ROOT / ".local_storage", ignore_errors=True)
 
-from porchlight import hymn, pipeline, seo, slack, state as st  # noqa: E402
-from porchlight.config import load_config  # noqa: E402
+from stillchosen import hymn, pipeline, seo, slack, state as st  # noqa: E402
+from stillchosen.config import load_config  # noqa: E402
 
 cfg = load_config()
 assert cfg["compilations"]["minutes"] == 3
@@ -59,7 +59,7 @@ for h in cat:
 
 # Mon..Sat: generate, approve (Tue gets a re-roll first, Wed skipped)
 for day in range(9, 15):
-    os.environ["PORCHLIGHT_NOW"] = f"2026-11-{day:02d}T09:10:00"
+    os.environ["STILLCHOSEN_NOW"] = f"2026-11-{day:02d}T09:10:00"
     pipeline.daily(cfg)
     pipeline.daily(cfg)  # second cron run must be a no-op
     s = st.load()
@@ -85,7 +85,7 @@ comps = {m["id"]: m["status"] for m in s["mixes"]}
 assert comps.get("comp-2026-11-10-sleep") == "skipped-few", comps  # library too small on Tuesday
 
 # Sunday: track + Sunday compilation + Spotify kit
-os.environ["PORCHLIGHT_NOW"] = "2026-11-15T09:10:00"
+os.environ["STILLCHOSEN_NOW"] = "2026-11-15T09:10:00"
 pipeline.daily(cfg)
 s = st.load()
 comp = next(m for m in s["mixes"] if m["id"] == "comp-2026-11-15-sunday")

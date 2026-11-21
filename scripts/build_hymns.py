@@ -1,4 +1,4 @@
-"""Builds porchlight/data/hymns.json from the Open Hymnal Project (public-domain SATB scores).
+"""Builds stillchosen/data/hymns.json from the Open Hymnal Project (public-domain SATB scores).
 
   git clone --depth 1 https://github.com/mzealey/openhymnal /tmp/openhymnal
   python scripts/build_hymns.py /tmp/openhymnal/Complete
@@ -279,7 +279,7 @@ def main(root: Path) -> None:
         print(f"ok   {title:42s} {meter:4s} pickup={pickup} beats={total} key={key} sung_verses={len(verses)}")
     for d, why in skipped:
         print(f"skip {d}: {why}")
-    out = Path(__file__).resolve().parent.parent / "porchlight" / "data" / "hymns.json"
+    out = Path(__file__).resolve().parent.parent / "stillchosen" / "data" / "hymns.json"
     out.write_text(json.dumps({"source": "Open Hymnal Project (public domain), openhymnal.org",
                                "hymns": hymns}, separators=(",", ":"), ensure_ascii=False))
     print(f"\n{len(hymns)} hymns -> {out} ({out.stat().st_size // 1024} KB)")

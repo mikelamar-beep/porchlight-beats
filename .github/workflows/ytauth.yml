@@ -1,6 +1,6 @@
 name: YouTube sign-in
 
-# Re-authorize YouTube uploads (see porchlight/ytauth.py). Run with a blank code first.
+# Re-authorize YouTube uploads (see stillchosen/ytauth.py). Run with a blank code first.
 on:
   workflow_dispatch:
     inputs:
@@ -10,7 +10,7 @@ on:
         default: ""
 
 concurrency:
-  group: porchlight
+  group: stillchosen
   cancel-in-progress: false
 
 permissions:
@@ -60,12 +60,12 @@ jobs:
       - name: Sign in
         env:
           CODE: ${{ inputs.code }}
-        run: python -m porchlight ytauth "$CODE"
+        run: python -m stillchosen ytauth "$CODE"
       - name: Save state
         if: always()
         run: |
-          git config user.name "porchlight-bot"
-          git config user.email "porchlight-bot@users.noreply.github.com"
+          git config user.name "still-chosen-bot"
+          git config user.email "still-chosen-bot@users.noreply.github.com"
           git add state/
           if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
           git commit -m "state: $(date -u +%Y-%m-%dT%H:%MZ)"

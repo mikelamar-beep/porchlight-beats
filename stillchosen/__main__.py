@@ -1,4 +1,4 @@
-"""CLI: python -m porchlight {daily|poll|weekly|selftest|preview [hymn_id] [seconds]}"""
+"""CLI: python -m stillchosen {daily|poll|weekly|selftest|preview [hymn_id] [seconds]}"""
 from __future__ import annotations
 
 import sys
@@ -21,7 +21,7 @@ def selftest(cfg: dict) -> None:
         except Exception as e:
             results.append(f"❌ {name}: {str(e)[:200]}")
 
-    check("Slack", lambda: slack.post("👋 Porchlight Beats setup check running…"))
+    check("Slack", lambda: slack.post("👋 Still Chosen setup check running…"))
     check("Claude (Anthropic)", lambda: request(
         "POST", "https://api.anthropic.com/v1/messages", attempts=1,
         headers={"x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01",
@@ -235,7 +235,7 @@ def brand_kit(cfg: dict) -> None:
     from . import art, video
     out = Path(__file__).resolve().parent.parent / "assets" / "brand"
     out.mkdir(parents=True, exist_ok=True)
-    ts = slack.post("🎨 *Porchlight Worship brand options*: 5 logos and 5 banners coming up. Reply with your picks.")
+    ts = slack.post("🎨 *Still Chosen brand options*: 5 logos and 5 banners coming up. Reply with your picks.")
     for i, (name, concept) in enumerate(LOGOS, 1):
         raw = out / f"logo-{i}-{name}-raw.png"
         art.generate(cfg, {"raw_prompt": LOGO_STYLE + concept, "size": "1024x1024", "quality": "high"}, raw)
@@ -250,7 +250,7 @@ def brand_kit(cfg: dict) -> None:
         video._run(["-i", str(raw), "-vf", "scale=2560:1440:force_original_aspect_ratio=increase,crop=2560:1440,"
                     "eq=brightness=-0.04", str(bg)])
         layer = video._text_layer(out / "text.png", 2560, 1440, [
-            ("Porchlight Worship", 120, "center", "560"),
+            ("Still Chosen", 120, "center", "560"),
             ("New Christian songs every day", 54, "center", "720")])
         final = out / f"banner-{i}-{name}.png"
         video._run(["-i", str(bg), "-i", str(layer), "-filter_complex", "[0][1]overlay=0:0", str(final)])
@@ -326,7 +326,7 @@ def main() -> None:
             else:
                 import os
                 cid = os.environ.get("YT_CLIENT_ID", "")
-                print("client id is the Porchlight Uploader client:",
+                print("client id is the Still Chosen Uploader client:",
                       cid.startswith("199806272480-6rsgv6ul"), "| secret ends:",
                       os.environ.get("YT_CLIENT_SECRET", "")[-4:] == "egYa" and "newer" or "older/other")
                 print("OPEN THIS LINK:", ytauth.auth_url())
@@ -356,7 +356,7 @@ def main() -> None:
     except Exception as e:
         traceback.print_exc()
         try:
-            slack.post(f"⚠️ Porchlight Beats `{cmd}` hit an error: {str(e)[:300]}\n"
+            slack.post(f"⚠️ Still Chosen `{cmd}` hit an error: {str(e)[:300]}\n"
                        f"It will retry on the next run. Logs: {run_url()}")
         except Exception:
             pass
