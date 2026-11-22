@@ -3649,6 +3649,287 @@
       "slack_ts": "1795261002.410699",
       "attempt": 0,
       "created_at": "2026-11-21T11:36:43.173207Z"
+    },
+    {
+      "id": "2026-11-22",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-22",
+      "status": "pending",
+      "title": "Hand on the Plow",
+      "song": {
+        "title": "Hand on the Plow",
+        "scripture": "Luke 9:62",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Soft piano, distant swelling pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "There's a field behind me full of stones",
+              "Every crooked row I dug alone",
+              "Ground I broke but couldn't keep",
+              "Seeds of things I'd never reap",
+              "Then You met me where the hard ground ends",
+              "Put a new plow in my hands again"
+            ],
+            "feel": "Conversational, warm, sparse acoustic"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The old road's calling out my name",
+              "But it don't sound like home",
+              "I've seen too much of grace to go",
+              "Back where I stood alone"
+            ],
+            "feel": "Drums enter, building tension"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Hand on the plow"
+            ],
+            "feel": "Full band, raspy and soaring"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Some nights the memories ride along",
+              "Whisper that I don't belong",
+              "They know the dirt that's on my skin",
+              "They never saw where grace came in",
+              "But I've got mercy new as dawn",
+              "Enough to keep me moving on",
+              "And the rain that softens hardened clay",
+              "Is washing all the old away"
+            ],
+            "feel": "Pulled back, steady kick drum"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The old road's calling out my name",
+              "But it don't sound like home",
+              "I've seen too much of grace to go",
+              "Back where I stood alone"
+            ],
+            "feel": "Rising, guitars swell in"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Hand on the plow"
+            ],
+            "feel": "Bigger, harmonies stacked"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Salt on the wind remembers",
+              "What turning back can do",
+              "So I'm keeping my eyes forward",
+              "I'm keeping my eyes on You",
+              "Pressing on, pressing on",
+              "To the prize You call me to",
+              "What's behind me is forgotten",
+              "What's ahead of me is You"
+            ],
+            "feel": "Starts quiet, builds to huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Till the harvest comes, I'm still Yours",
+              "Hand on the plow"
+            ],
+            "feel": "Key lift, full raspy anthem"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Hand on the plow",
+              "My eyes on You"
+            ],
+            "feel": "Piano alone, fading out"
+          }
+        ],
+        "art_scene": "A weathered wooden plow rests in a freshly turned late-fall field under heavy gray clouds, with a thin gold sunrise breaking on the horizon ahead and long shadows stretching back toward an empty, faded road.",
+        "description": "I spent a long time working ground that never gave anything back, and when Jesus met me He didn't just forgive the old field, He handed me a new one. Luke 9:62 says that once your hand is on the plow you don't look back, and this song is my way of saying I'm keeping my eyes forward on Him. If you've made a real change, this one's for you. What's behind you doesn't get the last word.",
+        "tags": [
+          "christian worship anthem",
+          "not looking back",
+          "redemption song",
+          "new creation in christ",
+          "hand on the plow",
+          "faith testimony song",
+          "grace and second chances",
+          "country christian music"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 76,
+        "theme": "not looking back after a real change",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.144,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.14,
+            "end": 29.004,
+            "name": "Verse 1",
+            "lines": [
+              "There's a field behind me full of stones",
+              "Every crooked row I dug alone",
+              "Ground I broke but couldn't keep",
+              "Seeds of things I'd never reap",
+              "Then You met me where the hard ground ends",
+              "Put a new plow in my hands again"
+            ]
+          },
+          {
+            "start": 29.01,
+            "end": 45.586,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The old road's calling out my name",
+              "But it don't sound like home",
+              "I've seen too much of grace to go",
+              "Back where I stood alone"
+            ]
+          },
+          {
+            "start": 45.59,
+            "end": 74.599,
+            "name": "Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Hand on the plow"
+            ]
+          },
+          {
+            "start": 74.59,
+            "end": 107.743,
+            "name": "Verse 2",
+            "lines": [
+              "Some nights the memories ride along",
+              "Whisper that I don't belong",
+              "They know the dirt that's on my skin",
+              "They never saw where grace came in",
+              "But I've got mercy new as dawn",
+              "Enough to keep me moving on",
+              "And the rain that softens hardened clay",
+              "Is washing all the old away"
+            ]
+          },
+          {
+            "start": 107.75,
+            "end": 124.326,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The old road's calling out my name",
+              "But it don't sound like home",
+              "I've seen too much of grace to go",
+              "Back where I stood alone"
+            ]
+          },
+          {
+            "start": 124.32,
+            "end": 153.329,
+            "name": "Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Hand on the plow"
+            ]
+          },
+          {
+            "start": 153.33,
+            "end": 186.483,
+            "name": "Bridge",
+            "lines": [
+              "Salt on the wind remembers",
+              "What turning back can do",
+              "So I'm keeping my eyes forward",
+              "I'm keeping my eyes on You",
+              "Pressing on, pressing on",
+              "To the prize You call me to",
+              "What's behind me is forgotten",
+              "What's ahead of me is You"
+            ]
+          },
+          {
+            "start": 186.49,
+            "end": 219.643,
+            "name": "Final Chorus",
+            "lines": [
+              "Hand on the plow, eyes on You",
+              "Every furrow straight and true",
+              "Let the past call what it wants to call",
+              "I'm not looking back at all",
+              "Hand on the plow, heart in Your hands",
+              "Forward is the only place I stand",
+              "Till the harvest comes, I'm still Yours",
+              "Hand on the plow"
+            ]
+          },
+          {
+            "start": 219.64,
+            "end": 230.0,
+            "name": "Outro",
+            "lines": [
+              "Hand on the plow",
+              "My eyes on You"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "not looking back after a real change",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-22",
+      "slack_ts": "1795347410.202589",
+      "attempt": 0,
+      "created_at": "2026-11-22T11:36:51.087148Z"
     }
   ],
   "mixes": [
@@ -4009,6 +4290,113 @@
         "2026-11-12-p1",
         "2026-11-13"
       ]
+    },
+    {
+      "id": "comp-2026-11-22-sunday",
+      "kind": "mix",
+      "comp": "sunday",
+      "week": "comp-2026-11-22-sunday",
+      "status": "pending",
+      "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
+      "tag": "comp-2026-11-22-sunday",
+      "slack_ts": "1795347632.303459",
+      "chapters": [
+        [
+          0.0,
+          "Stayed on You"
+        ],
+        [
+          224.944,
+          "He's Making Room"
+        ],
+        [
+          369.89599999999996,
+          "Before the House Wakes"
+        ],
+        [
+          595.0079999999999,
+          "Stayed on You"
+        ],
+        [
+          819.9519999999999,
+          "He's Making Room"
+        ],
+        [
+          964.9039999999999,
+          "Before the House Wakes"
+        ],
+        [
+          1190.0159999999998,
+          "Stayed on You"
+        ],
+        [
+          1414.9599999999998,
+          "Before the House Wakes"
+        ],
+        [
+          1640.072,
+          "He's Making Room"
+        ],
+        [
+          1785.024,
+          "Before the House Wakes"
+        ],
+        [
+          2010.136,
+          "Stayed on You"
+        ],
+        [
+          2235.08,
+          "He's Making Room"
+        ],
+        [
+          2380.032,
+          "Stayed on You"
+        ],
+        [
+          2604.976,
+          "Before the House Wakes"
+        ],
+        [
+          2830.088,
+          "He's Making Room"
+        ],
+        [
+          2975.04,
+          "Stayed on You"
+        ],
+        [
+          3199.984,
+          "Before the House Wakes"
+        ],
+        [
+          3425.096,
+          "Stayed on You"
+        ]
+      ],
+      "n_hymns": 3,
+      "seconds": 3655.1,
+      "songs": true,
+      "track_ids": [
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-13"
+      ]
     }
   ],
   "eps": [
@@ -4038,7 +4426,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 5657
+    "2026-11": 5886
   },
   "counters": {
     "weekly": 1,
