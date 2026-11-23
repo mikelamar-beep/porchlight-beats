@@ -3930,6 +3930,287 @@
       "slack_ts": "1795347410.202589",
       "attempt": 0,
       "created_at": "2026-11-22T11:36:51.087148Z"
+    },
+    {
+      "id": "2026-11-23",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-23",
+      "status": "pending",
+      "title": "Still Got a Sunrise",
+      "song": {
+        "title": "Still Got a Sunrise",
+        "scripture": "Lamentations 3:22-23",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Acoustic strum, distant steel guitar"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "November wind on a two-lane road",
+              "Headlights cutting through the rain",
+              "I was miles from who I used to be",
+              "And a long way from okay",
+              "Radio static, running on low",
+              "Couldn't find a prayer to pray",
+              "But somewhere past that county line",
+              "I heard You call my name"
+            ],
+            "feel": "Conversational, warm, sparse groove"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The dark was loud, but it wasn't the end",
+              "You showed me where the morning begins"
+            ],
+            "feel": "Drums build, rising tension"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But I ain't out of time",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ],
+            "feel": "Full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Leaves on the ground like the dreams I dropped",
+              "Every branch stripped bare and gray",
+              "I used to think a fall like mine",
+              "Meant I'd never find my way",
+              "But even a cold and empty field",
+              "Holds a promise in the clay",
+              "Seeds don't quit in the winter dark",
+              "They're just waiting on the day"
+            ],
+            "feel": "Pull back, steady kick drum"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The dark was loud, but it wasn't the end",
+              "You showed me where the morning begins"
+            ],
+            "feel": "Drums build, rising tension"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But I ain't out of time",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ],
+            "feel": "Full band, raspy and open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Weeping may last for the night",
+              "But joy is on its way",
+              "You never left me in the dark",
+              "You never looked away",
+              "So I'll hold on, I'll hold on",
+              "Till I see the sky turn gold",
+              "The darkest hour still bows to You",
+              "Every shadow has to go"
+            ],
+            "feel": "Quiet start, huge gospel build"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Oh, I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But grace says I'm still Yours",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ],
+            "feel": "Key lift, gritty, all in"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Hold on, the night won't last",
+              "I've still got a sunrise"
+            ],
+            "feel": "Lone acoustic, soft fade"
+          }
+        ],
+        "art_scene": "A lone pickup parked on a gravel back road beside a bare November field, rain clouds breaking as the first thin band of gold sunrise cracks over the tree line.",
+        "description": "There was a night I thought I'd run out of road, and I couldn't see a way out. But Lamentations 3:22-23 says His mercies are new every morning, and I've learned the dark never gets the last word. If you're in your longest night right now, hold on. You've still got a sunrise coming.",
+        "tags": [
+          "christian country song",
+          "hope in the dark",
+          "new mercies every morning",
+          "faith song",
+          "redemption song",
+          "joy comes in the morning",
+          "christian testimony song",
+          "country worship"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 92,
+        "theme": "holding on to hope in the dark",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.752,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.75,
+            "end": 37.813,
+            "name": "Verse 1",
+            "lines": [
+              "November wind on a two-lane road",
+              "Headlights cutting through the rain",
+              "I was miles from who I used to be",
+              "And a long way from okay",
+              "Radio static, running on low",
+              "Couldn't find a prayer to pray",
+              "But somewhere past that county line",
+              "I heard You call my name"
+            ]
+          },
+          {
+            "start": 37.82,
+            "end": 46.085,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The dark was loud, but it wasn't the end",
+              "You showed me where the morning begins"
+            ]
+          },
+          {
+            "start": 46.08,
+            "end": 79.143,
+            "name": "Chorus",
+            "lines": [
+              "I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But I ain't out of time",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ]
+          },
+          {
+            "start": 79.15,
+            "end": 112.21300000000001,
+            "name": "Verse 2",
+            "lines": [
+              "Leaves on the ground like the dreams I dropped",
+              "Every branch stripped bare and gray",
+              "I used to think a fall like mine",
+              "Meant I'd never find my way",
+              "But even a cold and empty field",
+              "Holds a promise in the clay",
+              "Seeds don't quit in the winter dark",
+              "They're just waiting on the day"
+            ]
+          },
+          {
+            "start": 112.21,
+            "end": 120.475,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The dark was loud, but it wasn't the end",
+              "You showed me where the morning begins"
+            ]
+          },
+          {
+            "start": 120.48,
+            "end": 153.543,
+            "name": "Chorus",
+            "lines": [
+              "I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But I ain't out of time",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ]
+          },
+          {
+            "start": 153.54,
+            "end": 186.603,
+            "name": "Bridge",
+            "lines": [
+              "Weeping may last for the night",
+              "But joy is on its way",
+              "You never left me in the dark",
+              "You never looked away",
+              "So I'll hold on, I'll hold on",
+              "Till I see the sky turn gold",
+              "The darkest hour still bows to You",
+              "Every shadow has to go"
+            ]
+          },
+          {
+            "start": 186.6,
+            "end": 219.663,
+            "name": "Final Chorus",
+            "lines": [
+              "Oh, I've still got a sunrise",
+              "Past this long, cold night",
+              "Your mercy's new every morning",
+              "Breaking through the dark with light",
+              "I've been knocked down, I've been lost",
+              "But grace says I'm still Yours",
+              "Hope over midnight",
+              "I've still got a sunrise"
+            ]
+          },
+          {
+            "start": 219.67,
+            "end": 230.00199999999998,
+            "name": "Outro",
+            "lines": [
+              "Hold on, the night won't last",
+              "I've still got a sunrise"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "holding on to hope in the dark",
+      "seconds": 230.2,
+      "vocal": true,
+      "tag": "track-2026-11-23",
+      "slack_ts": "1795434322.151139",
+      "attempt": 0,
+      "created_at": "2026-11-23T11:45:23.020035Z"
     }
   ],
   "mixes": [
@@ -4426,7 +4707,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 5886
+    "2026-11": 6115
   },
   "counters": {
     "weekly": 1,
