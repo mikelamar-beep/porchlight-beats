@@ -4484,6 +4484,295 @@
       "slack_ts": "1795520868.326969",
       "attempt": 0,
       "created_at": "2026-11-24T11:47:50.037805Z"
+    },
+    {
+      "id": "2026-11-25",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-25",
+      "status": "pending",
+      "title": "Mercy Over My Record",
+      "song": {
+        "title": "Mercy Over My Record",
+        "scripture": "Romans 11:29",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "lo-fi keys, vinyl crackle, kick"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I used to think my name got crossed off the list,",
+              "Every wrong turn locked up tight in a fist.",
+              "Heard the whispers in my head every long, long night,",
+              "Said, \"You blew it, sit down, you done lost the fight.\"",
+              "Had a record running longer than a back road mile,",
+              "Couldn't face the mirror, couldn't fake a smile.",
+              "But the Judge stepped down and He took my place,",
+              "Tore the file in half and wrote it covered by grace."
+            ],
+            "feel": "conversational rap, tight 85 bounce"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "They said I'm too far gone,",
+              "Said that door was shut for good,",
+              "But You called me out by name",
+              "Like only mercy could."
+            ],
+            "feel": "sung, pads swell, drums drop"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still know my name.",
+              "I'm not disqualified,",
+              "I'm not benched for life,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ],
+            "feel": "big raspy hook, full beat"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Peter warmed his hands and denied Him three times,",
+              "Same man preached with fire when the Spirit came inside.",
+              "David wore a crown and he still fell hard,",
+              "God still called him a man after His heart.",
+              "So don't tell me that my story's too stained to tell,",
+              "Same hands that took the nails pulled me up from the well.",
+              "Now I'm walking in the calling that I thought I lost,",
+              "Every gift still standing in the shadow of the cross."
+            ],
+            "feel": "more urgency, hi-hats roll"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "They said I'm too far gone,",
+              "Said that door was shut for good,",
+              "But You called me out by name",
+              "Like only mercy could."
+            ],
+            "feel": "sung, pads swell, drums drop"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still know my name.",
+              "I'm not disqualified,",
+              "I'm not benched for life,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ],
+            "feel": "big raspy hook, full beat"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "The gifts You give, You don't take back,",
+              "The call You speak, You don't retract,",
+              "Every closed door, You threw it wide,",
+              "I'm not finished, I'm alive!",
+              "Say it louder in the storm,",
+              "I'm not disqualified,",
+              "Say it louder till the dawn,",
+              "I'm not disqualified!"
+            ],
+            "feel": "half-time build, gang vocals rising"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still call my name.",
+              "I'm not disqualified,",
+              "I'm still in this fight,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ],
+            "feel": "full lift, raw raspy belt"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Not disqualified...",
+              "Still called, still chosen."
+            ],
+            "feel": "beat fades, keys alone"
+          }
+        ],
+        "art_scene": "A lone wooden courtroom bench in a dim empty room at dusk, a torn file folder on the floor with late fall light from a tall window spilling across it.",
+        "description": "For a long time I figured my past had cost me my place, like God had closed the file on me for good. Then I read Romans 11:29, which says His gifts and His calling can't be taken back, and I finally understood that mercy speaks louder than my record. If you've been told you're too far gone, this one's for you. You're not disqualified.",
+        "tags": [
+          "christian hip hop",
+          "testimony rap",
+          "not disqualified",
+          "redemption song",
+          "grace over shame",
+          "second chance faith",
+          "calling of god",
+          "christian rap worship"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 85,
+        "theme": "not disqualified",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.102,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.1,
+            "end": 34.991,
+            "name": "Verse 1",
+            "lines": [
+              "I used to think my name got crossed off the list,",
+              "Every wrong turn locked up tight in a fist.",
+              "Heard the whispers in my head every long, long night,",
+              "Said, \"You blew it, sit down, you done lost the fight.\"",
+              "Had a record running longer than a back road mile,",
+              "Couldn't face the mirror, couldn't fake a smile.",
+              "But the Judge stepped down and He took my place,",
+              "Tore the file in half and wrote it covered by grace."
+            ]
+          },
+          {
+            "start": 34.99,
+            "end": 50.435,
+            "name": "Pre-Chorus",
+            "lines": [
+              "They said I'm too far gone,",
+              "Said that door was shut for good,",
+              "But You called me out by name",
+              "Like only mercy could."
+            ]
+          },
+          {
+            "start": 50.44,
+            "end": 81.33099999999999,
+            "name": "Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still know my name.",
+              "I'm not disqualified,",
+              "I'm not benched for life,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ]
+          },
+          {
+            "start": 81.33,
+            "end": 112.221,
+            "name": "Verse 2",
+            "lines": [
+              "Peter warmed his hands and denied Him three times,",
+              "Same man preached with fire when the Spirit came inside.",
+              "David wore a crown and he still fell hard,",
+              "God still called him a man after His heart.",
+              "So don't tell me that my story's too stained to tell,",
+              "Same hands that took the nails pulled me up from the well.",
+              "Now I'm walking in the calling that I thought I lost,",
+              "Every gift still standing in the shadow of the cross."
+            ]
+          },
+          {
+            "start": 112.22,
+            "end": 127.66499999999999,
+            "name": "Pre-Chorus",
+            "lines": [
+              "They said I'm too far gone,",
+              "Said that door was shut for good,",
+              "But You called me out by name",
+              "Like only mercy could."
+            ]
+          },
+          {
+            "start": 127.67,
+            "end": 158.561,
+            "name": "Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still know my name.",
+              "I'm not disqualified,",
+              "I'm not benched for life,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ]
+          },
+          {
+            "start": 158.56,
+            "end": 189.451,
+            "name": "Bridge",
+            "lines": [
+              "The gifts You give, You don't take back,",
+              "The call You speak, You don't retract,",
+              "Every closed door, You threw it wide,",
+              "I'm not finished, I'm alive!",
+              "Say it louder in the storm,",
+              "I'm not disqualified,",
+              "Say it louder till the dawn,",
+              "I'm not disqualified!"
+            ]
+          },
+          {
+            "start": 189.45,
+            "end": 220.34099999999998,
+            "name": "Final Chorus",
+            "lines": [
+              "It's mercy over my record,",
+              "It's calling over my shame,",
+              "You never took it back, Lord,",
+              "You still call my name.",
+              "I'm not disqualified,",
+              "I'm still in this fight,",
+              "It's mercy over my record,",
+              "Jesus, You made it right."
+            ]
+          },
+          {
+            "start": 220.35,
+            "end": 230.003,
+            "name": "Outro",
+            "lines": [
+              "Not disqualified...",
+              "Still called, still chosen."
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "not disqualified",
+      "seconds": 229.9,
+      "vocal": true,
+      "tag": "track-2026-11-25",
+      "slack_ts": "1795607434.565189",
+      "attempt": 0,
+      "created_at": "2026-11-25T11:50:35.502634Z"
     }
   ],
   "mixes": [
@@ -5092,7 +5381,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 6344
+    "2026-11": 6573
   },
   "counters": {
     "weekly": 1,
