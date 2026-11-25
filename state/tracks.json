@@ -4490,7 +4490,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-25",
-      "status": "pending",
+      "status": "replaced",
       "title": "Mercy Over My Record",
       "song": {
         "title": "Mercy Over My Record",
@@ -4773,6 +4773,267 @@
       "slack_ts": "1795607434.565189",
       "attempt": 0,
       "created_at": "2026-11-25T11:50:35.502634Z"
+    },
+    {
+      "id": "2026-11-25-r1",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-25",
+      "status": "pending",
+      "title": "Strong Where I Break",
+      "song": {
+        "title": "Strong Where I Break",
+        "scripture": "2 Corinthians 12:9-10",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Soft piano, distant swelling pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I used to wear my armor like a second skin",
+              "Never let a soul see the cracks I was hiding in",
+              "Smiled through the storm, said I had it all",
+              "But the walls I built were the reason I would fall"
+            ],
+            "feel": "Intimate, conversational, piano and voice"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now I'm out of strength and I'm out of plans",
+              "Nothing left to give You but these open hands"
+            ],
+            "feel": "Kick drum enters, gentle lift"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "So I'm leaning on You"
+            ],
+            "feel": "Full band, raspy, wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Bare branches standing in the cold November air",
+              "Nothing left to hide, and still You meet me there",
+              "I begged You more than once to take this thorn away",
+              "But You whispered, son, My grace is enough today"
+            ],
+            "feel": "Pull back, warm acoustic guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now I'm out of strength and I'm out of plans",
+              "Nothing left to give You but these open hands"
+            ],
+            "feel": "Building drums, rising strings"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "So I'm leaning on You"
+            ],
+            "feel": "Bigger, gritty, soaring vocal"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "When I am weak, then I am strong",
+              "When I am weak, then I am strong",
+              "In the empty, You are filling",
+              "In the breaking, You are building",
+              "I don't have to carry what You've already won",
+              "When I am weak, then I am strong"
+            ],
+            "feel": "Starts quiet, builds to huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "Yeah, I'm leaning on You"
+            ],
+            "feel": "Full anthem, raw and powerful"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "When I am weak, You are strong",
+              "Your grace is enough, Lord"
+            ],
+            "feel": "Piano alone, fading breath"
+          }
+        ],
+        "art_scene": "A lone bare oak on a frost-covered Georgia hillside at dawn, cold gray clouds splitting as a single beam of golden light breaks through the empty branches.",
+        "description": "For years I thought I had to look strong to be worth anything, and I hid every crack I had. This song comes from 2 Corinthians 12:9, where God says His grace is enough and His power is made perfect in weakness. I don't have to hide where I'm broken anymore. That's the exact place He shows up strong.",
+        "tags": [
+          "strength in weakness",
+          "grace is enough",
+          "2 corinthians 12:9",
+          "christian worship anthem",
+          "redemption song",
+          "surrender worship song",
+          "testimony song",
+          "country christian music"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 72,
+        "theme": "strength made perfect in weakness",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.054,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.05,
+            "end": 25.269000000000002,
+            "name": "Verse 1",
+            "lines": [
+              "I used to wear my armor like a second skin",
+              "Never let a soul see the cracks I was hiding in",
+              "Smiled through the storm, said I had it all",
+              "But the walls I built were the reason I would fall"
+            ]
+          },
+          {
+            "start": 25.27,
+            "end": 35.379,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now I'm out of strength and I'm out of plans",
+              "Nothing left to give You but these open hands"
+            ]
+          },
+          {
+            "start": 35.38,
+            "end": 75.819,
+            "name": "Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "So I'm leaning on You"
+            ]
+          },
+          {
+            "start": 75.82,
+            "end": 96.03899999999999,
+            "name": "Verse 2",
+            "lines": [
+              "Bare branches standing in the cold November air",
+              "Nothing left to hide, and still You meet me there",
+              "I begged You more than once to take this thorn away",
+              "But You whispered, son, My grace is enough today"
+            ]
+          },
+          {
+            "start": 96.04,
+            "end": 106.149,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Now I'm out of strength and I'm out of plans",
+              "Nothing left to give You but these open hands"
+            ]
+          },
+          {
+            "start": 106.15,
+            "end": 146.589,
+            "name": "Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "So I'm leaning on You"
+            ]
+          },
+          {
+            "start": 146.59,
+            "end": 176.919,
+            "name": "Bridge",
+            "lines": [
+              "When I am weak, then I am strong",
+              "When I am weak, then I am strong",
+              "In the empty, You are filling",
+              "In the breaking, You are building",
+              "I don't have to carry what You've already won",
+              "When I am weak, then I am strong"
+            ]
+          },
+          {
+            "start": 176.92,
+            "end": 217.35899999999998,
+            "name": "Final Chorus",
+            "lines": [
+              "You're strong where I break",
+              "You're near when I fall",
+              "Your grace is enough",
+              "When I've got nothing at all",
+              "I won't hide the cracks",
+              "Let Your light shine through",
+              "You're strong where I break",
+              "Yeah, I'm leaning on You"
+            ]
+          },
+          {
+            "start": 217.36,
+            "end": 229.997,
+            "name": "Outro",
+            "lines": [
+              "When I am weak, You are strong",
+              "Your grace is enough, Lord"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "strength made perfect in weakness",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-25-r1",
+      "slack_ts": "1795616371.946469",
+      "attempt": 1,
+      "created_at": "2026-11-25T14:19:33.097823Z"
     }
   ],
   "mixes": [
@@ -5381,7 +5642,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 6573
+    "2026-11": 6802
   },
   "counters": {
     "weekly": 1,
