@@ -5309,6 +5309,279 @@
       "youtube_id": "TdxGFjIJjmo",
       "short_id": "-q2BUKePS6c",
       "approved_at": "2026-11-26T14:19:14.422730Z"
+    },
+    {
+      "id": "2026-11-27",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-27",
+      "status": "pending",
+      "title": "Louder Than the Echoes",
+      "song": {
+        "title": "Louder Than the Echoes",
+        "scripture": "John 10:27",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "lone acoustic, distant steel swell"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Late November wind came knocking at the door",
+              "Brought a voice I swore I wouldn't hear no more",
+              "Said, \"You know what you've done, you know where you've been\"",
+              "Tried to dress me up in who I was back then",
+              "And for a second I almost believed it",
+              "Almost picked that old weight up again"
+            ],
+            "feel": "conversational, warm, close-mic vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But I know that voice ain't Yours",
+              "It never told the truth before",
+              "So I turn my face to You"
+            ],
+            "feel": "drums enter, slow climb"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He says forgiven, says I'm His",
+              "Your voice is louder than the echoes",
+              "And Your voice is where my healing is"
+            ],
+            "feel": "full band, raspy, wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Some nights the quiet gets too loud to sleep",
+              "Old regrets come walking up the gravel road",
+              "They know my weak spots, know just where to press",
+              "But they don't know the blood that paid for every mess",
+              "They keep reading from a record that's been torn",
+              "I'm not the man I was before"
+            ],
+            "feel": "pulled back, steady kick, grit"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But I know that voice ain't Yours",
+              "It never told the truth before",
+              "So I turn my face to You"
+            ],
+            "feel": "drums enter, slow climb"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He says forgiven, says I'm His",
+              "Your voice is louder than the echoes",
+              "And Your voice is where my healing is"
+            ],
+            "feel": "full band, raspy, wide open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "No condemnation, no condemnation",
+              "Not for the ones who are hidden in You",
+              "Go on and shout it, I'm not listening",
+              "Heaven has spoken and heaven speaks true",
+              "Speak, Lord, louder, speak, Lord, louder",
+              "Drown out everything that isn't You"
+            ],
+            "feel": "starts soft, builds huge, gang vocals"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He calls me chosen, calls me His",
+              "Your voice is louder than the echoes",
+              "And I'm still standing where Your mercy is"
+            ],
+            "feel": "key lift, biggest raspy delivery"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "When that cold wind comes back around",
+              "I'll know Your voice, I'll know Your voice"
+            ],
+            "feel": "acoustic and steel, fading out"
+          }
+        ],
+        "art_scene": "A weathered front porch at dusk in late fall, dry leaves swirling across the boards in a cold wind, with one warm porch light burning steady against a dark, empty country road.",
+        "description": "Some nights the old voices still come knocking, reminding me who I used to be and everything I got wrong. This song is about choosing which voice I'll listen to, because in John 10:27 Jesus says His sheep know His voice, and His voice calls me forgiven. The echoes can holler all they want. I know who I am now.",
+        "tags": [
+          "country worship",
+          "christian country song",
+          "redemption song",
+          "overcoming shame",
+          "new identity in christ",
+          "no condemnation",
+          "hearing gods voice",
+          "testimony song"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 79,
+        "theme": "when the old voices come back: who I am now",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.466,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.47,
+            "end": 31.266,
+            "name": "Verse 1",
+            "lines": [
+              "Late November wind came knocking at the door",
+              "Brought a voice I swore I wouldn't hear no more",
+              "Said, \"You know what you've done, you know where you've been\"",
+              "Tried to dress me up in who I was back then",
+              "And for a second I almost believed it",
+              "Almost picked that old weight up again"
+            ]
+          },
+          {
+            "start": 31.26,
+            "end": 44.658,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But I know that voice ain't Yours",
+              "It never told the truth before",
+              "So I turn my face to You"
+            ]
+          },
+          {
+            "start": 44.66,
+            "end": 80.388,
+            "name": "Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He says forgiven, says I'm His",
+              "Your voice is louder than the echoes",
+              "And Your voice is where my healing is"
+            ]
+          },
+          {
+            "start": 80.39,
+            "end": 107.186,
+            "name": "Verse 2",
+            "lines": [
+              "Some nights the quiet gets too loud to sleep",
+              "Old regrets come walking up the gravel road",
+              "They know my weak spots, know just where to press",
+              "But they don't know the blood that paid for every mess",
+              "They keep reading from a record that's been torn",
+              "I'm not the man I was before"
+            ]
+          },
+          {
+            "start": 107.18,
+            "end": 120.578,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But I know that voice ain't Yours",
+              "It never told the truth before",
+              "So I turn my face to You"
+            ]
+          },
+          {
+            "start": 120.58,
+            "end": 156.308,
+            "name": "Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He says forgiven, says I'm His",
+              "Your voice is louder than the echoes",
+              "And Your voice is where my healing is"
+            ]
+          },
+          {
+            "start": 156.31,
+            "end": 183.106,
+            "name": "Bridge",
+            "lines": [
+              "No condemnation, no condemnation",
+              "Not for the ones who are hidden in You",
+              "Go on and shout it, I'm not listening",
+              "Heaven has spoken and heaven speaks true",
+              "Speak, Lord, louder, speak, Lord, louder",
+              "Drown out everything that isn't You"
+            ]
+          },
+          {
+            "start": 183.11,
+            "end": 218.83800000000002,
+            "name": "Final Chorus",
+            "lines": [
+              "Your voice is louder than the echoes",
+              "Your grace is bigger than my past",
+              "Let the old lies holler down the valley",
+              "That man is buried and he's not coming back",
+              "I know my Shepherd when He's calling",
+              "He calls me chosen, calls me His",
+              "Your voice is louder than the echoes",
+              "And I'm still standing where Your mercy is"
+            ]
+          },
+          {
+            "start": 218.83,
+            "end": 229.995,
+            "name": "Outro",
+            "lines": [
+              "When that cold wind comes back around",
+              "I'll know Your voice, I'll know Your voice"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "when the old voices come back: who I am now",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-27",
+      "slack_ts": "1795779998.501779",
+      "attempt": 0,
+      "created_at": "2026-11-27T11:46:39.461687Z"
     }
   ],
   "mixes": [
@@ -6026,7 +6299,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 7031
+    "2026-11": 7260
   },
   "counters": {
     "weekly": 1,
