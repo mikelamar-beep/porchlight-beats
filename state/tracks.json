@@ -5582,6 +5582,283 @@
       "slack_ts": "1795779998.501779",
       "attempt": 0,
       "created_at": "2026-11-27T11:46:39.461687Z"
+    },
+    {
+      "id": "2026-11-28",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-11-28",
+      "status": "pending",
+      "title": "Loosen My Grip",
+      "song": {
+        "title": "Loosen My Grip",
+        "scripture": "Proverbs 16:9",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Muted keys, vinyl crackle, soft kick"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I been drivin' this life with my jaw clenched tight,",
+              "Countin' every mile, losin' sleep every night.",
+              "Had a plan for the plan and a backup too,",
+              "Never once stopped to ask what You wanted to do.",
+              "Tried to hold up the sky with two tired arms,",
+              "Called it strength, but I was livin' on false alarms.",
+              "Every closed door felt like the walls cavin' in,",
+              "Kept white-knuckle prayin' like I had to win."
+            ],
+            "feel": "Laid-back rap, conversational, warm"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You never asked me to carry the sky,",
+              "Just to lay it all down and let You decide."
+            ],
+            "feel": "Half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me the whole time anyway."
+            ],
+            "feel": "Big raspy sung hook, full beat"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Late fall rollin' in, watch the leaves let go,",
+              "They don't fight the wind, they just trust where it blows.",
+              "Me, I clutched every season like it owed me a thing,",
+              "Scared if I opened up I'd lose everything.",
+              "But the Word says I can map out my way,",
+              "It's You that sets my steps, You that orders my days.",
+              "So I'm learnin' to rest when the answers come slow,",
+              "Findin' peace on a road that I don't have to know."
+            ],
+            "feel": "Tighter flow, bass slides in"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You never asked me to carry the sky,",
+              "Just to lay it all down and let You decide."
+            ],
+            "feel": "Half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me the whole time anyway."
+            ],
+            "feel": "Big raspy sung hook, full beat"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "I can't add an hour by worryin' it through,",
+              "Every breath I'm takin' is a gift from You.",
+              "Take the map, take the plans, take the weight off my chest,",
+              "I'm done runnin' this race, I'm gonna lay down and rest.",
+              "You were faithful before, You'll be faithful again,",
+              "So I open my hands, I open my hands."
+            ],
+            "feel": "Builds huge, gang vocals, drums climb"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me then, You're holdin' me today."
+            ],
+            "feel": "Key lift, full raspy belt"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Open hands, Lord, open hands,",
+              "You hold the whole thing anyway."
+            ],
+            "feel": "Beat fades, keys and breath"
+          }
+        ],
+        "art_scene": "A pair of open, upturned hands at dusk on a Georgia back road, with late-fall leaves drifting off a bare oak into an amber sky.",
+        "description": "For years I held on to everything so tight that I couldn't feel God holding me. This song is about opening my hands and trusting that He's got the steps I can't see, just like Proverbs 16:9 says. If you're white-knuckling your life right now, this one's for you.",
+        "tags": [
+          "surrender song",
+          "christian hip hop",
+          "letting go and trusting god",
+          "testimony rap",
+          "faith over control",
+          "proverbs 16 9",
+          "christian rap about trust",
+          "redemption song"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 89,
+        "theme": "surrendering control to God",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.772,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.77,
+            "end": 39.09,
+            "name": "Verse 1",
+            "lines": [
+              "I been drivin' this life with my jaw clenched tight,",
+              "Countin' every mile, losin' sleep every night.",
+              "Had a plan for the plan and a backup too,",
+              "Never once stopped to ask what You wanted to do.",
+              "Tried to hold up the sky with two tired arms,",
+              "Called it strength, but I was livin' on false alarms.",
+              "Every closed door felt like the walls cavin' in,",
+              "Kept white-knuckle prayin' like I had to win."
+            ]
+          },
+          {
+            "start": 39.09,
+            "end": 47.67,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You never asked me to carry the sky,",
+              "Just to lay it all down and let You decide."
+            ]
+          },
+          {
+            "start": 47.67,
+            "end": 81.99000000000001,
+            "name": "Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me the whole time anyway."
+            ]
+          },
+          {
+            "start": 81.99,
+            "end": 116.31,
+            "name": "Verse 2",
+            "lines": [
+              "Late fall rollin' in, watch the leaves let go,",
+              "They don't fight the wind, they just trust where it blows.",
+              "Me, I clutched every season like it owed me a thing,",
+              "Scared if I opened up I'd lose everything.",
+              "But the Word says I can map out my way,",
+              "It's You that sets my steps, You that orders my days.",
+              "So I'm learnin' to rest when the answers come slow,",
+              "Findin' peace on a road that I don't have to know."
+            ]
+          },
+          {
+            "start": 116.31,
+            "end": 124.89,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You never asked me to carry the sky,",
+              "Just to lay it all down and let You decide."
+            ]
+          },
+          {
+            "start": 124.89,
+            "end": 159.21,
+            "name": "Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me the whole time anyway."
+            ]
+          },
+          {
+            "start": 159.21,
+            "end": 184.95000000000002,
+            "name": "Bridge",
+            "lines": [
+              "I can't add an hour by worryin' it through,",
+              "Every breath I'm takin' is a gift from You.",
+              "Take the map, take the plans, take the weight off my chest,",
+              "I'm done runnin' this race, I'm gonna lay down and rest.",
+              "You were faithful before, You'll be faithful again,",
+              "So I open my hands, I open my hands."
+            ]
+          },
+          {
+            "start": 184.95,
+            "end": 219.26999999999998,
+            "name": "Final Chorus",
+            "lines": [
+              "So I loosen my grip, I lift up my hands,",
+              "Trade these white knuckles for Your bigger plans.",
+              "Open hands over a closed fist,",
+              "Your will over every wish.",
+              "I don't need to steer what You already hold,",
+              "I'm lettin' go, Lord, I'm lettin' go.",
+              "I loosen my grip and I fall into grace,",
+              "You were holdin' me then, You're holdin' me today."
+            ]
+          },
+          {
+            "start": 219.27,
+            "end": 229.995,
+            "name": "Outro",
+            "lines": [
+              "Open hands, Lord, open hands,",
+              "You hold the whole thing anyway."
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "surrendering control to God",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-11-28",
+      "slack_ts": "1795866116.358359",
+      "attempt": 0,
+      "created_at": "2026-11-28T11:41:59.202289Z"
     }
   ],
   "mixes": [
@@ -6299,7 +6576,7 @@
     }
   ],
   "ledger": {
-    "2026-11": 7260
+    "2026-11": 7489
   },
   "counters": {
     "weekly": 1,
