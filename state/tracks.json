@@ -6547,6 +6547,113 @@
       ],
       "youtube_id": "oxt_MKf29Pg",
       "approved_at": "2026-11-26T14:25:24.027580Z"
+    },
+    {
+      "id": "comp-2026-11-29-sunday",
+      "kind": "mix",
+      "comp": "sunday",
+      "week": "comp-2026-11-29-sunday",
+      "status": "pending",
+      "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
+      "tag": "comp-2026-11-29-sunday",
+      "slack_ts": "1795952726.675659",
+      "chapters": [
+        [
+          0.0,
+          "Still a Long Way Off"
+        ],
+        [
+          225.04,
+          "Strong Where I Break"
+        ],
+        [
+          450.032,
+          "Before the House Wakes"
+        ],
+        [
+          675.144,
+          "He's Making Room"
+        ],
+        [
+          820.096,
+          "Stayed on You"
+        ],
+        [
+          1045.04,
+          "Before the House Wakes"
+        ],
+        [
+          1270.152,
+          "Still a Long Way Off"
+        ],
+        [
+          1495.192,
+          "Strong Where I Break"
+        ],
+        [
+          1720.184,
+          "He's Making Room"
+        ],
+        [
+          1865.136,
+          "Stayed on You"
+        ],
+        [
+          2090.08,
+          "Still a Long Way Off"
+        ],
+        [
+          2315.12,
+          "Before the House Wakes"
+        ],
+        [
+          2540.232,
+          "Strong Where I Break"
+        ],
+        [
+          2765.224,
+          "He's Making Room"
+        ],
+        [
+          2910.1760000000004,
+          "Strong Where I Break"
+        ],
+        [
+          3135.1680000000006,
+          "Before the House Wakes"
+        ],
+        [
+          3360.2800000000007,
+          "Still a Long Way Off"
+        ],
+        [
+          3585.3200000000006,
+          "Stayed on You"
+        ]
+      ],
+      "n_hymns": 5,
+      "seconds": 3815.3,
+      "songs": true,
+      "track_ids": [
+        "2026-11-26",
+        "2026-11-25-r1",
+        "2026-11-12-p1",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-12-p1",
+        "2026-11-26",
+        "2026-11-25-r1",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-26",
+        "2026-11-12-p1",
+        "2026-11-25-r1",
+        "2026-11-11-r1",
+        "2026-11-25-r1",
+        "2026-11-12-p1",
+        "2026-11-26",
+        "2026-11-13"
+      ]
     }
   ],
   "eps": [
