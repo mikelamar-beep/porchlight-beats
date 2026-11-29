@@ -6553,7 +6553,7 @@
       "kind": "mix",
       "comp": "sunday",
       "week": "comp-2026-11-29-sunday",
-      "status": "pending",
+      "status": "approved",
       "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
       "tag": "comp-2026-11-29-sunday",
       "slack_ts": "1795952726.675659",
@@ -6653,7 +6653,9 @@
         "2026-11-12-p1",
         "2026-11-26",
         "2026-11-13"
-      ]
+      ],
+      "youtube_id": "0lMRvTNzJ40",
+      "approved_at": "2026-11-29T16:35:35.995513Z"
     }
   ],
   "eps": [
