@@ -5859,6 +5859,283 @@
       "slack_ts": "1795866116.358359",
       "attempt": 0,
       "created_at": "2026-11-28T11:41:59.202289Z"
+    },
+    {
+      "id": "2026-12-01",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-01",
+      "status": "pending",
+      "title": "Knees Over Crown",
+      "song": {
+        "title": "Knees Over Crown",
+        "scripture": "James 4:10",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, winter wind ambience"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I built a kingdom out of stubborn stone",
+              "Swore I'd make it all on my own",
+              "Wore my pride like a heavy coat",
+              "Couldn't hear You, wouldn't let go",
+              "Cold wind howling through an empty room",
+              "Every wall I raised just kept out You"
+            ],
+            "feel": "conversational, warm, close-mic vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But the ground is softer where I kneel",
+              "And the One I fought is the One who heals",
+              "So I'm coming down"
+            ],
+            "feel": "pads swell, drums enter"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Take the seat that was always Yours",
+              "I've been high and I've been proud",
+              "Now it's knees over crown"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I was the loudest voice in every room",
+              "Had an answer, never asked for truth",
+              "Called it strength when I wouldn't bend",
+              "Called it freedom, but it was chains again",
+              "Then the King of heaven knelt to wash my feet",
+              "If You could bow, Lord, then so can I"
+            ],
+            "feel": "pull back, steady kick"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But the ground is softer where I kneel",
+              "And the One I fought is the One who heals",
+              "So I'm coming down"
+            ],
+            "feel": "building, guitars rising"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Take the seat that was always Yours",
+              "I've been high and I've been proud",
+              "Now it's knees over crown"
+            ],
+            "feel": "full band, soaring grit"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You stepped down from glory",
+              "You wore a crown of thorns",
+              "If the King would take the lowest place",
+              "Who am I to reach for more",
+              "Here's my name, here's my plans",
+              "Here's my pride in open hands",
+              "Lower still, lower still",
+              "You lift me when You will"
+            ],
+            "feel": "starts quiet, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Every glory goes back home",
+              "I was high and I was proud",
+              "Now it's knees over crown"
+            ],
+            "feel": "biggest lift, gang vocals"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Lower still, I'm coming down",
+              "Knees over crown"
+            ],
+            "feel": "piano alone, fading breath"
+          }
+        ],
+        "art_scene": "A lone figure kneels in fresh snow on an empty back road at dawn, a battered paper crown half-buried beside him as pale gold light breaks through the winter trees.",
+        "description": "For a long time I thought pride was strength. I built my own little kingdom and wouldn't bend for anybody, not even God. This song is about coming down off that throne, because the King of heaven knelt first, and James 4:10 promises He lifts up the ones who humble themselves before Him.",
+        "tags": [
+          "christian worship song",
+          "laying down pride",
+          "humility worship",
+          "surrender song",
+          "redemption song",
+          "modern worship anthem",
+          "christian country pop",
+          "testimony worship"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 67,
+        "theme": "laying down my pride",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.299,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.3,
+            "end": 30.094,
+            "name": "Verse 1",
+            "lines": [
+              "I built a kingdom out of stubborn stone",
+              "Swore I'd make it all on my own",
+              "Wore my pride like a heavy coat",
+              "Couldn't hear You, wouldn't let go",
+              "Cold wind howling through an empty room",
+              "Every wall I raised just kept out You"
+            ]
+          },
+          {
+            "start": 30.09,
+            "end": 42.987,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But the ground is softer where I kneel",
+              "And the One I fought is the One who heals",
+              "So I'm coming down"
+            ]
+          },
+          {
+            "start": 42.99,
+            "end": 77.382,
+            "name": "Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Take the seat that was always Yours",
+              "I've been high and I've been proud",
+              "Now it's knees over crown"
+            ]
+          },
+          {
+            "start": 77.38,
+            "end": 103.17399999999999,
+            "name": "Verse 2",
+            "lines": [
+              "I was the loudest voice in every room",
+              "Had an answer, never asked for truth",
+              "Called it strength when I wouldn't bend",
+              "Called it freedom, but it was chains again",
+              "Then the King of heaven knelt to wash my feet",
+              "If You could bow, Lord, then so can I"
+            ]
+          },
+          {
+            "start": 103.18,
+            "end": 116.07700000000001,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But the ground is softer where I kneel",
+              "And the One I fought is the One who heals",
+              "So I'm coming down"
+            ]
+          },
+          {
+            "start": 116.07,
+            "end": 150.462,
+            "name": "Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Take the seat that was always Yours",
+              "I've been high and I've been proud",
+              "Now it's knees over crown"
+            ]
+          },
+          {
+            "start": 150.47,
+            "end": 184.862,
+            "name": "Bridge",
+            "lines": [
+              "You stepped down from glory",
+              "You wore a crown of thorns",
+              "If the King would take the lowest place",
+              "Who am I to reach for more",
+              "Here's my name, here's my plans",
+              "Here's my pride in open hands",
+              "Lower still, lower still",
+              "You lift me when You will"
+            ]
+          },
+          {
+            "start": 184.86,
+            "end": 219.252,
+            "name": "Final Chorus",
+            "lines": [
+              "I choose knees over crown",
+              "Lay my pride on the frozen ground",
+              "Every throne I built, I'm tearing down",
+              "You lift the ones who bow",
+              "Not my name, Lord, Yours alone",
+              "Every glory goes back home",
+              "I was high and I was proud",
+              "Now it's knees over crown"
+            ]
+          },
+          {
+            "start": 219.25,
+            "end": 229.997,
+            "name": "Outro",
+            "lines": [
+              "Lower still, I'm coming down",
+              "Knees over crown"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "laying down my pride",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-01",
+      "slack_ts": "1796130217.014379",
+      "attempt": 0,
+      "created_at": "2026-12-01T13:03:39.782379Z"
     }
   ],
   "mixes": [
@@ -6656,6 +6933,113 @@
       ],
       "youtube_id": "0lMRvTNzJ40",
       "approved_at": "2026-11-29T16:35:35.995513Z"
+    },
+    {
+      "id": "comp-2026-12-01-sleep",
+      "kind": "mix",
+      "comp": "sleep",
+      "week": "comp-2026-12-01-sleep",
+      "status": "pending",
+      "title": "Peaceful Worship Songs for Prayer 🕯️ 1 Hour of Calm Christian Music",
+      "tag": "comp-2026-12-01-sleep",
+      "slack_ts": "1796130440.845949",
+      "chapters": [
+        [
+          0.0,
+          "Still a Long Way Off"
+        ],
+        [
+          225.04,
+          "Strong Where I Break"
+        ],
+        [
+          450.032,
+          "Stayed on You"
+        ],
+        [
+          674.976,
+          "He's Making Room"
+        ],
+        [
+          819.928,
+          "Before the House Wakes"
+        ],
+        [
+          1045.04,
+          "Stayed on You"
+        ],
+        [
+          1269.984,
+          "He's Making Room"
+        ],
+        [
+          1414.936,
+          "Strong Where I Break"
+        ],
+        [
+          1639.9279999999999,
+          "Still a Long Way Off"
+        ],
+        [
+          1864.9679999999998,
+          "Before the House Wakes"
+        ],
+        [
+          2090.08,
+          "Still a Long Way Off"
+        ],
+        [
+          2315.12,
+          "He's Making Room"
+        ],
+        [
+          2460.072,
+          "Stayed on You"
+        ],
+        [
+          2685.016,
+          "Strong Where I Break"
+        ],
+        [
+          2910.0080000000003,
+          "Before the House Wakes"
+        ],
+        [
+          3135.1200000000003,
+          "Stayed on You"
+        ],
+        [
+          3360.0640000000003,
+          "He's Making Room"
+        ],
+        [
+          3505.0160000000005,
+          "Still a Long Way Off"
+        ]
+      ],
+      "n_hymns": 5,
+      "seconds": 3735.1,
+      "songs": true,
+      "track_ids": [
+        "2026-11-26",
+        "2026-11-25-r1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-25-r1",
+        "2026-11-26",
+        "2026-11-12-p1",
+        "2026-11-26",
+        "2026-11-11-r1",
+        "2026-11-13",
+        "2026-11-25-r1",
+        "2026-11-12-p1",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-26"
+      ]
     }
   ],
   "eps": [
@@ -6685,7 +7069,8 @@
     }
   ],
   "ledger": {
-    "2026-11": 7489
+    "2026-11": 7489,
+    "2026-12": 229
   },
   "counters": {
     "weekly": 1,
