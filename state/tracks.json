@@ -6139,6 +6139,279 @@
       "youtube_id": "jdqb1jlyDIk",
       "short_id": "MA19axe40w0",
       "approved_at": "2026-12-01T15:03:20.864249Z"
+    },
+    {
+      "id": "2026-12-02",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-02",
+      "status": "pending",
+      "title": "Headlights Far Enough",
+      "song": {
+        "title": "Headlights Far Enough",
+        "scripture": "Psalm 119:105",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "lonely acoustic, windshield wiper rhythm"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Sleet was tapping on the glass that winter night",
+              "Georgia back road, not a single porch light",
+              "White knuckles on the wheel, heart pounding loud",
+              "Couldn't see the next mile through that frozen cloud",
+              "Every curve came up quicker than I planned",
+              "Felt the whole dark world slipping from my hands"
+            ],
+            "feel": "conversational, soft kick, warm guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Fear kept whispering, pull over, turn around",
+              "But a still small voice said, keep it rolling now",
+              "You don't need the whole way, son, just what's here"
+            ],
+            "feel": "drums build, steady climb"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "Just enough to show me where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "I can't see the end, but You're right here",
+              "It's headlights far enough, faith over fear"
+            ],
+            "feel": "full band, raspy, wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I drove some seasons with my lights turned off",
+              "Chasing what I wanted, never counting cost",
+              "Grace found me in the ditch and pulled me free",
+              "Set my wheels on solid ground and called to me",
+              "But I still want the map before I take a step",
+              "Want the ending written 'fore I trust You yet"
+            ],
+            "feel": "pulls back, honest, steel guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Fear kept whispering, pull over, turn around",
+              "But a still small voice said, keep it rolling now",
+              "You don't need the whole way, son, just what's here"
+            ],
+            "feel": "drums build, steady climb"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "Just enough to show me where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "I can't see the end, but You're right here",
+              "It's headlights far enough, faith over fear"
+            ],
+            "feel": "full band, raspy, wide open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "When I'm afraid, I will trust in You",
+              "When the dark gets thick, You carry me through",
+              "Ice on the highway, I'm still holding on",
+              "Every mile You've led me, You've never been wrong",
+              "I don't need to see it, I just need You near",
+              "I don't need to see it, You've got me right here"
+            ],
+            "feel": "half-time build to huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "But it's more than enough with You where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "And the sun's coming up, I can feel it near",
+              "It's headlights far enough, faith over fear"
+            ],
+            "feel": "biggest lift, gritty, soaring"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Just enough light to get me home",
+              "Faith over fear, I'm not alone"
+            ],
+            "feel": "acoustic fade, gentle rain"
+          }
+        ],
+        "art_scene": "An old pickup's headlights cut a short golden path through falling sleet on an empty, tree-lined back road at night, with darkness swallowing everything past the beams.",
+        "description": "I've spent a lot of my life wanting the whole map before I'd take one step, and fear loved that about me. Then one winter night on a dark back road it hit me: headlights only show you a little way ahead, but that's enough to get you all the way home. Psalm 119:105 says His word is a lamp unto my feet, so I'm choosing faith over fear one step at a time.",
+        "tags": [
+          "faith over fear",
+          "christian country song",
+          "trusting god in the dark",
+          "psalm 119 105 song",
+          "lamp unto my feet",
+          "christian testimony song",
+          "overcoming fear with faith",
+          "country pop worship"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 97,
+        "theme": "faith over fear",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.392,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.39,
+            "end": 32.076,
+            "name": "Verse 1",
+            "lines": [
+              "Sleet was tapping on the glass that winter night",
+              "Georgia back road, not a single porch light",
+              "White knuckles on the wheel, heart pounding loud",
+              "Couldn't see the next mile through that frozen cloud",
+              "Every curve came up quicker than I planned",
+              "Felt the whole dark world slipping from my hands"
+            ]
+          },
+          {
+            "start": 32.08,
+            "end": 45.423,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Fear kept whispering, pull over, turn around",
+              "But a still small voice said, keep it rolling now",
+              "You don't need the whole way, son, just what's here"
+            ]
+          },
+          {
+            "start": 45.42,
+            "end": 81.001,
+            "name": "Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "Just enough to show me where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "I can't see the end, but You're right here",
+              "It's headlights far enough, faith over fear"
+            ]
+          },
+          {
+            "start": 81.0,
+            "end": 107.686,
+            "name": "Verse 2",
+            "lines": [
+              "I drove some seasons with my lights turned off",
+              "Chasing what I wanted, never counting cost",
+              "Grace found me in the ditch and pulled me free",
+              "Set my wheels on solid ground and called to me",
+              "But I still want the map before I take a step",
+              "Want the ending written 'fore I trust You yet"
+            ]
+          },
+          {
+            "start": 107.69,
+            "end": 121.033,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Fear kept whispering, pull over, turn around",
+              "But a still small voice said, keep it rolling now",
+              "You don't need the whole way, son, just what's here"
+            ]
+          },
+          {
+            "start": 121.03,
+            "end": 156.611,
+            "name": "Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "Just enough to show me where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "I can't see the end, but You're right here",
+              "It's headlights far enough, faith over fear"
+            ]
+          },
+          {
+            "start": 156.61,
+            "end": 183.29600000000002,
+            "name": "Bridge",
+            "lines": [
+              "When I'm afraid, I will trust in You",
+              "When the dark gets thick, You carry me through",
+              "Ice on the highway, I'm still holding on",
+              "Every mile You've led me, You've never been wrong",
+              "I don't need to see it, I just need You near",
+              "I don't need to see it, You've got me right here"
+            ]
+          },
+          {
+            "start": 183.3,
+            "end": 218.88100000000003,
+            "name": "Final Chorus",
+            "lines": [
+              "My headlights only reach so far",
+              "But it's more than enough with You where You are",
+              "I don't need the whole road shining clear",
+              "I'm choosing faith over fear",
+              "You light this step, then the one beyond",
+              "A lamp unto my feet till the night is gone",
+              "And the sun's coming up, I can feel it near",
+              "It's headlights far enough, faith over fear"
+            ]
+          },
+          {
+            "start": 218.88,
+            "end": 229.999,
+            "name": "Outro",
+            "lines": [
+              "Just enough light to get me home",
+              "Faith over fear, I'm not alone"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "faith over fear",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-02",
+      "slack_ts": "1796216179.592519",
+      "attempt": 0,
+      "created_at": "2026-12-02T12:56:23.001101Z"
     }
   ],
   "mixes": [
@@ -7075,7 +7348,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 229
+    "2026-12": 458
   },
   "counters": {
     "weekly": 1,
