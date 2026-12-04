@@ -6695,7 +6695,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-04",
-      "status": "pending",
+      "status": "approved",
       "title": "Porch Light On",
       "song": {
         "title": "Porch Light On",
@@ -6973,7 +6973,10 @@
       "tag": "track-2026-12-04",
       "slack_ts": "1796385269.653399",
       "attempt": 0,
-      "created_at": "2026-12-04T11:54:30.488120Z"
+      "created_at": "2026-12-04T11:54:30.488120Z",
+      "youtube_id": "2J8b7m1D60I",
+      "short_id": "UceYPUnShGM",
+      "approved_at": "2026-12-04T14:13:39.167037Z"
     }
   ],
   "mixes": [
