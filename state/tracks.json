@@ -6977,6 +6977,283 @@
       "youtube_id": "2J8b7m1D60I",
       "short_id": "UceYPUnShGM",
       "approved_at": "2026-12-04T14:13:39.167037Z"
+    },
+    {
+      "id": "2026-12-05",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-05",
+      "status": "pending",
+      "title": "The Cross Changed Everything",
+      "song": {
+        "title": "The Cross Changed Everything",
+        "scripture": "Galatians 2:20",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, distant swelling pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I used to measure love by what I'd done",
+              "Kept a ledger in the dark I couldn't run from",
+              "Every winter night felt longer than the last",
+              "I was cold and tied to a heavy past",
+              "I said I'm fine, but I was barely breathing",
+              "Holding on to everything I needed to be leaving"
+            ],
+            "feel": "intimate, conversational, warm vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Then I saw two beams against the sky",
+              "Saw the price of me in a Savior's eyes",
+              "And I knew right then I'd never be the same"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I still have mornings when the old voice calls",
+              "Says I'm too far gone, says I'm still the man I was",
+              "But I lift my eyes to that lonely hill",
+              "And the blood that spoke for me is speaking still",
+              "Grace came down in the middle of my winter",
+              "Turned a frozen heart into a living river"
+            ],
+            "feel": "pull back, steady pulse"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Then I saw two beams against the sky",
+              "Saw the price of me in a Savior's eyes",
+              "And I knew right then I'd never be the same"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "The veil tore wide open",
+              "The stone was rolled away",
+              "The grave couldn't hold You",
+              "And it can't hold me today",
+              "Every chain, every shame",
+              "Every name I used to wear",
+              "I laid them at the cross",
+              "And I left them there"
+            ],
+            "feel": "start sparse, build huge, crowd vocals"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "Now I'm living proof that grace sets free",
+              "The cross changed everything"
+            ],
+            "feel": "biggest lift, soaring rasp"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ],
+            "feel": "piano alone, whispered close"
+          }
+        ],
+        "art_scene": "A rough wooden cross stands alone on a snow-dusted hill under a dark winter sky, with the first gold light of dawn breaking through the clouds behind it.",
+        "description": "For years I kept score of everything I did wrong, and I couldn't get out from under it. Then I looked at the cross and saw what it cost Jesus to get me free, and I haven't been the same since. Galatians 2:20 says it best: it's no longer I who live, but Christ who lives in me. That's what this song is about.",
+        "tags": [
+          "christian worship song",
+          "the cross changed everything",
+          "redemption song",
+          "grace testimony",
+          "galatians 2:20",
+          "new life in christ",
+          "modern worship anthem",
+          "christian country worship"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 68,
+        "theme": "the cross changes everything",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.299,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.3,
+            "end": 30.094,
+            "name": "Verse 1",
+            "lines": [
+              "I used to measure love by what I'd done",
+              "Kept a ledger in the dark I couldn't run from",
+              "Every winter night felt longer than the last",
+              "I was cold and tied to a heavy past",
+              "I said I'm fine, but I was barely breathing",
+              "Holding on to everything I needed to be leaving"
+            ]
+          },
+          {
+            "start": 30.09,
+            "end": 42.987,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Then I saw two beams against the sky",
+              "Saw the price of me in a Savior's eyes",
+              "And I knew right then I'd never be the same"
+            ]
+          },
+          {
+            "start": 42.99,
+            "end": 77.382,
+            "name": "Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ]
+          },
+          {
+            "start": 77.38,
+            "end": 103.17399999999999,
+            "name": "Verse 2",
+            "lines": [
+              "I still have mornings when the old voice calls",
+              "Says I'm too far gone, says I'm still the man I was",
+              "But I lift my eyes to that lonely hill",
+              "And the blood that spoke for me is speaking still",
+              "Grace came down in the middle of my winter",
+              "Turned a frozen heart into a living river"
+            ]
+          },
+          {
+            "start": 103.18,
+            "end": 116.07700000000001,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Then I saw two beams against the sky",
+              "Saw the price of me in a Savior's eyes",
+              "And I knew right then I'd never be the same"
+            ]
+          },
+          {
+            "start": 116.07,
+            "end": 150.462,
+            "name": "Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ]
+          },
+          {
+            "start": 150.47,
+            "end": 184.862,
+            "name": "Bridge",
+            "lines": [
+              "The veil tore wide open",
+              "The stone was rolled away",
+              "The grave couldn't hold You",
+              "And it can't hold me today",
+              "Every chain, every shame",
+              "Every name I used to wear",
+              "I laid them at the cross",
+              "And I left them there"
+            ]
+          },
+          {
+            "start": 184.86,
+            "end": 219.252,
+            "name": "Final Chorus",
+            "lines": [
+              "The cross changed everything",
+              "Death lost its hold on me",
+              "What I could never carry",
+              "You nailed up to a tree",
+              "Love over law, and life over loss",
+              "I'm not who I was since I met the cross",
+              "Now I'm living proof that grace sets free",
+              "The cross changed everything"
+            ]
+          },
+          {
+            "start": 219.25,
+            "end": 229.997,
+            "name": "Outro",
+            "lines": [
+              "It's no longer I, it's Christ in me",
+              "The cross changed everything"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "the cross changes everything",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-05",
+      "slack_ts": "1796471114.586529",
+      "attempt": 0,
+      "created_at": "2026-12-05T11:45:16.927368Z"
     }
   ],
   "mixes": [
@@ -8017,7 +8294,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 916
+    "2026-12": 1145
   },
   "counters": {
     "weekly": 1,
