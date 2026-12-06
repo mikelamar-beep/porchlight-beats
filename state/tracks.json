@@ -5036,7 +5036,8 @@
       "created_at": "2026-11-25T14:19:33.097823Z",
       "youtube_id": "AWed200k1mM",
       "short_id": "GvY2y-ls0pA",
-      "approved_at": "2026-11-25T19:54:28.731084Z"
+      "approved_at": "2026-11-25T19:54:28.731084Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-11-26",
@@ -5308,7 +5309,8 @@
       "created_at": "2026-11-26T11:50:32.976469Z",
       "youtube_id": "TdxGFjIJjmo",
       "short_id": "-q2BUKePS6c",
-      "approved_at": "2026-11-26T14:19:14.422730Z"
+      "approved_at": "2026-11-26T14:19:14.422730Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-11-27",
@@ -6138,7 +6140,8 @@
       "created_at": "2026-12-01T13:03:39.782379Z",
       "youtube_id": "jdqb1jlyDIk",
       "short_id": "MA19axe40w0",
-      "approved_at": "2026-12-01T15:03:20.864249Z"
+      "approved_at": "2026-12-01T15:03:20.864249Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-12-02",
@@ -6414,7 +6417,8 @@
       "created_at": "2026-12-02T12:56:23.001101Z",
       "youtube_id": "O7B0c8vmtb8",
       "short_id": "L4skugBzEG4",
-      "approved_at": "2026-12-02T15:15:12.458764Z"
+      "approved_at": "2026-12-02T15:15:12.458764Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-12-03",
@@ -6688,7 +6692,8 @@
       "slack_ts": "1796303530.892799",
       "attempt": 0,
       "created_at": "2026-12-03T13:12:12.921957Z",
-      "approved_at": "2026-12-03T15:22:14.610450Z"
+      "approved_at": "2026-12-03T15:22:14.610450Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-12-04",
@@ -6976,7 +6981,8 @@
       "created_at": "2026-12-04T11:54:30.488120Z",
       "youtube_id": "2J8b7m1D60I",
       "short_id": "UceYPUnShGM",
-      "approved_at": "2026-12-04T14:13:39.167037Z"
+      "approved_at": "2026-12-04T14:13:39.167037Z",
+      "ep_id": "hymn-ep-2"
     },
     {
       "id": "2026-12-05",
@@ -7256,7 +7262,297 @@
       "created_at": "2026-12-05T11:45:16.927368Z",
       "youtube_id": "rf6RhhIN6Wg",
       "short_id": "dVTNDxKzIGs",
-      "approved_at": "2026-12-05T14:04:18.229203Z"
+      "approved_at": "2026-12-05T14:04:18.229203Z",
+      "ep_id": "hymn-ep-2"
+    },
+    {
+      "id": "2026-12-06",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-06",
+      "status": "pending",
+      "title": "Whisper Over Thunder",
+      "song": {
+        "title": "Whisper Over Thunder",
+        "scripture": "1 Kings 19:11-12",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "lone acoustic, soft winter pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I used to keep the radio up loud",
+              "Couldn't stand the sound inside my mind",
+              "Every quiet room felt like a courtroom",
+              "Every long night left me wide awake",
+              "Now I pull off where the back road ends",
+              "Kill the engine, let the cold roll in",
+              "Frost on the glass and my breath in the air",
+              "And somehow I just know that You're right there"
+            ],
+            "feel": "conversational, close, fingerpicked guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept waiting on a fire",
+              "I kept looking for a storm",
+              "Thought You'd shake the ground to reach me",
+              "But You came another way"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Not in the wind that shook me down to nothing",
+              "Not in the quake that rattled all my bones",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I spent years just begging for a sign",
+              "Lightning bolt or writing on the wall",
+              "Chasing every loud thing I could find",
+              "And never really heard You there at all",
+              "Now the snow falls slow across the field",
+              "Not a sound but this old heart of mine",
+              "I don't have to fix it or explain",
+              "I just bow my head and say Your name"
+            ],
+            "feel": "pulled back, steady kick drum"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept waiting on a fire",
+              "I kept looking for a storm",
+              "Thought You'd shake the ground to reach me",
+              "But You came another way"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Not in the wind that shook me down to nothing",
+              "Not in the quake that rattled all my bones",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Let the mountains break, let the wild wind roar",
+              "Let the fire burn, I don't need it anymore",
+              "I'll go where it's quiet, I'll hush my soul",
+              "Your voice is the only one I need to know",
+              "Speak, Lord, I'm listening",
+              "Speak, Lord, I'm listening",
+              "Every chain I carried fell without a sound",
+              "Speak, Lord, I'm listening now"
+            ],
+            "feel": "builds huge, gang vocals, drums driving"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Grace I never earned and never wanted",
+              "Till I heard it calling me back home",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ],
+            "feel": "biggest lift, then breathe out"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Snow still falling on the back road",
+              "Engine off and I can hear You now"
+            ],
+            "feel": "solo acoustic, fading wind"
+          }
+        ],
+        "art_scene": "An old pickup parked alone where a snowy back road dead-ends at an empty field, its windows fogged and frosted under a heavy gray winter sky as soft snow drifts down in total silence.",
+        "description": "For years I kept the noise turned up so I wouldn't have to hear my own heart, and I kept waiting for God to show up in something big and loud. Like Elijah in 1 Kings 19:11-12, I found out He wasn't in the wind or the earthquake or the fire. He was in the whisper. This song is about the quiet place where I finally learned to be still and listen.",
+        "tags": [
+          "still small voice",
+          "christian country song",
+          "be still and know",
+          "hearing god",
+          "1 kings 19",
+          "redemption song",
+          "faith testimony song",
+          "country worship"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 82,
+        "theme": "the quiet place where I hear God",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.0,
+            "end": 34.911,
+            "name": "Verse 1",
+            "lines": [
+              "I used to keep the radio up loud",
+              "Couldn't stand the sound inside my mind",
+              "Every quiet room felt like a courtroom",
+              "Every long night left me wide awake",
+              "Now I pull off where the back road ends",
+              "Kill the engine, let the cold roll in",
+              "Frost on the glass and my breath in the air",
+              "And somehow I just know that You're right there"
+            ]
+          },
+          {
+            "start": 34.91,
+            "end": 50.364999999999995,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept waiting on a fire",
+              "I kept looking for a storm",
+              "Thought You'd shake the ground to reach me",
+              "But You came another way"
+            ]
+          },
+          {
+            "start": 50.37,
+            "end": 81.281,
+            "name": "Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Not in the wind that shook me down to nothing",
+              "Not in the quake that rattled all my bones",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ]
+          },
+          {
+            "start": 81.28,
+            "end": 112.191,
+            "name": "Verse 2",
+            "lines": [
+              "I spent years just begging for a sign",
+              "Lightning bolt or writing on the wall",
+              "Chasing every loud thing I could find",
+              "And never really heard You there at all",
+              "Now the snow falls slow across the field",
+              "Not a sound but this old heart of mine",
+              "I don't have to fix it or explain",
+              "I just bow my head and say Your name"
+            ]
+          },
+          {
+            "start": 112.19,
+            "end": 127.645,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept waiting on a fire",
+              "I kept looking for a storm",
+              "Thought You'd shake the ground to reach me",
+              "But You came another way"
+            ]
+          },
+          {
+            "start": 127.65,
+            "end": 158.561,
+            "name": "Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Not in the wind that shook me down to nothing",
+              "Not in the quake that rattled all my bones",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ]
+          },
+          {
+            "start": 158.56,
+            "end": 189.471,
+            "name": "Bridge",
+            "lines": [
+              "Let the mountains break, let the wild wind roar",
+              "Let the fire burn, I don't need it anymore",
+              "I'll go where it's quiet, I'll hush my soul",
+              "Your voice is the only one I need to know",
+              "Speak, Lord, I'm listening",
+              "Speak, Lord, I'm listening",
+              "Every chain I carried fell without a sound",
+              "Speak, Lord, I'm listening now"
+            ]
+          },
+          {
+            "start": 189.47,
+            "end": 220.381,
+            "name": "Final Chorus",
+            "lines": [
+              "You came in a whisper over thunder",
+              "Soft enough to make me lean in close",
+              "Grace I never earned and never wanted",
+              "Till I heard it calling me back home",
+              "You came in a whisper over thunder",
+              "Saying, child, be still and come to Me",
+              "In the quiet, that's where You found me",
+              "Whisper over thunder, calling me"
+            ]
+          },
+          {
+            "start": 220.38,
+            "end": 230.039,
+            "name": "Outro",
+            "lines": [
+              "Snow still falling on the back road",
+              "Engine off and I can hear You now"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "the quiet place where I hear God",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-06",
+      "slack_ts": "1796557345.707449",
+      "attempt": 0,
+      "created_at": "2026-12-06T11:42:28.223738Z"
     }
   ],
   "mixes": [
@@ -8267,6 +8563,108 @@
       ],
       "youtube_id": "5qHODOqKRk4",
       "approved_at": "2026-12-03T15:27:10.397102Z"
+    },
+    {
+      "id": "comp-2026-12-06-sunday",
+      "kind": "mix",
+      "comp": "sunday",
+      "week": "comp-2026-12-06-sunday",
+      "status": "pending",
+      "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
+      "tag": "comp-2026-12-06-sunday",
+      "slack_ts": "1796557562.789419",
+      "chapters": [
+        [
+          0.0,
+          "The Cross Changed Everything"
+        ],
+        [
+          225.04,
+          "Before the House Wakes"
+        ],
+        [
+          450.152,
+          "Known and Chosen"
+        ],
+        [
+          675.096,
+          "Stayed on You"
+        ],
+        [
+          900.04,
+          "Still a Long Way Off"
+        ],
+        [
+          1125.08,
+          "Knees Over Crown"
+        ],
+        [
+          1350.12,
+          "Porch Light On"
+        ],
+        [
+          1575.0639999999999,
+          "Strong Where I Break"
+        ],
+        [
+          1800.0559999999998,
+          "Headlights Far Enough"
+        ],
+        [
+          2025.168,
+          "He's Making Room"
+        ],
+        [
+          2170.12,
+          "Before the House Wakes"
+        ],
+        [
+          2395.232,
+          "Still a Long Way Off"
+        ],
+        [
+          2620.272,
+          "He's Making Room"
+        ],
+        [
+          2765.224,
+          "Porch Light On"
+        ],
+        [
+          2990.168,
+          "Known and Chosen"
+        ],
+        [
+          3215.112,
+          "Strong Where I Break"
+        ],
+        [
+          3440.1040000000003,
+          "The Cross Changed Everything"
+        ]
+      ],
+      "n_hymns": 10,
+      "seconds": 3670.2,
+      "songs": true,
+      "track_ids": [
+        "2026-12-05",
+        "2026-11-12-p1",
+        "2026-12-03",
+        "2026-11-13",
+        "2026-11-26",
+        "2026-12-01",
+        "2026-12-04",
+        "2026-11-25-r1",
+        "2026-12-02",
+        "2026-11-11-r1",
+        "2026-11-12-p1",
+        "2026-11-26",
+        "2026-11-11-r1",
+        "2026-12-04",
+        "2026-12-03",
+        "2026-11-25-r1",
+        "2026-12-05"
+      ]
     }
   ],
   "eps": [
@@ -8293,14 +8691,30 @@
       ],
       "slack_ts": "1794742463.018279",
       "created": "2026-11-15"
+    },
+    {
+      "id": "hymn-ep-2",
+      "n": 2,
+      "name": "Still Chosen, Vol. 2",
+      "track_ids": [
+        "2026-11-25-r1",
+        "2026-11-26",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "slack_ts": "1796557696.044319",
+      "created": "2026-12-06"
     }
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 1145
+    "2026-12": 1375
   },
   "counters": {
     "weekly": 1,
-    "hymn_ep": 1
+    "hymn_ep": 2
   }
 }
