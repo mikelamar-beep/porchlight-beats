@@ -7836,6 +7836,287 @@
       "youtube_id": "PlBmEmG7vYg",
       "short_id": "WxOWLzWF7sk",
       "approved_at": "2026-12-08T02:53:32.361099Z"
+    },
+    {
+      "id": "2026-12-08",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-08",
+      "status": "pending",
+      "title": "Forward Over Familiar",
+      "song": {
+        "title": "Forward Over Familiar",
+        "scripture": "Philippians 3:13-14",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "cold wind, muted keys, kick"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Winter wind is cuttin' through the old back roads,",
+              "I can see my breath, I can feel the cold.",
+              "Same old corner callin' like it knows my name,",
+              "Same old voice sayin' nothin's gonna change.",
+              "But I ain't who I was when the nights ran long,",
+              "Singin' every lie like a sad old song.",
+              "Then You met me in the mess with Your hands held wide,",
+              "Said, \"Son, come home,\" and I came back to life."
+            ],
+            "feel": "laid-back rap, warm bass"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Familiar felt like comfort, but it kept me bound,",
+              "You're callin' me forward, I'm not turnin' 'round."
+            ],
+            "feel": "half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm not walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm pressin' toward Your call.",
+              "Forward over familiar,",
+              "You're worth leavin' it all."
+            ],
+            "feel": "big raspy sung hook"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Pressure still knocks like it's holdin' a key,",
+              "But the locks got changed when You set me free.",
+              "Shame tried to ride in the passenger seat,",
+              "Grace took the wheel and I gave up the lead.",
+              "Lot's wife looked back and she turned to salt,",
+              "I'm keepin' my eyes on the One who called.",
+              "I still got scars and I still got doubt,",
+              "But Your mercies come new when the sun comes out."
+            ],
+            "feel": "punchier beat, confident flow"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Familiar felt like comfort, but it kept me bound,",
+              "You're callin' me forward, I'm not turnin' 'round."
+            ],
+            "feel": "half-sung, drums drop out"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm not walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm pressin' toward Your call.",
+              "Forward over familiar,",
+              "You're worth leavin' it all."
+            ],
+            "feel": "big raspy sung hook"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "The cold can't call me back,",
+              "The night can't hold my name,",
+              "What's behind me lost its grip,",
+              "I'm walkin' in Your grace.",
+              "Pressin' on, pressin' on,",
+              "Toward the cross, toward the dawn,",
+              "Pressin' on, pressin' on,",
+              "That old man's gone, that old man's gone."
+            ],
+            "feel": "build from whisper to shout"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm never walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm runnin' toward Your call.",
+              "Forward over familiar,",
+              "Jesus, You're worth it all."
+            ],
+            "feel": "full band, soaring rasp"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Footprints in the snow,",
+              "Only one way home."
+            ],
+            "feel": "keys and wind fade"
+          }
+        ],
+        "art_scene": "A single line of footprints crossing a snow-covered back road at dawn, heading toward a pale gold sunrise, with the dark road behind them fading into blue winter shadow.",
+        "description": "The old life always sounds most convincing when it's cold and quiet and the familiar thing is calling your name. This song is about choosing to keep walking forward anyway, the way Paul says in Philippians 3:13-14: forget what's behind and press on toward the call. Familiar isn't the same as home, and Jesus is worth leaving all of it behind.",
+        "tags": [
+          "christian hip hop",
+          "testimony rap",
+          "not looking back",
+          "redemption song",
+          "new creation",
+          "press on",
+          "grace and forgiveness",
+          "faith over fear"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 94,
+        "theme": "not looking back after a real change",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.854,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.85,
+            "end": 37.898,
+            "name": "Verse 1",
+            "lines": [
+              "Winter wind is cuttin' through the old back roads,",
+              "I can see my breath, I can feel the cold.",
+              "Same old corner callin' like it knows my name,",
+              "Same old voice sayin' nothin's gonna change.",
+              "But I ain't who I was when the nights ran long,",
+              "Singin' every lie like a sad old song.",
+              "Then You met me in the mess with Your hands held wide,",
+              "Said, \"Son, come home,\" and I came back to life."
+            ]
+          },
+          {
+            "start": 37.9,
+            "end": 46.162,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Familiar felt like comfort, but it kept me bound,",
+              "You're callin' me forward, I'm not turnin' 'round."
+            ]
+          },
+          {
+            "start": 46.17,
+            "end": 79.218,
+            "name": "Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm not walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm pressin' toward Your call.",
+              "Forward over familiar,",
+              "You're worth leavin' it all."
+            ]
+          },
+          {
+            "start": 79.21,
+            "end": 112.258,
+            "name": "Verse 2",
+            "lines": [
+              "Pressure still knocks like it's holdin' a key,",
+              "But the locks got changed when You set me free.",
+              "Shame tried to ride in the passenger seat,",
+              "Grace took the wheel and I gave up the lead.",
+              "Lot's wife looked back and she turned to salt,",
+              "I'm keepin' my eyes on the One who called.",
+              "I still got scars and I still got doubt,",
+              "But Your mercies come new when the sun comes out."
+            ]
+          },
+          {
+            "start": 112.26,
+            "end": 120.522,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Familiar felt like comfort, but it kept me bound,",
+              "You're callin' me forward, I'm not turnin' 'round."
+            ]
+          },
+          {
+            "start": 120.53,
+            "end": 153.578,
+            "name": "Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm not walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm pressin' toward Your call.",
+              "Forward over familiar,",
+              "You're worth leavin' it all."
+            ]
+          },
+          {
+            "start": 153.57,
+            "end": 186.618,
+            "name": "Bridge",
+            "lines": [
+              "The cold can't call me back,",
+              "The night can't hold my name,",
+              "What's behind me lost its grip,",
+              "I'm walkin' in Your grace.",
+              "Pressin' on, pressin' on,",
+              "Toward the cross, toward the dawn,",
+              "Pressin' on, pressin' on,",
+              "That old man's gone, that old man's gone."
+            ]
+          },
+          {
+            "start": 186.62,
+            "end": 219.668,
+            "name": "Final Chorus",
+            "lines": [
+              "I choose forward over familiar,",
+              "Grace over the ghost of who I've been.",
+              "Footprints in the snow only go one way,",
+              "I'm never walkin' back in.",
+              "Eyes on the prize that You set before me,",
+              "I'm runnin' toward Your call.",
+              "Forward over familiar,",
+              "Jesus, You're worth it all."
+            ]
+          },
+          {
+            "start": 219.67,
+            "end": 229.99699999999999,
+            "name": "Outro",
+            "lines": [
+              "Footprints in the snow,",
+              "Only one way home."
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "not looking back after a real change",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-08",
+      "slack_ts": "1796767927.569299",
+      "attempt": 0,
+      "created_at": "2026-12-08T22:12:08.590291Z"
     }
   ],
   "mixes": [
@@ -8950,6 +9231,108 @@
       ],
       "youtube_id": "zGYK5G31NSg",
       "approved_at": "2026-12-06T21:18:34.499616Z"
+    },
+    {
+      "id": "comp-2026-12-08-sleep",
+      "kind": "mix",
+      "comp": "sleep",
+      "week": "comp-2026-12-08-sleep",
+      "status": "pending",
+      "title": "Peaceful Worship Songs for Prayer 🕯️ 1 Hour of Calm Christian Music",
+      "tag": "comp-2026-12-08-sleep",
+      "slack_ts": "1796768130.964339",
+      "chapters": [
+        [
+          0.0,
+          "Slow Down, Soul"
+        ],
+        [
+          225.04,
+          "Before the House Wakes"
+        ],
+        [
+          450.152,
+          "Known and Chosen"
+        ],
+        [
+          675.096,
+          "Knees Over Crown"
+        ],
+        [
+          900.136,
+          "Stayed on You"
+        ],
+        [
+          1125.08,
+          "Porch Light On"
+        ],
+        [
+          1350.024,
+          "Strong Where I Break"
+        ],
+        [
+          1575.0159999999998,
+          "Whisper Over Thunder"
+        ],
+        [
+          1800.08,
+          "The Cross Changed Everything"
+        ],
+        [
+          2025.12,
+          "He's Making Room"
+        ],
+        [
+          2170.072,
+          "Still a Long Way Off"
+        ],
+        [
+          2395.112,
+          "Headlights Far Enough"
+        ],
+        [
+          2620.224,
+          "He's Making Room"
+        ],
+        [
+          2765.1760000000004,
+          "Strong Where I Break"
+        ],
+        [
+          2990.1680000000006,
+          "Headlights Far Enough"
+        ],
+        [
+          3215.2800000000007,
+          "Whisper Over Thunder"
+        ],
+        [
+          3440.3440000000005,
+          "Before the House Wakes"
+        ]
+      ],
+      "n_hymns": 12,
+      "seconds": 3670.5,
+      "songs": true,
+      "track_ids": [
+        "2026-12-07",
+        "2026-11-12-p1",
+        "2026-12-03",
+        "2026-12-01",
+        "2026-11-13",
+        "2026-12-04",
+        "2026-11-25-r1",
+        "2026-12-06",
+        "2026-12-05",
+        "2026-11-11-r1",
+        "2026-11-26",
+        "2026-12-02",
+        "2026-11-11-r1",
+        "2026-11-25-r1",
+        "2026-12-02",
+        "2026-12-06",
+        "2026-11-12-p1"
+      ]
     }
   ],
   "eps": [
@@ -8996,7 +9379,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 1604
+    "2026-12": 1833
   },
   "counters": {
     "weekly": 1,
