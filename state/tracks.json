@@ -7556,6 +7556,283 @@
       "youtube_id": "qB04u4LTYwY",
       "short_id": "avhW9JAXsuI",
       "approved_at": "2026-12-06T21:11:16.194862Z"
+    },
+    {
+      "id": "2026-12-07",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-07",
+      "status": "pending",
+      "title": "Slow Down, Soul",
+      "song": {
+        "title": "Slow Down, Soul",
+        "scripture": "Psalm 46:10",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft acoustic, distant steel guitar"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Frost on the window, the world's gone white",
+              "Everything's quiet but the noise in my mind",
+              "I've been carrying weight that was never mine",
+              "Racing a clock that keeps stealing my time",
+              "The old me would've run till the wheels came off",
+              "Proving I'm enough, no matter the cost"
+            ],
+            "feel": "warm, conversational, sparse guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But snow don't hurry when it falls",
+              "And You don't panic, not at all",
+              "So I hear You calling through it all"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Slow down, soul, He's still God",
+              "You don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I built my worth on what I could do",
+              "Long nights pacing an empty room",
+              "Gripping tomorrow like it's mine to steer",
+              "Wondering why heaven felt so far from here",
+              "Then You whispered softly through the cold",
+              "Come to Me, I'll carry what you hold"
+            ],
+            "feel": "pull back, heartfelt, light drums"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But snow don't hurry when it falls",
+              "And You don't panic, not at all",
+              "So I hear You calling through it all"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Slow down, soul, He's still God",
+              "You don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Be still and know",
+              "Be still and know",
+              "Every storm still bows",
+              "When You say so",
+              "I don't have to win the race",
+              "I just have to seek Your face",
+              "Be still and know",
+              "You've got me, I let go"
+            ],
+            "feel": "starts hushed, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Slow down, soul, my God is God",
+              "I don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ],
+            "feel": "key lift, gritty full voice"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Snow keeps falling, I'm at rest",
+              "Slow down, soul"
+            ],
+            "feel": "lone guitar, fading steel"
+          }
+        ],
+        "art_scene": "A lone pickup parked on a snow-covered back road at dusk, a soft porch-like glow on the horizon as heavy snowflakes drift through still, blue winter air.",
+        "description": "For years I lived like everything was up to me, always running and always trying to prove I was enough. Psalm 46:10 stopped me cold: be still, and know that He is God. This song is me telling my own heart to slow down and let grace carry what I was never meant to carry.",
+        "tags": [
+          "be still and know",
+          "peace over pressure",
+          "christian country worship",
+          "surrender song",
+          "rest in god",
+          "faith over fear",
+          "psalm 46 10 song",
+          "redemption song"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 85,
+        "theme": "peace over pressure",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.562,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.56,
+            "end": 30.323999999999998,
+            "name": "Verse 1",
+            "lines": [
+              "Frost on the window, the world's gone white",
+              "Everything's quiet but the noise in my mind",
+              "I've been carrying weight that was never mine",
+              "Racing a clock that keeps stealing my time",
+              "The old me would've run till the wheels came off",
+              "Proving I'm enough, no matter the cost"
+            ]
+          },
+          {
+            "start": 30.33,
+            "end": 43.211999999999996,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But snow don't hurry when it falls",
+              "And You don't panic, not at all",
+              "So I hear You calling through it all"
+            ]
+          },
+          {
+            "start": 43.21,
+            "end": 77.562,
+            "name": "Chorus",
+            "lines": [
+              "Slow down, soul, He's still God",
+              "You don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ]
+          },
+          {
+            "start": 77.56,
+            "end": 103.324,
+            "name": "Verse 2",
+            "lines": [
+              "I built my worth on what I could do",
+              "Long nights pacing an empty room",
+              "Gripping tomorrow like it's mine to steer",
+              "Wondering why heaven felt so far from here",
+              "Then You whispered softly through the cold",
+              "Come to Me, I'll carry what you hold"
+            ]
+          },
+          {
+            "start": 103.33,
+            "end": 116.212,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But snow don't hurry when it falls",
+              "And You don't panic, not at all",
+              "So I hear You calling through it all"
+            ]
+          },
+          {
+            "start": 116.21,
+            "end": 150.56199999999998,
+            "name": "Chorus",
+            "lines": [
+              "Slow down, soul, He's still God",
+              "You don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ]
+          },
+          {
+            "start": 150.56,
+            "end": 184.912,
+            "name": "Bridge",
+            "lines": [
+              "Be still and know",
+              "Be still and know",
+              "Every storm still bows",
+              "When You say so",
+              "I don't have to win the race",
+              "I just have to seek Your face",
+              "Be still and know",
+              "You've got me, I let go"
+            ]
+          },
+          {
+            "start": 184.91,
+            "end": 219.262,
+            "name": "Final Chorus",
+            "lines": [
+              "Slow down, soul, my God is God",
+              "I don't have to hold it all",
+              "Rest over running, trust over fear",
+              "The One who calms the sea is here",
+              "Let the pressure fall like snow",
+              "Lay it in His hands and let it go",
+              "Grace is carrying the load",
+              "Slow down, soul"
+            ]
+          },
+          {
+            "start": 219.26,
+            "end": 229.995,
+            "name": "Outro",
+            "lines": [
+              "Snow keeps falling, I'm at rest",
+              "Slow down, soul"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "peace over pressure",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-07",
+      "slack_ts": "1796688904.763319",
+      "attempt": 0,
+      "created_at": "2026-12-08T00:15:06.799096Z"
     }
   ],
   "mixes": [
@@ -8716,7 +8993,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 1375
+    "2026-12": 1604
   },
   "counters": {
     "weekly": 1,
