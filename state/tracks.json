@@ -8120,6 +8120,297 @@
       "youtube_id": "m9fe6R2Jujc",
       "short_id": "XdfR40aFm8g",
       "approved_at": "2026-12-08T23:58:56.147222Z"
+    },
+    {
+      "id": "2026-12-09",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-09",
+      "status": "pending",
+      "title": "Even in the Whiteout",
+      "song": {
+        "title": "Even in the Whiteout",
+        "scripture": "Isaiah 42:16",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, wind, swelling pad"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Snow came down across the back roads",
+              "Couldn't see the line in front of me",
+              "Every mile felt like a question",
+              "Every turn a mystery",
+              "I always wanted all the answers",
+              "Needed light before I'd go",
+              "But You never handed me the map",
+              "Just Your voice to lead me home"
+            ],
+            "feel": "conversational, piano and acoustic"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You said You'd lead the blind",
+              "Down roads they've never known",
+              "I can't see where this is going",
+              "But I know I'm not alone"
+            ],
+            "feel": "drums enter, building slowly"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I used to grip the wheel so tight",
+              "Like the storm would bend to me",
+              "Carried every broken season",
+              "Like the weight was mine to keep",
+              "Now the old me's in the rearview",
+              "Buried under falling snow",
+              "And grace I never could have earned",
+              "Is the only light I know"
+            ],
+            "feel": "pull back, steady pulse"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You said You'd lead the blind",
+              "Down roads they've never known",
+              "I can't see where this is going",
+              "But I know I'm not alone"
+            ],
+            "feel": "building, toms rising"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ],
+            "feel": "bigger, harmonies stacked"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You turn the darkness into light",
+              "You make the crooked places straight",
+              "I don't need to see tomorrow",
+              "To know You'll meet me there",
+              "You turn the darkness into light",
+              "You make the crooked places straight",
+              "I don't need to see the ending",
+              "You've never left me yet"
+            ],
+            "feel": "quiet start, builds to huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ],
+            "feel": "key lift, full gritty vocal"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "I can't see, but I will follow",
+              "You're leading me home"
+            ],
+            "feel": "piano alone, wind fades"
+          }
+        ],
+        "art_scene": "A lone pickup's faint taillights fading into a blinding snowstorm on an empty back road, with one warm golden glow breaking through the white ahead.",
+        "description": "There are seasons when I can't see two feet in front of me, and I used to think I had to have it all figured out before I took a step. Isaiah 42:16 says God leads the blind down roads they've never known and turns the darkness into light. This song is for anyone standing in their own whiteout. You don't have to see the road to trust the One who's leading you.",
+        "tags": [
+          "trusting god when you can't se",
+          "christian worship song",
+          "faith in the storm",
+          "surrender song",
+          "isaiah 42:16",
+          "modern worship anthem",
+          "redemption song",
+          "christian country worship"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 70,
+        "theme": "learning to trust when I can't see",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.0,
+            "end": 34.413,
+            "name": "Verse 1",
+            "lines": [
+              "Snow came down across the back roads",
+              "Couldn't see the line in front of me",
+              "Every mile felt like a question",
+              "Every turn a mystery",
+              "I always wanted all the answers",
+              "Needed light before I'd go",
+              "But You never handed me the map",
+              "Just Your voice to lead me home"
+            ]
+          },
+          {
+            "start": 34.41,
+            "end": 49.616,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You said You'd lead the blind",
+              "Down roads they've never known",
+              "I can't see where this is going",
+              "But I know I'm not alone"
+            ]
+          },
+          {
+            "start": 49.62,
+            "end": 80.033,
+            "name": "Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ]
+          },
+          {
+            "start": 80.03,
+            "end": 110.443,
+            "name": "Verse 2",
+            "lines": [
+              "I used to grip the wheel so tight",
+              "Like the storm would bend to me",
+              "Carried every broken season",
+              "Like the weight was mine to keep",
+              "Now the old me's in the rearview",
+              "Buried under falling snow",
+              "And grace I never could have earned",
+              "Is the only light I know"
+            ]
+          },
+          {
+            "start": 110.45,
+            "end": 125.656,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You said You'd lead the blind",
+              "Down roads they've never known",
+              "I can't see where this is going",
+              "But I know I'm not alone"
+            ]
+          },
+          {
+            "start": 125.65,
+            "end": 156.06300000000002,
+            "name": "Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ]
+          },
+          {
+            "start": 156.07,
+            "end": 186.483,
+            "name": "Bridge",
+            "lines": [
+              "You turn the darkness into light",
+              "You make the crooked places straight",
+              "I don't need to see tomorrow",
+              "To know You'll meet me there",
+              "You turn the darkness into light",
+              "You make the crooked places straight",
+              "I don't need to see the ending",
+              "You've never left me yet"
+            ]
+          },
+          {
+            "start": 186.48,
+            "end": 220.694,
+            "name": "Final Chorus",
+            "lines": [
+              "Even in the whiteout",
+              "I will walk with You",
+              "When I can't see the road",
+              "You keep leading me through",
+              "I choose Your voice over vision",
+              "Your hand over my plans",
+              "Even in the whiteout",
+              "Even in the whiteout",
+              "I'm holding on to Your hand"
+            ]
+          },
+          {
+            "start": 220.69,
+            "end": 230.194,
+            "name": "Outro",
+            "lines": [
+              "I can't see, but I will follow",
+              "You're leading me home"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "learning to trust when I can't see",
+      "seconds": 230.2,
+      "vocal": true,
+      "tag": "track-2026-12-09",
+      "slack_ts": "1796865286.533359",
+      "attempt": 0,
+      "created_at": "2026-12-10T01:14:49.364254Z"
     }
   ],
   "mixes": [
@@ -9384,7 +9675,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 1833
+    "2026-12": 2063
   },
   "counters": {
     "weekly": 1,
