@@ -8414,6 +8414,259 @@
       "youtube_id": "Vj0C0-piMh8",
       "short_id": "i7yz97bnt7A",
       "approved_at": "2026-12-10T04:00:34.178163Z"
+    },
+    {
+      "id": "2026-12-10",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-10",
+      "status": "pending",
+      "title": "Fresh Snow Mercy",
+      "song": {
+        "title": "Fresh Snow Mercy",
+        "scripture": "Lamentations 3:22-23",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft acoustic, quiet winter hush"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Woke up to a hush on this small Georgia town",
+              "Window full of white where the red clay used to be",
+              "All the tracks I left out there, every crooked step",
+              "Gone beneath a blanket that I never laid down"
+            ],
+            "feel": "conversational, fingerpicked guitar, warm"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I went to bed still carrying who I've been",
+              "But Somebody was working while I slept",
+              "Didn't hear a sound, didn't see a thing",
+              "Just a whole new world outside the step"
+            ],
+            "feel": "drums enter, slow building lift"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Fresh snow mercy over me"
+            ],
+            "feel": "full band, raspy and wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "There were mornings I woke up dreading what I'd done",
+              "Lying in an empty room, replaying every fall",
+              "Now I'm learning how to open up my hands to You",
+              "Let You hold the day before I try to hold it all"
+            ],
+            "feel": "pull back, honest and close"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I went to bed still carrying who I've been",
+              "But Somebody was working while I slept",
+              "Didn't hear a sound, didn't see a thing",
+              "Just a whole new world outside the step"
+            ],
+            "feel": "steady build, steel guitar swells"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Fresh snow mercy over me"
+            ],
+            "feel": "bigger, harmonies stack in"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Wash me and I'll be whiter than the snow",
+              "Every scarlet stain, You've already let it go",
+              "Your faithfulness is great, it never once runs dry",
+              "Morning after morning, You are on my side",
+              "I'm not disqualified",
+              "I'm still chosen in the light"
+            ],
+            "feel": "starts hushed, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Every morning You come through",
+              "Fresh snow mercy over me"
+            ],
+            "feel": "soaring, gritty, full-throated lift"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Didn't hear a sound",
+              "Just fresh snow mercy over me"
+            ],
+            "feel": "lone guitar, breath in cold"
+          }
+        ],
+        "art_scene": "At dawn, an untouched blanket of fresh snow covers a quiet back road and a red clay field in rural Georgia, with one faint line of old footprints almost gone under the white and pale gold light breaking over the bare trees.",
+        "description": "Snow doesn't come to Georgia much, but when it does you wake up and every track from the day before is gone. That's what God's mercy has done for me. Lamentations 3:22-23 says His mercies are new every morning, and this song is for anyone who went to bed carrying their past and needs to know grace already covered it.",
+        "tags": [
+          "new every morning",
+          "christian country song",
+          "grace and redemption",
+          "lamentations 3 22-23",
+          "fresh start faith song",
+          "gods mercy song",
+          "second chance christian music",
+          "whiter than snow"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 95,
+        "theme": "new every morning",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 6.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 6.0,
+            "end": 26.21,
+            "name": "Verse 1",
+            "lines": [
+              "Woke up to a hush on this small Georgia town",
+              "Window full of white where the red clay used to be",
+              "All the tracks I left out there, every crooked step",
+              "Gone beneath a blanket that I never laid down"
+            ]
+          },
+          {
+            "start": 26.21,
+            "end": 46.42,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I went to bed still carrying who I've been",
+              "But Somebody was working while I slept",
+              "Didn't hear a sound, didn't see a thing",
+              "Just a whole new world outside the step"
+            ]
+          },
+          {
+            "start": 46.42,
+            "end": 71.683,
+            "name": "Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Fresh snow mercy over me"
+            ]
+          },
+          {
+            "start": 71.68,
+            "end": 91.89000000000001,
+            "name": "Verse 2",
+            "lines": [
+              "There were mornings I woke up dreading what I'd done",
+              "Lying in an empty room, replaying every fall",
+              "Now I'm learning how to open up my hands to You",
+              "Let You hold the day before I try to hold it all"
+            ]
+          },
+          {
+            "start": 91.89,
+            "end": 112.1,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I went to bed still carrying who I've been",
+              "But Somebody was working while I slept",
+              "Didn't hear a sound, didn't see a thing",
+              "Just a whole new world outside the step"
+            ]
+          },
+          {
+            "start": 112.11,
+            "end": 137.373,
+            "name": "Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Fresh snow mercy over me"
+            ]
+          },
+          {
+            "start": 137.37,
+            "end": 167.685,
+            "name": "Bridge",
+            "lines": [
+              "Wash me and I'll be whiter than the snow",
+              "Every scarlet stain, You've already let it go",
+              "Your faithfulness is great, it never once runs dry",
+              "Morning after morning, You are on my side",
+              "I'm not disqualified",
+              "I'm still chosen in the light"
+            ]
+          },
+          {
+            "start": 167.68,
+            "end": 197.995,
+            "name": "Final Chorus",
+            "lines": [
+              "It's fresh snow mercy, falling while I sleep",
+              "Covering the footprints I was never meant to keep",
+              "Yesterday's still out there, but it's buried white and clean",
+              "Every morning You make new",
+              "Every morning You come through",
+              "Fresh snow mercy over me"
+            ]
+          },
+          {
+            "start": 198.0,
+            "end": 210.631,
+            "name": "Outro",
+            "lines": [
+              "Didn't hear a sound",
+              "Just fresh snow mercy over me"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "new every morning",
+      "seconds": 210.7,
+      "vocal": true,
+      "tag": "track-2026-12-10",
+      "slack_ts": "1796961753.666239",
+      "attempt": 0,
+      "created_at": "2026-12-11T04:02:36.988395Z"
     }
   ],
   "mixes": [
@@ -9632,6 +9885,108 @@
       ],
       "youtube_id": "yVn2ExjzIds",
       "approved_at": "2026-12-09T00:03:36.392599Z"
+    },
+    {
+      "id": "comp-2026-12-10-study",
+      "kind": "mix",
+      "comp": "study",
+      "week": "comp-2026-12-10-study",
+      "status": "pending",
+      "title": "Morning Worship ☀️ 1 Hour of Uplifting New Christian Songs",
+      "tag": "comp-2026-12-10-study",
+      "slack_ts": "1796961999.618649",
+      "chapters": [
+        [
+          0.0,
+          "Even in the Whiteout"
+        ],
+        [
+          225.16,
+          "Still a Long Way Off"
+        ],
+        [
+          450.2,
+          "Whisper Over Thunder"
+        ],
+        [
+          675.264,
+          "Porch Light On"
+        ],
+        [
+          900.208,
+          "Stayed on You"
+        ],
+        [
+          1125.152,
+          "He's Making Room"
+        ],
+        [
+          1270.104,
+          "Strong Where I Break"
+        ],
+        [
+          1495.096,
+          "Before the House Wakes"
+        ],
+        [
+          1720.208,
+          "The Cross Changed Everything"
+        ],
+        [
+          1945.248,
+          "Known and Chosen"
+        ],
+        [
+          2170.192,
+          "Knees Over Crown"
+        ],
+        [
+          2395.232,
+          "Headlights Far Enough"
+        ],
+        [
+          2620.344,
+          "Forward Over Familiar"
+        ],
+        [
+          2845.3360000000002,
+          "Slow Down, Soul"
+        ],
+        [
+          3070.376,
+          "Headlights Far Enough"
+        ],
+        [
+          3295.4880000000003,
+          "Knees Over Crown"
+        ],
+        [
+          3520.5280000000002,
+          "He's Making Room"
+        ]
+      ],
+      "n_hymns": 14,
+      "seconds": 3670.5,
+      "songs": true,
+      "track_ids": [
+        "2026-12-09",
+        "2026-11-26",
+        "2026-12-06",
+        "2026-12-04",
+        "2026-11-13",
+        "2026-11-11-r1",
+        "2026-11-25-r1",
+        "2026-11-12-p1",
+        "2026-12-05",
+        "2026-12-03",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-08",
+        "2026-12-07",
+        "2026-12-02",
+        "2026-12-01",
+        "2026-11-11-r1"
+      ]
     }
   ],
   "eps": [
@@ -9678,7 +10033,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 2063
+    "2026-12": 2273
   },
   "counters": {
     "weekly": 1,
