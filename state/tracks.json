@@ -8670,6 +8670,287 @@
       "youtube_id": "C2p3JYnY5FI",
       "short_id": "A5KPXqC7-Fk",
       "approved_at": "2026-12-11T14:51:02.999655Z"
+    },
+    {
+      "id": "2026-12-11",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-11",
+      "status": "pending",
+      "title": "Outlasted Me",
+      "song": {
+        "title": "Outlasted Me",
+        "scripture": "Romans 8:38-39",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "warm acoustic, distant pedal steel"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I gave You every reason to walk away",
+              "Burned the bridges I swore I'd never cross",
+              "Ran so far I couldn't find the road back",
+              "Figured I was too far gone, too lost",
+              "But every time I turned to look behind me",
+              "You were standing there, still out in the cold"
+            ],
+            "feel": "conversational, close, sparse guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept on running out of road",
+              "But You never ran out of love",
+              "I kept on letting go of You",
+              "You never let go of me"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Oh, Your love never gave up",
+              "Your love outlasted me"
+            ],
+            "feel": "full band, raspy and open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I wore my shame like it was armor",
+              "Said a man like me don't get a second chance",
+              "Prayed one broken prayer on a frozen morning",
+              "Didn't even know what to do with my hands",
+              "You didn't make me earn my way back home",
+              "You just wrapped me up and called me Yours"
+            ],
+            "feel": "pull back, gritty and honest"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept on running out of road",
+              "But You never ran out of love",
+              "I kept on letting go of You",
+              "You never let go of me"
+            ],
+            "feel": "rising, kick drum pulse"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Oh, Your love never gave up",
+              "Your love outlasted me"
+            ],
+            "feel": "big, soaring steel guitar"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Not the height and not the depth",
+              "Not my worst and not my best",
+              "Not the night I can't forget",
+              "Nothing pulls me from Your hand",
+              "Not the past and not the fall",
+              "Not the chains and not the wall",
+              "I have tested every limit",
+              "And Your love outlasted all"
+            ],
+            "feel": "starts quiet, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Now I'm done with all my running",
+              "Your love outlasted me"
+            ],
+            "feel": "full voice, gang vocals behind"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "You never gave up on me",
+              "Your love outlasted me"
+            ],
+            "feel": "acoustic only, soft fade"
+          }
+        ],
+        "art_scene": "A lone figure's footprints cut across a snow-covered back road at dawn, with a second set of footprints following close behind under a pale, breaking winter sky.",
+        "description": "I gave God every reason to quit on me, and He never did. I ran until I had nothing left, and when I finally turned around, His love was still there, right where I'd left it. Romans 8:38-39 says nothing can separate us from the love of God, and this song is for anybody who thinks they've run too far to come home.",
+        "tags": [
+          "country worship",
+          "christian country song",
+          "god never gave up on me",
+          "redemption song",
+          "romans 8 38-39",
+          "unfailing love of god",
+          "testimony song",
+          "grace and forgiveness"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 79,
+        "theme": "His love never gave up on me",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.144,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.14,
+            "end": 29.004,
+            "name": "Verse 1",
+            "lines": [
+              "I gave You every reason to walk away",
+              "Burned the bridges I swore I'd never cross",
+              "Ran so far I couldn't find the road back",
+              "Figured I was too far gone, too lost",
+              "But every time I turned to look behind me",
+              "You were standing there, still out in the cold"
+            ]
+          },
+          {
+            "start": 29.01,
+            "end": 45.586,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept on running out of road",
+              "But You never ran out of love",
+              "I kept on letting go of You",
+              "You never let go of me"
+            ]
+          },
+          {
+            "start": 45.59,
+            "end": 78.743,
+            "name": "Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Oh, Your love never gave up",
+              "Your love outlasted me"
+            ]
+          },
+          {
+            "start": 78.74,
+            "end": 103.604,
+            "name": "Verse 2",
+            "lines": [
+              "I wore my shame like it was armor",
+              "Said a man like me don't get a second chance",
+              "Prayed one broken prayer on a frozen morning",
+              "Didn't even know what to do with my hands",
+              "You didn't make me earn my way back home",
+              "You just wrapped me up and called me Yours"
+            ]
+          },
+          {
+            "start": 103.6,
+            "end": 120.17599999999999,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I kept on running out of road",
+              "But You never ran out of love",
+              "I kept on letting go of You",
+              "You never let go of me"
+            ]
+          },
+          {
+            "start": 120.18,
+            "end": 153.333,
+            "name": "Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Oh, Your love never gave up",
+              "Your love outlasted me"
+            ]
+          },
+          {
+            "start": 153.33,
+            "end": 186.483,
+            "name": "Bridge",
+            "lines": [
+              "Not the height and not the depth",
+              "Not my worst and not my best",
+              "Not the night I can't forget",
+              "Nothing pulls me from Your hand",
+              "Not the past and not the fall",
+              "Not the chains and not the wall",
+              "I have tested every limit",
+              "And Your love outlasted all"
+            ]
+          },
+          {
+            "start": 186.49,
+            "end": 219.643,
+            "name": "Final Chorus",
+            "lines": [
+              "Your love outlasted me",
+              "Every door I tried to close",
+              "Your love outlasted me",
+              "Every winter in my soul",
+              "I wore myself out running",
+              "You never wore out chasing me",
+              "Now I'm done with all my running",
+              "Your love outlasted me"
+            ]
+          },
+          {
+            "start": 219.64,
+            "end": 230.0,
+            "name": "Outro",
+            "lines": [
+              "You never gave up on me",
+              "Your love outlasted me"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "His love never gave up on me",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-11",
+      "slack_ts": "1797047726.036979",
+      "attempt": 0,
+      "created_at": "2026-12-12T03:55:29.402985Z"
     }
   ],
   "mixes": [
@@ -10038,7 +10319,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 2273
+    "2026-12": 2502
   },
   "counters": {
     "weekly": 1,
