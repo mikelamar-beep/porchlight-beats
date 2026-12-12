@@ -8676,7 +8676,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-11",
-      "status": "pending",
+      "status": "approved",
       "title": "Outlasted Me",
       "song": {
         "title": "Outlasted Me",
@@ -8950,7 +8950,10 @@
       "tag": "track-2026-12-11",
       "slack_ts": "1797047726.036979",
       "attempt": 0,
-      "created_at": "2026-12-12T03:55:29.402985Z"
+      "created_at": "2026-12-12T03:55:29.402985Z",
+      "youtube_id": "DWgWyJhJDU4",
+      "short_id": "Y5AGDoWFVMk",
+      "approved_at": "2026-12-12T14:38:18.412052Z"
     }
   ],
   "mixes": [
