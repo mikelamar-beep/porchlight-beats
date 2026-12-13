@@ -8960,7 +8960,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-12",
-      "status": "pending",
+      "status": "approved",
       "title": "Your Time Over Mine",
       "song": {
         "title": "Your Time Over Mine",
@@ -9238,7 +9238,8 @@
       "tag": "track-2026-12-12",
       "slack_ts": "1797129152.396109",
       "attempt": 0,
-      "created_at": "2026-12-13T02:32:34.510515Z"
+      "created_at": "2026-12-13T02:32:34.510515Z",
+      "approved_at": "2026-12-13T13:05:57.143887Z"
     }
   ],
   "mixes": [
