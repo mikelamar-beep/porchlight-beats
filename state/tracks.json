@@ -7555,7 +7555,8 @@
       "created_at": "2026-12-06T11:42:28.223738Z",
       "youtube_id": "qB04u4LTYwY",
       "short_id": "avhW9JAXsuI",
-      "approved_at": "2026-12-06T21:11:16.194862Z"
+      "approved_at": "2026-12-06T21:11:16.194862Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-07",
@@ -7835,7 +7836,8 @@
       "created_at": "2026-12-08T00:15:06.799096Z",
       "youtube_id": "PlBmEmG7vYg",
       "short_id": "WxOWLzWF7sk",
-      "approved_at": "2026-12-08T02:53:32.361099Z"
+      "approved_at": "2026-12-08T02:53:32.361099Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-08",
@@ -8119,7 +8121,8 @@
       "created_at": "2026-12-08T22:12:08.590291Z",
       "youtube_id": "m9fe6R2Jujc",
       "short_id": "XdfR40aFm8g",
-      "approved_at": "2026-12-08T23:58:56.147222Z"
+      "approved_at": "2026-12-08T23:58:56.147222Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-09",
@@ -8413,7 +8416,8 @@
       "created_at": "2026-12-10T01:14:49.364254Z",
       "youtube_id": "Vj0C0-piMh8",
       "short_id": "i7yz97bnt7A",
-      "approved_at": "2026-12-10T04:00:34.178163Z"
+      "approved_at": "2026-12-10T04:00:34.178163Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-10",
@@ -8669,7 +8673,8 @@
       "created_at": "2026-12-11T04:02:36.988395Z",
       "youtube_id": "C2p3JYnY5FI",
       "short_id": "A5KPXqC7-Fk",
-      "approved_at": "2026-12-11T14:51:02.999655Z"
+      "approved_at": "2026-12-11T14:51:02.999655Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-11",
@@ -8953,7 +8958,8 @@
       "created_at": "2026-12-12T03:55:29.402985Z",
       "youtube_id": "DWgWyJhJDU4",
       "short_id": "Y5AGDoWFVMk",
-      "approved_at": "2026-12-12T14:38:18.412052Z"
+      "approved_at": "2026-12-12T14:38:18.412052Z",
+      "ep_id": "hymn-ep-3"
     },
     {
       "id": "2026-12-12",
@@ -9239,7 +9245,297 @@
       "slack_ts": "1797129152.396109",
       "attempt": 0,
       "created_at": "2026-12-13T02:32:34.510515Z",
-      "approved_at": "2026-12-13T13:05:57.143887Z"
+      "approved_at": "2026-12-13T13:05:57.143887Z",
+      "ep_id": "hymn-ep-3"
+    },
+    {
+      "id": "2026-12-13",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-13",
+      "status": "pending",
+      "title": "Enough for Today",
+      "song": {
+        "title": "Enough for Today",
+        "scripture": "2 Corinthians 12:9",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, cold ambient pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "It's been a long and bitter season",
+              "Cold wind rattling every door",
+              "I keep asking You for reasons",
+              "I keep praying for something more",
+              "But the ground is hard and the nights are long",
+              "And I can't see the spring from here",
+              "Still You meet me every morning",
+              "And You whisper, I am near"
+            ],
+            "feel": "conversational, warm, close-mic vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't need the whole road lit",
+              "I don't need the storm to pass",
+              "Just give me grace for this one step",
+              "And I'll trust You with the rest"
+            ],
+            "feel": "drums enter, slow build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "I'm not asking for the whole year, Lord",
+              "You're enough for today"
+            ],
+            "feel": "full band, raspy open-throated lift"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I tried to gather up tomorrow",
+              "Store some strength up on the shelf",
+              "But it spoiled inside my worry",
+              "I couldn't carry it myself",
+              "I've been through hard and broken seasons",
+              "Walked the road I shouldn't have walked",
+              "But the God who pulled me out back then",
+              "Is the God who holds me now"
+            ],
+            "feel": "pull back, steady kick, honest"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't need the whole road lit",
+              "I don't need the storm to pass",
+              "Just give me grace for this one step",
+              "And I'll trust You with the rest"
+            ],
+            "feel": "rising toms, swelling strings"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "I'm not asking for the whole year, Lord",
+              "You're enough for today"
+            ],
+            "feel": "bigger, layered guitars"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Your mercy's new every morning",
+              "Your faithfulness won't run dry",
+              "Through the winter, through the waiting",
+              "You will carry me tonight",
+              "I won't fear what I can't see",
+              "I won't borrow pain ahead",
+              "When I get there, You'll be there",
+              "With my portion and my bread"
+            ],
+            "feel": "starts quiet, builds huge, gritty"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "Every morning that I wake up, Lord",
+              "You're enough for today"
+            ],
+            "feel": "anthemic, all in, then breathe"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Just today, Lord, just today",
+              "You're enough for today"
+            ],
+            "feel": "solo piano, warm fade"
+          }
+        ],
+        "art_scene": "A lone wooden cabin on a frozen back road just before dawn, one window glowing amber as first light breaks pale gold over bare winter trees.",
+        "description": "Some seasons are hard, cold, and long, and I used to wear myself out trying to carry tomorrow before it ever came. God never handed me a whole year's worth of strength at once. He gave me what I needed for each day, just like the manna in the wilderness. This song leans on 2 Corinthians 12:9, where He says His grace is sufficient and His power is made perfect in weakness, and it's for anyone just trying to make it through today.",
+        "tags": [
+          "grace for hard seasons",
+          "christian worship song",
+          "my grace is sufficient",
+          "daily grace",
+          "faith in hard times",
+          "new mercies every morning",
+          "redemption song",
+          "modern worship anthem"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 73,
+        "theme": "grace for the hard seasons",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.0,
+            "end": 34.924,
+            "name": "Verse 1",
+            "lines": [
+              "It's been a long and bitter season",
+              "Cold wind rattling every door",
+              "I keep asking You for reasons",
+              "I keep praying for something more",
+              "But the ground is hard and the nights are long",
+              "And I can't see the spring from here",
+              "Still You meet me every morning",
+              "And You whisper, I am near"
+            ]
+          },
+          {
+            "start": 34.92,
+            "end": 50.382000000000005,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't need the whole road lit",
+              "I don't need the storm to pass",
+              "Just give me grace for this one step",
+              "And I'll trust You with the rest"
+            ]
+          },
+          {
+            "start": 50.39,
+            "end": 81.314,
+            "name": "Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "I'm not asking for the whole year, Lord",
+              "You're enough for today"
+            ]
+          },
+          {
+            "start": 81.31,
+            "end": 112.23400000000001,
+            "name": "Verse 2",
+            "lines": [
+              "I tried to gather up tomorrow",
+              "Store some strength up on the shelf",
+              "But it spoiled inside my worry",
+              "I couldn't carry it myself",
+              "I've been through hard and broken seasons",
+              "Walked the road I shouldn't have walked",
+              "But the God who pulled me out back then",
+              "Is the God who holds me now"
+            ]
+          },
+          {
+            "start": 112.24,
+            "end": 127.702,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I don't need the whole road lit",
+              "I don't need the storm to pass",
+              "Just give me grace for this one step",
+              "And I'll trust You with the rest"
+            ]
+          },
+          {
+            "start": 127.7,
+            "end": 158.624,
+            "name": "Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "I'm not asking for the whole year, Lord",
+              "You're enough for today"
+            ]
+          },
+          {
+            "start": 158.62,
+            "end": 189.544,
+            "name": "Bridge",
+            "lines": [
+              "Your mercy's new every morning",
+              "Your faithfulness won't run dry",
+              "Through the winter, through the waiting",
+              "You will carry me tonight",
+              "I won't fear what I can't see",
+              "I won't borrow pain ahead",
+              "When I get there, You'll be there",
+              "With my portion and my bread"
+            ]
+          },
+          {
+            "start": 189.55,
+            "end": 220.47400000000002,
+            "name": "Final Chorus",
+            "lines": [
+              "You give grace enough for today",
+              "Not tomorrow's weight, just today",
+              "Like the bread that fell in the wilderness",
+              "There's fresh mercy on my way",
+              "When I'm weak, You are strong in me",
+              "Hard seasons don't get the final say",
+              "Every morning that I wake up, Lord",
+              "You're enough for today"
+            ]
+          },
+          {
+            "start": 220.47,
+            "end": 230.133,
+            "name": "Outro",
+            "lines": [
+              "Just today, Lord, just today",
+              "You're enough for today"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "grace for the hard seasons",
+      "seconds": 230.2,
+      "vocal": true,
+      "tag": "track-2026-12-13",
+      "slack_ts": "1797214784.628709",
+      "attempt": 0,
+      "created_at": "2026-12-14T02:19:46.629193Z"
     }
   ],
   "mixes": [
@@ -10562,6 +10858,108 @@
       ],
       "youtube_id": "auU-tsWj3cI",
       "approved_at": "2026-12-11T14:56:11.957003Z"
+    },
+    {
+      "id": "comp-2026-12-13-sunday",
+      "kind": "mix",
+      "comp": "sunday",
+      "week": "comp-2026-12-13-sunday",
+      "status": "pending",
+      "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
+      "tag": "comp-2026-12-13-sunday",
+      "slack_ts": "1797215037.689449",
+      "chapters": [
+        [
+          0.0,
+          "Your Time Over Mine"
+        ],
+        [
+          224.992,
+          "Headlights Far Enough"
+        ],
+        [
+          450.104,
+          "Strong Where I Break"
+        ],
+        [
+          675.096,
+          "Whisper Over Thunder"
+        ],
+        [
+          900.16,
+          "Forward Over Familiar"
+        ],
+        [
+          1125.152,
+          "Knees Over Crown"
+        ],
+        [
+          1350.192,
+          "Even in the Whiteout"
+        ],
+        [
+          1575.352,
+          "Stayed on You"
+        ],
+        [
+          1800.296,
+          "Known and Chosen"
+        ],
+        [
+          2025.24,
+          "Porch Light On"
+        ],
+        [
+          2250.184,
+          "Fresh Snow Mercy"
+        ],
+        [
+          2455.856,
+          "Still a Long Way Off"
+        ],
+        [
+          2680.896,
+          "Before the House Wakes"
+        ],
+        [
+          2906.0080000000003,
+          "Outlasted Me"
+        ],
+        [
+          3131.072,
+          "He's Making Room"
+        ],
+        [
+          3276.0240000000003,
+          "The Cross Changed Everything"
+        ],
+        [
+          3501.0640000000003,
+          "Slow Down, Soul"
+        ]
+      ],
+      "n_hymns": 17,
+      "seconds": 3731.1,
+      "songs": true,
+      "track_ids": [
+        "2026-12-12",
+        "2026-12-02",
+        "2026-11-25-r1",
+        "2026-12-06",
+        "2026-12-08",
+        "2026-12-01",
+        "2026-12-09",
+        "2026-11-13",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-10",
+        "2026-11-26",
+        "2026-11-12-p1",
+        "2026-12-11",
+        "2026-11-11-r1",
+        "2026-12-05",
+        "2026-12-07"
+      ]
     }
   ],
   "eps": [
@@ -10604,14 +11002,30 @@
       ],
       "slack_ts": "1796557696.044319",
       "created": "2026-12-06"
+    },
+    {
+      "id": "hymn-ep-3",
+      "n": 3,
+      "name": "Still Chosen, Vol. 3",
+      "track_ids": [
+        "2026-12-06",
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "slack_ts": "1797215189.289609",
+      "created": "2026-12-13"
     }
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 2731
+    "2026-12": 2961
   },
   "counters": {
     "weekly": 1,
-    "hymn_ep": 2
+    "hymn_ep": 3
   }
 }
