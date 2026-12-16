@@ -9545,7 +9545,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-15",
-      "status": "pending",
+      "status": "approved",
       "title": "Start With My Heart",
       "song": {
         "title": "Start With My Heart",
@@ -9811,7 +9811,10 @@
       "tag": "track-2026-12-15",
       "slack_ts": "1797397000.897549",
       "attempt": 0,
-      "created_at": "2026-12-16T04:56:43.684811Z"
+      "created_at": "2026-12-16T04:56:43.684811Z",
+      "youtube_id": "FiP3gpaVIyM",
+      "short_id": "s2Dy_dfYuME",
+      "approved_at": "2026-12-16T11:40:51.307995Z"
     }
   ],
   "mixes": [
@@ -11244,7 +11247,7 @@
       "kind": "mix",
       "comp": "sleep",
       "week": "comp-2026-12-15-sleep",
-      "status": "pending",
+      "status": "approved",
       "title": "Peaceful Worship Songs for Prayer 🕯️ 1 Hour of Calm Christian Music",
       "tag": "comp-2026-12-15-sleep",
       "slack_ts": "1797397246.390979",
@@ -11339,7 +11342,9 @@
         "2026-12-12",
         "2026-12-05",
         "2026-12-08"
-      ]
+      ],
+      "youtube_id": "I6UPzdz4rkI",
+      "approved_at": "2026-12-16T11:44:52.954492Z"
     }
   ],
   "eps": [
