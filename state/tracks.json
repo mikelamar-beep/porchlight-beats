@@ -9821,7 +9821,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-16",
-      "status": "pending",
+      "status": "approved",
       "title": "Lower Ground",
       "song": {
         "title": "Lower Ground",
@@ -10103,7 +10103,10 @@
       "tag": "track-2026-12-16",
       "slack_ts": "1797451745.204329",
       "attempt": 0,
-      "created_at": "2026-12-16T20:09:07.034758Z"
+      "created_at": "2026-12-16T20:09:07.034758Z",
+      "youtube_id": "xhV_v53BnlQ",
+      "short_id": "p3YYQvZGlCg",
+      "approved_at": "2026-12-16T21:36:02.486257Z"
     }
   ],
   "mixes": [
