@@ -9815,6 +9815,295 @@
       "youtube_id": "FiP3gpaVIyM",
       "short_id": "s2Dy_dfYuME",
       "approved_at": "2026-12-16T11:40:51.307995Z"
+    },
+    {
+      "id": "2026-12-16",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-16",
+      "status": "pending",
+      "title": "Lower Ground",
+      "song": {
+        "title": "Lower Ground",
+        "scripture": "James 4:10",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "warm acoustic, distant steel guitar"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I built my walls a little higher",
+              "Every time I felt the cold",
+              "Said I'd never need a rescue",
+              "Kept my hurt where no one goes",
+              "Stood up tall on shaky ladders",
+              "Called it strength, but it was fear",
+              "Now the view from all that standing",
+              "Just looks lonely up here"
+            ],
+            "feel": "conversational, sparse guitar, close vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Rain don't settle on the mountain",
+              "It runs down where the valleys lie",
+              "So I'm climbing down from all my reasons",
+              "Lord, I'm laying down my pride"
+            ],
+            "feel": "drums enter, gentle swell"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I've been right and I've been lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lord, I'm finally coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ],
+            "feel": "full band, raspy open anthem"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Never liked to say I'm sorry",
+              "Never liked to ask for help",
+              "Wore my stubborn like a jacket",
+              "Got so cold inside myself",
+              "But You knelt and washed the dusty feet",
+              "King of heaven on the floor",
+              "If You'd bow for a man like me",
+              "What am I still standing for"
+            ],
+            "feel": "pulled back, steady kick, heartfelt"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "Rain don't settle on the mountain",
+              "It runs down where the valleys lie",
+              "So I'm climbing down from all my reasons",
+              "Lord, I'm laying down my pride"
+            ],
+            "feel": "building, organ pad rises"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I've been right and I've been lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lord, I'm finally coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ],
+            "feel": "big, layered guitars, gritty lift"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You lift the ones who bow",
+              "You raise the ones who fall",
+              "Low is where You found me",
+              "Low is where You call",
+              "I don't need to win this",
+              "I don't need the final word",
+              "Let me be the least, Jesus",
+              "Long as I'm close to You"
+            ],
+            "feel": "starts quiet, builds huge, gang vocals"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I was right but I was lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lift me when I'm coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ],
+            "feel": "key lift, full voice, soaring"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Here on the lower ground",
+              "Your grace keeps running down"
+            ],
+            "feel": "acoustic fade, raspy whisper"
+          }
+        ],
+        "art_scene": "A lone figure kneels in a snow-dusted valley at dusk, meltwater streaming down from icy mountain ridges toward him under a soft break of golden light.",
+        "description": "For a long time I mixed up pride and strength. I stood tall, kept my walls up, and never asked anybody for help, and it left me lonely at the top of nothing. James 4:10 says to humble yourself before the Lord and He will lift you up, and I've found that His grace runs down to the low places like rain, so that's where I want to be.",
+        "tags": [
+          "humility worship song",
+          "laying down pride",
+          "country worship anthem",
+          "christian country music",
+          "surrender to god",
+          "james 4:10 song",
+          "testimony song",
+          "grace and redemption"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 82,
+        "theme": "laying down my pride",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.0,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.0,
+            "end": 34.911,
+            "name": "Verse 1",
+            "lines": [
+              "I built my walls a little higher",
+              "Every time I felt the cold",
+              "Said I'd never need a rescue",
+              "Kept my hurt where no one goes",
+              "Stood up tall on shaky ladders",
+              "Called it strength, but it was fear",
+              "Now the view from all that standing",
+              "Just looks lonely up here"
+            ]
+          },
+          {
+            "start": 34.91,
+            "end": 50.364999999999995,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Rain don't settle on the mountain",
+              "It runs down where the valleys lie",
+              "So I'm climbing down from all my reasons",
+              "Lord, I'm laying down my pride"
+            ]
+          },
+          {
+            "start": 50.37,
+            "end": 81.281,
+            "name": "Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I've been right and I've been lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lord, I'm finally coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ]
+          },
+          {
+            "start": 81.28,
+            "end": 112.191,
+            "name": "Verse 2",
+            "lines": [
+              "Never liked to say I'm sorry",
+              "Never liked to ask for help",
+              "Wore my stubborn like a jacket",
+              "Got so cold inside myself",
+              "But You knelt and washed the dusty feet",
+              "King of heaven on the floor",
+              "If You'd bow for a man like me",
+              "What am I still standing for"
+            ]
+          },
+          {
+            "start": 112.19,
+            "end": 127.645,
+            "name": "Pre-Chorus",
+            "lines": [
+              "Rain don't settle on the mountain",
+              "It runs down where the valleys lie",
+              "So I'm climbing down from all my reasons",
+              "Lord, I'm laying down my pride"
+            ]
+          },
+          {
+            "start": 127.65,
+            "end": 158.561,
+            "name": "Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I've been right and I've been lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lord, I'm finally coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ]
+          },
+          {
+            "start": 158.56,
+            "end": 189.471,
+            "name": "Bridge",
+            "lines": [
+              "You lift the ones who bow",
+              "You raise the ones who fall",
+              "Low is where You found me",
+              "Low is where You call",
+              "I don't need to win this",
+              "I don't need the final word",
+              "Let me be the least, Jesus",
+              "Long as I'm close to You"
+            ]
+          },
+          {
+            "start": 189.47,
+            "end": 220.381,
+            "name": "Final Chorus",
+            "lines": [
+              "Take me to the lower ground",
+              "Where Your mercy rivers down",
+              "I was right but I was lonely",
+              "Now I'm laying my whole self down",
+              "Humble over high and mighty",
+              "Lift me when I'm coming down",
+              "On my knees I'm standing taller",
+              "Here on the lower ground"
+            ]
+          },
+          {
+            "start": 220.38,
+            "end": 230.039,
+            "name": "Outro",
+            "lines": [
+              "Here on the lower ground",
+              "Your grace keeps running down"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "laying down my pride",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-16",
+      "slack_ts": "1797451745.204329",
+      "attempt": 0,
+      "created_at": "2026-12-16T20:09:07.034758Z"
     }
   ],
   "mixes": [
@@ -11407,7 +11696,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 3190
+    "2026-12": 3420
   },
   "counters": {
     "weekly": 1,
