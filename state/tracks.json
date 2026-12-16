@@ -9539,6 +9539,279 @@
       "youtube_id": "KS8TpJ2u6_I",
       "short_id": "2b3iL1J93qw",
       "approved_at": "2026-12-15T10:38:50.884537Z"
+    },
+    {
+      "id": "2026-12-15",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-15",
+      "status": "pending",
+      "title": "Start With My Heart",
+      "song": {
+        "title": "Start With My Heart",
+        "scripture": "Ezekiel 36:26",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Warm acoustic, soft pedal steel"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I kept painting the porch while the boards rotted through",
+              "Hung a smile in the window so nobody knew",
+              "Looked fine from the back road, standing straight in the light",
+              "But the beams were giving way where you couldn't see inside"
+            ],
+            "feel": "Conversational, sparse guitar and kick"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I was praying for a new coat",
+              "You were reaching past the door",
+              "I just wanted a better surface",
+              "But You wanted something more"
+            ],
+            "feel": "Drums build, rasp creeping in"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Pull the rot out of the rafters",
+              "Take the old me apart",
+              "If You're gonna build me new, Jesus",
+              "Start with my heart"
+            ],
+            "feel": "Full band, powerful raspy lift"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "This winter stripped me bare like the oaks along the fence",
+              "No leaves left to hide behind, no pretending made sense",
+              "You knelt down in the cold dust with a carpenter's hands",
+              "Said I don't just patch up broken, I make it new again"
+            ],
+            "feel": "Pull back, steady heartbeat groove"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I was praying for a new coat",
+              "You were reaching past the door",
+              "I just wanted a better surface",
+              "But You wanted something more"
+            ],
+            "feel": "Drums build, rasp creeping in"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Pull the rot out of the rafters",
+              "Take the old me apart",
+              "If You're gonna build me new, Jesus",
+              "Start with my heart"
+            ],
+            "feel": "Full band, powerful raspy lift"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Stone heart out, new heart in",
+              "Just like You promised long ago",
+              "It's slow and it's quiet",
+              "But I feel it in my bones",
+              "You build where no one's looking",
+              "You work down in the dark",
+              "Every wall that's standing now",
+              "Started with my heart"
+            ],
+            "feel": "Builds from hush to huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Every board and every rafter",
+              "Every scar and every mark",
+              "You're building me new, Jesus",
+              "And You started with my heart"
+            ],
+            "feel": "Key lift, gritty full voice"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Inside out, You made me new",
+              "You started with my heart"
+            ],
+            "feel": "Acoustic fade, steel lingers"
+          }
+        ],
+        "art_scene": "A weathered wooden farmhouse frame half torn down to fresh beams in a snowy Georgia field at dawn, a single work lantern glowing inside the bare studs.",
+        "description": "For a long time I kept everything looking good on the outside while I was falling apart inside. God didn't hand me a fresh coat of paint. He went straight to the foundation and gave me a new heart, just like He promises in Ezekiel 36:26. This song is for anyone He's rebuilding from the inside out.",
+        "tags": [
+          "christian country song",
+          "new heart",
+          "rebuilding faith",
+          "inside out",
+          "redemption song",
+          "testimony song",
+          "made new in christ",
+          "ezekiel 36 26"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 92,
+        "theme": "rebuilding from the inside out",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.121,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.12,
+            "end": 22.932000000000002,
+            "name": "Verse 1",
+            "lines": [
+              "I kept painting the porch while the boards rotted through",
+              "Hung a smile in the window so nobody knew",
+              "Looked fine from the back road, standing straight in the light",
+              "But the beams were giving way where you couldn't see inside"
+            ]
+          },
+          {
+            "start": 22.93,
+            "end": 40.742000000000004,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I was praying for a new coat",
+              "You were reaching past the door",
+              "I just wanted a better surface",
+              "But You wanted something more"
+            ]
+          },
+          {
+            "start": 40.75,
+            "end": 76.374,
+            "name": "Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Pull the rot out of the rafters",
+              "Take the old me apart",
+              "If You're gonna build me new, Jesus",
+              "Start with my heart"
+            ]
+          },
+          {
+            "start": 76.37,
+            "end": 94.182,
+            "name": "Verse 2",
+            "lines": [
+              "This winter stripped me bare like the oaks along the fence",
+              "No leaves left to hide behind, no pretending made sense",
+              "You knelt down in the cold dust with a carpenter's hands",
+              "Said I don't just patch up broken, I make it new again"
+            ]
+          },
+          {
+            "start": 94.18,
+            "end": 111.992,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I was praying for a new coat",
+              "You were reaching past the door",
+              "I just wanted a better surface",
+              "But You wanted something more"
+            ]
+          },
+          {
+            "start": 111.99,
+            "end": 147.614,
+            "name": "Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Pull the rot out of the rafters",
+              "Take the old me apart",
+              "If You're gonna build me new, Jesus",
+              "Start with my heart"
+            ]
+          },
+          {
+            "start": 147.62,
+            "end": 183.244,
+            "name": "Bridge",
+            "lines": [
+              "Stone heart out, new heart in",
+              "Just like You promised long ago",
+              "It's slow and it's quiet",
+              "But I feel it in my bones",
+              "You build where no one's looking",
+              "You work down in the dark",
+              "Every wall that's standing now",
+              "Started with my heart"
+            ]
+          },
+          {
+            "start": 183.24,
+            "end": 218.864,
+            "name": "Final Chorus",
+            "lines": [
+              "So start with my heart, Lord",
+              "Tear it down to the stone",
+              "Don't just fix what people see",
+              "Fix the places only You have known",
+              "Every board and every rafter",
+              "Every scar and every mark",
+              "You're building me new, Jesus",
+              "And You started with my heart"
+            ]
+          },
+          {
+            "start": 218.87,
+            "end": 230.002,
+            "name": "Outro",
+            "lines": [
+              "Inside out, You made me new",
+              "You started with my heart"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "rebuilding from the inside out",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-15",
+      "slack_ts": "1797397000.897549",
+      "attempt": 0,
+      "created_at": "2026-12-16T04:56:43.684811Z"
     }
   ],
   "mixes": [
@@ -10965,6 +11238,108 @@
       ],
       "youtube_id": "wve8m0jaI3M",
       "approved_at": "2026-12-15T10:44:28.617015Z"
+    },
+    {
+      "id": "comp-2026-12-15-sleep",
+      "kind": "mix",
+      "comp": "sleep",
+      "week": "comp-2026-12-15-sleep",
+      "status": "pending",
+      "title": "Peaceful Worship Songs for Prayer 🕯️ 1 Hour of Calm Christian Music",
+      "tag": "comp-2026-12-15-sleep",
+      "slack_ts": "1797397246.390979",
+      "chapters": [
+        [
+          0.0,
+          "Enough for Today"
+        ],
+        [
+          225.184,
+          "Still a Long Way Off"
+        ],
+        [
+          450.224,
+          "Fresh Snow Mercy"
+        ],
+        [
+          655.896,
+          "Outlasted Me"
+        ],
+        [
+          880.9599999999999,
+          "He's Making Room"
+        ],
+        [
+          1025.9119999999998,
+          "Whisper Over Thunder"
+        ],
+        [
+          1250.9759999999999,
+          "Stayed on You"
+        ],
+        [
+          1475.9199999999998,
+          "Strong Where I Break"
+        ],
+        [
+          1700.9119999999998,
+          "Before the House Wakes"
+        ],
+        [
+          1926.024,
+          "Even in the Whiteout"
+        ],
+        [
+          2151.1839999999997,
+          "Slow Down, Soul"
+        ],
+        [
+          2376.2239999999997,
+          "Porch Light On"
+        ],
+        [
+          2601.1679999999997,
+          "Known and Chosen"
+        ],
+        [
+          2826.1119999999996,
+          "Knees Over Crown"
+        ],
+        [
+          3051.1519999999996,
+          "Your Time Over Mine"
+        ],
+        [
+          3276.144,
+          "The Cross Changed Everything"
+        ],
+        [
+          3501.1839999999997,
+          "Forward Over Familiar"
+        ]
+      ],
+      "n_hymns": 17,
+      "seconds": 3731.2,
+      "songs": true,
+      "track_ids": [
+        "2026-12-13",
+        "2026-11-26",
+        "2026-12-10",
+        "2026-12-11",
+        "2026-11-11-r1",
+        "2026-12-06",
+        "2026-11-13",
+        "2026-11-25-r1",
+        "2026-11-12-p1",
+        "2026-12-09",
+        "2026-12-07",
+        "2026-12-04",
+        "2026-12-03",
+        "2026-12-01",
+        "2026-12-12",
+        "2026-12-05",
+        "2026-12-08"
+      ]
     }
   ],
   "eps": [
@@ -11027,7 +11402,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 2961
+    "2026-12": 3190
   },
   "counters": {
     "weekly": 1,
