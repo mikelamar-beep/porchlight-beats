@@ -11924,7 +11924,7 @@
       "kind": "mix",
       "comp": "study",
       "week": "comp-2026-12-17-study",
-      "status": "pending",
+      "status": "approved",
       "title": "Morning Worship ☀️ 1 Hour of Uplifting New Christian Songs",
       "tag": "comp-2026-12-17-study",
       "slack_ts": "1797527214.130429",
@@ -12019,7 +12019,9 @@
         "2026-12-06",
         "2026-12-09",
         "2026-12-15"
-      ]
+      ],
+      "youtube_id": "dCE8D7pClyY",
+      "approved_at": "2026-12-17T18:20:06.921433Z"
     }
   ],
   "eps": [
