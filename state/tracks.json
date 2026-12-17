@@ -10107,6 +10107,287 @@
       "youtube_id": "xhV_v53BnlQ",
       "short_id": "p3YYQvZGlCg",
       "approved_at": "2026-12-16T21:36:02.486257Z"
+    },
+    {
+      "id": "2026-12-17",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-17",
+      "status": "pending",
+      "title": "Seasons Change, You Don't",
+      "song": {
+        "title": "Seasons Change, You Don't",
+        "scripture": "Genesis 8:22",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "muted piano, vinyl crackle, wind"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I remember winters when the ground was hard as stone",
+              "Every prayer felt frozen, every road led back alone",
+              "Spring came slow, I didn't trust the green",
+              "Thought the good was just a setup for another broken scene",
+              "Summer had me prideful, thinking I was the reason",
+              "Fall came stripping branches, said there's an end to every season",
+              "But through every turning page of the calendar I've known",
+              "You were the only thing that never changed or left me alone"
+            ],
+            "feel": "boom-bap drums, conversational, laid back"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The trees let go, the rivers freeze",
+              "The sun comes back, and You stay with me"
+            ],
+            "feel": "drums drop, soft sung build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Every season, faithful still",
+              "Seasons change, but You don't"
+            ],
+            "feel": "full band, raspy powerful hook"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Now it's December and the fields are bare",
+              "Breath like smoke hanging in the frozen air",
+              "Used to think the cold meant God had walked away",
+              "Now I know the roots grow deepest when the sky is gray",
+              "You said seedtime and harvest will never cease",
+              "Cold and heat, day and night, all held inside Your peace",
+              "The old me ran the second that the weather turned",
+              "Now I stay planted, that's the lesson that I've learned"
+            ],
+            "feel": "tighter flow, snare rolls, confident"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "The trees let go, the rivers freeze",
+              "The sun comes back, and You stay with me"
+            ],
+            "feel": "drums drop, soft sung build"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Every season, faithful still",
+              "Seasons change, but You don't"
+            ],
+            "feel": "full band, raspy powerful hook"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You were faithful in the fire",
+              "You were faithful in the frost",
+              "You were faithful when I wandered",
+              "You were faithful at the cross",
+              "Every winter, every spring",
+              "I will lift my voice and sing",
+              "You have never failed me once",
+              "And You're not about to start"
+            ],
+            "feel": "half-time, layered vocals, huge build"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Through it all You're faithful still",
+              "Seasons change, but You don't"
+            ],
+            "feel": "key lift, gang vocals, gritty"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Snow on the ground, sun on the way",
+              "Same God yesterday, same God today"
+            ],
+            "feel": "piano and wind fade"
+          }
+        ],
+        "art_scene": "A lone bare oak in a snow-covered Georgia field at dawn, first gold light breaking through gray winter clouds behind its branches.",
+        "description": "I've lived through some cold winters and some seasons I thought would never end, and every time, God was the one thing that didn't change. Genesis 8:22 promises that seedtime and harvest, cold and heat, will never stop, and His faithfulness won't stop either. Whatever season you're in right now, He's still the same God.",
+        "tags": [
+          "christian hip hop",
+          "testimony rap",
+          "gods faithfulness",
+          "every season",
+          "winter worship song",
+          "faith through hard times",
+          "redemption song",
+          "christian rap 2026"
+        ],
+        "style": "testimony_rap",
+        "style_label": "Christian hip-hop / testimony rap",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 96,
+        "theme": "God's faithfulness through every season",
+        "kind": "Christian Rap Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.955,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.96,
+            "end": 37.994,
+            "name": "Verse 1",
+            "lines": [
+              "I remember winters when the ground was hard as stone",
+              "Every prayer felt frozen, every road led back alone",
+              "Spring came slow, I didn't trust the green",
+              "Thought the good was just a setup for another broken scene",
+              "Summer had me prideful, thinking I was the reason",
+              "Fall came stripping branches, said there's an end to every season",
+              "But through every turning page of the calendar I've known",
+              "You were the only thing that never changed or left me alone"
+            ]
+          },
+          {
+            "start": 37.99,
+            "end": 46.248000000000005,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The trees let go, the rivers freeze",
+              "The sun comes back, and You stay with me"
+            ]
+          },
+          {
+            "start": 46.25,
+            "end": 79.28399999999999,
+            "name": "Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Every season, faithful still",
+              "Seasons change, but You don't"
+            ]
+          },
+          {
+            "start": 79.28,
+            "end": 112.314,
+            "name": "Verse 2",
+            "lines": [
+              "Now it's December and the fields are bare",
+              "Breath like smoke hanging in the frozen air",
+              "Used to think the cold meant God had walked away",
+              "Now I know the roots grow deepest when the sky is gray",
+              "You said seedtime and harvest will never cease",
+              "Cold and heat, day and night, all held inside Your peace",
+              "The old me ran the second that the weather turned",
+              "Now I stay planted, that's the lesson that I've learned"
+            ]
+          },
+          {
+            "start": 112.32,
+            "end": 120.57799999999999,
+            "name": "Pre-Chorus",
+            "lines": [
+              "The trees let go, the rivers freeze",
+              "The sun comes back, and You stay with me"
+            ]
+          },
+          {
+            "start": 120.57,
+            "end": 153.60399999999998,
+            "name": "Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Every season, faithful still",
+              "Seasons change, but You don't"
+            ]
+          },
+          {
+            "start": 153.61,
+            "end": 186.644,
+            "name": "Bridge",
+            "lines": [
+              "You were faithful in the fire",
+              "You were faithful in the frost",
+              "You were faithful when I wandered",
+              "You were faithful at the cross",
+              "Every winter, every spring",
+              "I will lift my voice and sing",
+              "You have never failed me once",
+              "And You're not about to start"
+            ]
+          },
+          {
+            "start": 186.64,
+            "end": 219.67399999999998,
+            "name": "Final Chorus",
+            "lines": [
+              "Seasons change, but You don't",
+              "When the cold wind blows, You won't",
+              "Leave me out here on my own",
+              "Summer, winter, You're my home",
+              "The leaves may fall, the night gets long",
+              "But Your mercy's new by dawn",
+              "Through it all You're faithful still",
+              "Seasons change, but You don't"
+            ]
+          },
+          {
+            "start": 219.68,
+            "end": 230.00300000000001,
+            "name": "Outro",
+            "lines": [
+              "Snow on the ground, sun on the way",
+              "Same God yesterday, same God today"
+            ]
+          }
+        ]
+      },
+      "song_style": "testimony_rap",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "God's faithfulness through every season",
+      "seconds": 230.0,
+      "vocal": true,
+      "tag": "track-2026-12-17",
+      "slack_ts": "1797526983.969549",
+      "attempt": 0,
+      "created_at": "2026-12-17T17:03:06.438065Z"
     }
   ],
   "mixes": [
@@ -11637,6 +11918,108 @@
       ],
       "youtube_id": "I6UPzdz4rkI",
       "approved_at": "2026-12-16T11:44:52.954492Z"
+    },
+    {
+      "id": "comp-2026-12-17-study",
+      "kind": "mix",
+      "comp": "study",
+      "week": "comp-2026-12-17-study",
+      "status": "pending",
+      "title": "Morning Worship ☀️ 1 Hour of Uplifting New Christian Songs",
+      "tag": "comp-2026-12-17-study",
+      "slack_ts": "1797527214.130429",
+      "chapters": [
+        [
+          0.0,
+          "Lower Ground"
+        ],
+        [
+          225.064,
+          "Strong Where I Break"
+        ],
+        [
+          450.056,
+          "Enough for Today"
+        ],
+        [
+          675.24,
+          "Your Time Over Mine"
+        ],
+        [
+          900.232,
+          "Knees Over Crown"
+        ],
+        [
+          1125.272,
+          "Still a Long Way Off"
+        ],
+        [
+          1350.312,
+          "Fresh Snow Mercy"
+        ],
+        [
+          1555.984,
+          "Stayed on You"
+        ],
+        [
+          1780.9279999999999,
+          "The Cross Changed Everything"
+        ],
+        [
+          2005.9679999999998,
+          "Slow Down, Soul"
+        ],
+        [
+          2231.008,
+          "Headlights Far Enough"
+        ],
+        [
+          2456.12,
+          "Porch Light On"
+        ],
+        [
+          2681.064,
+          "He's Making Room"
+        ],
+        [
+          2826.0159999999996,
+          "Forward Over Familiar"
+        ],
+        [
+          3051.008,
+          "Whisper Over Thunder"
+        ],
+        [
+          3276.0719999999997,
+          "Even in the Whiteout"
+        ],
+        [
+          3501.2319999999995,
+          "Start With My Heart"
+        ]
+      ],
+      "n_hymns": 17,
+      "seconds": 3731.3,
+      "songs": true,
+      "track_ids": [
+        "2026-12-16",
+        "2026-11-25-r1",
+        "2026-12-13",
+        "2026-12-12",
+        "2026-12-01",
+        "2026-11-26",
+        "2026-12-10",
+        "2026-11-13",
+        "2026-12-05",
+        "2026-12-07",
+        "2026-12-02",
+        "2026-12-04",
+        "2026-11-11-r1",
+        "2026-12-08",
+        "2026-12-06",
+        "2026-12-09",
+        "2026-12-15"
+      ]
     }
   ],
   "eps": [
@@ -11699,7 +12082,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 3420
+    "2026-12": 3649
   },
   "counters": {
     "weekly": 1,
