@@ -10394,7 +10394,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-18",
-      "status": "pending",
+      "status": "approved",
       "title": "Praise Over Panic",
       "song": {
         "title": "Praise Over Panic",
@@ -10656,7 +10656,10 @@
       "tag": "track-2026-12-18",
       "slack_ts": "1797611792.366249",
       "attempt": 0,
-      "created_at": "2026-12-18T16:36:33.345235Z"
+      "created_at": "2026-12-18T16:36:33.345235Z",
+      "youtube_id": "yftxWDSWrqk",
+      "short_id": "NM09JqWn0Zo",
+      "approved_at": "2026-12-18T21:54:14.582404Z"
     }
   ],
   "mixes": [
