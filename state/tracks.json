@@ -10388,6 +10388,275 @@
       "slack_ts": "1797526983.969549",
       "attempt": 0,
       "created_at": "2026-12-17T17:03:06.438065Z"
+    },
+    {
+      "id": "2026-12-18",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-18",
+      "status": "pending",
+      "title": "Praise Over Panic",
+      "song": {
+        "title": "Praise Over Panic",
+        "scripture": "2 Chronicles 20:15-22",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "soft piano, distant swelling pads"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I woke up swinging at a war I couldn't see",
+              "Every fear inside my head was talking just like me",
+              "Counting every shadow lined up on the hill",
+              "Trying to win by morning on a tired heart and will"
+            ],
+            "feel": "warm, conversational, piano and voice"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You said this fight was never mine",
+              "Lay it down and hold the line",
+              "Just stand still and watch Me move tonight"
+            ],
+            "feel": "light kick, building tension"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So I'll sing before the sunrise",
+              "Raise my voice before the war",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ],
+            "feel": "full band, raspy and wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I've tried on my own armor, never fit me right",
+              "Built my walls out of worry, called it being wise",
+              "But the cold wind kept on blowing through every plan I laid",
+              "So I'll send my worship out in front and let it lead the way"
+            ],
+            "feel": "steady drums, electric guitar swells"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You said this fight was never mine",
+              "Lay it down and hold the line",
+              "Just stand still and watch Me move tonight"
+            ],
+            "feel": "rising, toms building underneath"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "So I'll sing before the sunrise",
+              "Raise my voice before the war",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ],
+            "feel": "bigger, layered harmonies join"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "I don't have to win this",
+              "I just have to stand",
+              "The fight was never in my fist",
+              "It's always in Your hand",
+              "When I don't know what to do",
+              "My eyes are on You",
+              "When I don't know what to do",
+              "My eyes are on You"
+            ],
+            "feel": "drop to quiet, then massive build"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "So I'll sing into the midnight",
+              "Shout it louder than before",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ],
+            "feel": "key lift, full gritty anthem"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Sword down, hands up",
+              "The battle is the Lord's"
+            ],
+            "feel": "strip back, piano and breath"
+          }
+        ],
+        "art_scene": "A lone figure stands on a frozen winter hillside before dawn with his arms raised, a dark storm front rolling over the ridge and the first thin gold light breaking through behind it.",
+        "description": "For too long I fought every battle like it all depended on me, and I worried my way through some long nights. In 2 Chronicles 20, God told His people the battle wasn't theirs, so they sent the singers out ahead of the army, and that's the picture behind this song. Whatever you're facing tonight, put the sword down, lift your hands, and let your praise go first.",
+        "tags": [
+          "christian worship anthem",
+          "the battle belongs to the lord",
+          "praise over fear",
+          "2 chronicles 20",
+          "trusting god in hard times",
+          "faith over fear song",
+          "surrender worship song",
+          "christian country worship"
+        ],
+        "style": "modern_worship",
+        "style_label": "modern worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 70,
+        "theme": "the battle belongs to the Lord",
+        "kind": "Worship Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.646,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.65,
+            "end": 23.235,
+            "name": "Verse 1",
+            "lines": [
+              "I woke up swinging at a war I couldn't see",
+              "Every fear inside my head was talking just like me",
+              "Counting every shadow lined up on the hill",
+              "Trying to win by morning on a tired heart and will"
+            ]
+          },
+          {
+            "start": 23.23,
+            "end": 37.169,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You said this fight was never mine",
+              "Lay it down and hold the line",
+              "Just stand still and watch Me move tonight"
+            ]
+          },
+          {
+            "start": 37.17,
+            "end": 74.34100000000001,
+            "name": "Chorus",
+            "lines": [
+              "So I'll sing before the sunrise",
+              "Raise my voice before the war",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ]
+          },
+          {
+            "start": 74.34,
+            "end": 92.92500000000001,
+            "name": "Verse 2",
+            "lines": [
+              "I've tried on my own armor, never fit me right",
+              "Built my walls out of worry, called it being wise",
+              "But the cold wind kept on blowing through every plan I laid",
+              "So I'll send my worship out in front and let it lead the way"
+            ]
+          },
+          {
+            "start": 92.93,
+            "end": 106.869,
+            "name": "Pre-Chorus",
+            "lines": [
+              "But You said this fight was never mine",
+              "Lay it down and hold the line",
+              "Just stand still and watch Me move tonight"
+            ]
+          },
+          {
+            "start": 106.87,
+            "end": 144.041,
+            "name": "Chorus",
+            "lines": [
+              "So I'll sing before the sunrise",
+              "Raise my voice before the war",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ]
+          },
+          {
+            "start": 144.04,
+            "end": 181.21099999999998,
+            "name": "Bridge",
+            "lines": [
+              "I don't have to win this",
+              "I just have to stand",
+              "The fight was never in my fist",
+              "It's always in Your hand",
+              "When I don't know what to do",
+              "My eyes are on You",
+              "When I don't know what to do",
+              "My eyes are on You"
+            ]
+          },
+          {
+            "start": 181.21,
+            "end": 218.381,
+            "name": "Final Chorus",
+            "lines": [
+              "So I'll sing into the midnight",
+              "Shout it louder than before",
+              "I choose praise over panic",
+              "'Cause the battle is the Lord's",
+              "Let the storm come loud and rolling",
+              "Let the night bang on the door",
+              "I choose praise over panic",
+              "You have never lost a war"
+            ]
+          },
+          {
+            "start": 218.38,
+            "end": 229.99599999999998,
+            "name": "Outro",
+            "lines": [
+              "Sword down, hands up",
+              "The battle is the Lord's"
+            ]
+          }
+        ]
+      },
+      "song_style": "modern_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "the battle belongs to the Lord",
+      "seconds": 229.9,
+      "vocal": true,
+      "tag": "track-2026-12-18",
+      "slack_ts": "1797611792.366249",
+      "attempt": 0,
+      "created_at": "2026-12-18T16:36:33.345235Z"
     }
   ],
   "mixes": [
@@ -12084,7 +12353,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 3649
+    "2026-12": 3878
   },
   "counters": {
     "weekly": 1,
