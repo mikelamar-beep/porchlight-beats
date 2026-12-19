@@ -10660,6 +10660,267 @@
       "youtube_id": "yftxWDSWrqk",
       "short_id": "NM09JqWn0Zo",
       "approved_at": "2026-12-18T21:54:14.582404Z"
+    },
+    {
+      "id": "2026-12-19",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-19",
+      "status": "pending",
+      "title": "Faith Gets the Door",
+      "song": {
+        "title": "Faith Gets the Door",
+        "scripture": "2 Timothy 1:7",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "warm acoustic, soft winter wind"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "December wind against the window glass",
+              "Old boards settling, creaking like the past",
+              "Same time every winter, somewhere after midnight",
+              "Something comes knocking when I turn out the light",
+              "It sounds like every failure I tried to outrun",
+              "Says you'll never change, look at what you've done"
+            ],
+            "feel": "conversational, close, gentle guitar"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "For years I let it in and pulled it up a chair",
+              "Let it talk all night like You weren't even there"
+            ],
+            "feel": "drums enter, building slow"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "But when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I ain't scared like before",
+              "When fear comes knocking, faith gets the door"
+            ],
+            "feel": "full band, raspy and soaring"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I remember nights I couldn't sleep at all",
+              "Counting every crack running up the wall",
+              "Waiting for the floor to fall right out from me",
+              "Never thought to whisper Your name on my knees",
+              "Then grace walked in like a sunrise on the snow",
+              "Said you don't have to answer it alone"
+            ],
+            "feel": "pull back, steady groove"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "For years I let it in and pulled it up a chair",
+              "Let it talk all night like You weren't even there"
+            ],
+            "feel": "drums enter, building slow"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "But when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I ain't scared like before",
+              "When fear comes knocking, faith gets the door"
+            ],
+            "feel": "full band, raspy and soaring"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You never gave me a spirit of fear",
+              "You gave me power, You gave me love, You're here",
+              "A sound mind where the panic used to roar",
+              "Perfect love is standing guard at my front door",
+              "So let it knock, let it knock",
+              "I've got a God who never stops",
+              "Let it knock, let it knock",
+              "I'm not afraid anymore"
+            ],
+            "feel": "stomp build, gang vocals, huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Yeah, when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I've been rescued and restored",
+              "When fear comes knocking, faith gets the door"
+            ],
+            "feel": "key lift, gritty, all-in"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Let it knock all night, I'm not afraid",
+              "Faith gets the door"
+            ],
+            "feel": "acoustic only, wind fades"
+          }
+        ],
+        "art_scene": "A weathered wooden front door of a small country house on a snowy winter night, warm golden light spilling through the crack beneath it while cold blue wind swirls snow across the empty porch.",
+        "description": "For a long time, fear had a key to my house. It showed up every night and reminded me of every wrong road I'd walked, and I let it stay. Then Jesus showed me 2 Timothy 1:7: He didn't give me a spirit of fear. He gave me power, love, and a sound mind. Fear still knocks sometimes, but I'm not the one who answers anymore.",
+        "tags": [
+          "faith over fear",
+          "christian country song",
+          "overcoming fear song",
+          "2 timothy 1:7 song",
+          "redemption song",
+          "country pop worship",
+          "testimony song",
+          "not disqualified"
+        ],
+        "style": "country_story",
+        "style_label": "country-pop story song",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 93,
+        "theme": "faith over fear",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 5.855,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 5.86,
+            "end": 36.081,
+            "name": "Verse 1",
+            "lines": [
+              "December wind against the window glass",
+              "Old boards settling, creaking like the past",
+              "Same time every winter, somewhere after midnight",
+              "Something comes knocking when I turn out the light",
+              "It sounds like every failure I tried to outrun",
+              "Says you'll never change, look at what you've done"
+            ]
+          },
+          {
+            "start": 36.08,
+            "end": 46.153,
+            "name": "Pre-Chorus",
+            "lines": [
+              "For years I let it in and pulled it up a chair",
+              "Let it talk all night like You weren't even there"
+            ]
+          },
+          {
+            "start": 46.15,
+            "end": 76.371,
+            "name": "Chorus",
+            "lines": [
+              "But when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I ain't scared like before",
+              "When fear comes knocking, faith gets the door"
+            ]
+          },
+          {
+            "start": 76.37,
+            "end": 106.59100000000001,
+            "name": "Verse 2",
+            "lines": [
+              "I remember nights I couldn't sleep at all",
+              "Counting every crack running up the wall",
+              "Waiting for the floor to fall right out from me",
+              "Never thought to whisper Your name on my knees",
+              "Then grace walked in like a sunrise on the snow",
+              "Said you don't have to answer it alone"
+            ]
+          },
+          {
+            "start": 106.59,
+            "end": 116.66300000000001,
+            "name": "Pre-Chorus",
+            "lines": [
+              "For years I let it in and pulled it up a chair",
+              "Let it talk all night like You weren't even there"
+            ]
+          },
+          {
+            "start": 116.67,
+            "end": 146.891,
+            "name": "Chorus",
+            "lines": [
+              "But when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I ain't scared like before",
+              "When fear comes knocking, faith gets the door"
+            ]
+          },
+          {
+            "start": 146.89,
+            "end": 187.185,
+            "name": "Bridge",
+            "lines": [
+              "You never gave me a spirit of fear",
+              "You gave me power, You gave me love, You're here",
+              "A sound mind where the panic used to roar",
+              "Perfect love is standing guard at my front door",
+              "So let it knock, let it knock",
+              "I've got a God who never stops",
+              "Let it knock, let it knock",
+              "I'm not afraid anymore"
+            ]
+          },
+          {
+            "start": 187.19,
+            "end": 217.411,
+            "name": "Final Chorus",
+            "lines": [
+              "Yeah, when fear comes knocking, faith gets the door",
+              "I don't live in that dark place anymore",
+              "It can rattle the windows, it can shake every board",
+              "But this heart's got a new name, it belongs to the Lord",
+              "So knock all you want, I've been rescued and restored",
+              "When fear comes knocking, faith gets the door"
+            ]
+          },
+          {
+            "start": 217.41,
+            "end": 230.002,
+            "name": "Outro",
+            "lines": [
+              "Let it knock all night, I'm not afraid",
+              "Faith gets the door"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_story",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "faith over fear",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-19",
+      "slack_ts": "1797694907.745759",
+      "attempt": 0,
+      "created_at": "2026-12-19T15:41:48.829995Z"
     }
   ],
   "mixes": [
@@ -12356,7 +12617,7 @@
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 3878
+    "2026-12": 4107
   },
   "counters": {
     "weekly": 1,
