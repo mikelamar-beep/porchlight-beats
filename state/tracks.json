@@ -9538,7 +9538,8 @@
       "created_at": "2026-12-14T02:19:46.629193Z",
       "youtube_id": "KS8TpJ2u6_I",
       "short_id": "2b3iL1J93qw",
-      "approved_at": "2026-12-15T10:38:50.884537Z"
+      "approved_at": "2026-12-15T10:38:50.884537Z",
+      "ep_id": "hymn-ep-4"
     },
     {
       "id": "2026-12-15",
@@ -9814,7 +9815,8 @@
       "created_at": "2026-12-16T04:56:43.684811Z",
       "youtube_id": "FiP3gpaVIyM",
       "short_id": "s2Dy_dfYuME",
-      "approved_at": "2026-12-16T11:40:51.307995Z"
+      "approved_at": "2026-12-16T11:40:51.307995Z",
+      "ep_id": "hymn-ep-4"
     },
     {
       "id": "2026-12-16",
@@ -10106,7 +10108,8 @@
       "created_at": "2026-12-16T20:09:07.034758Z",
       "youtube_id": "xhV_v53BnlQ",
       "short_id": "p3YYQvZGlCg",
-      "approved_at": "2026-12-16T21:36:02.486257Z"
+      "approved_at": "2026-12-16T21:36:02.486257Z",
+      "ep_id": "hymn-ep-4"
     },
     {
       "id": "2026-12-17",
@@ -10659,7 +10662,8 @@
       "created_at": "2026-12-18T16:36:33.345235Z",
       "youtube_id": "yftxWDSWrqk",
       "short_id": "NM09JqWn0Zo",
-      "approved_at": "2026-12-18T21:54:14.582404Z"
+      "approved_at": "2026-12-18T21:54:14.582404Z",
+      "ep_id": "hymn-ep-4"
     },
     {
       "id": "2026-12-19",
@@ -10923,7 +10927,293 @@
       "created_at": "2026-12-19T15:41:48.829995Z",
       "youtube_id": "oadtnTsv7JY",
       "short_id": "MEuy-FVmwTs",
-      "approved_at": "2026-12-19T17:31:23.650721Z"
+      "approved_at": "2026-12-19T17:31:23.650721Z",
+      "ep_id": "hymn-ep-4"
+    },
+    {
+      "id": "2026-12-20",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-20",
+      "status": "pending",
+      "title": "Chosen Anyway",
+      "song": {
+        "title": "Chosen Anyway",
+        "scripture": "Ephesians 1:4",
+        "sections": [
+          {
+            "name": "Intro",
+            "lines": [],
+            "feel": "Lonely dobro, soft acoustic strum"
+          },
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I've got a past that still knows where I live",
+              "Some nights it knocks on the door",
+              "It reads me the list of my worst mistakes",
+              "Like I haven't heard it before",
+              "But there's a cold wind moving down these back roads",
+              "And a voice cutting clean through the dark",
+              "Saying I saw every mile that you ran",
+              "And I never let go of your heart"
+            ],
+            "feel": "Conversational, close, warm vocal"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You didn't wait till I got it right",
+              "You didn't need me to be strong",
+              "You walked straight into the middle of my mess",
+              "And called me back where I belong"
+            ],
+            "feel": "Drums enter, building slowly"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "You knew it all and chose me anyway"
+            ],
+            "feel": "Full band, raspy, wide open"
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "I used to think that grace had a limit",
+              "And I'd used up all of mine",
+              "Thought I burned every bridge back to heaven",
+              "Stood alone on the wrong side of the line",
+              "But You wrote my name before the mountains",
+              "Before the first star lit the sky",
+              "You don't take back what You've given",
+              "And You don't change Your mind"
+            ],
+            "feel": "Pull back, steady kick drum"
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "You didn't wait till I got it right",
+              "You didn't need me to be strong",
+              "You walked straight into the middle of my mess",
+              "And called me back where I belong"
+            ],
+            "feel": "Building, guitars swell"
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "You knew it all and chose me anyway"
+            ],
+            "feel": "Bigger, harmonies join"
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Let the accuser talk all night",
+              "Let the old voices rattle the door",
+              "I'm not disqualified",
+              "I'm not on the outside anymore",
+              "You chose me, You chose me",
+              "Before the world began",
+              "You chose me, You chose me",
+              "And I'm held in nail-scarred hands"
+            ],
+            "feel": "Starts quiet, builds huge"
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "Oh, You knew it all",
+              "And You chose me anyway"
+            ],
+            "feel": "Key lift, full raspy anthem"
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Not disqualified",
+              "Still chosen, chosen anyway"
+            ],
+            "feel": "Dobro returns, fade to quiet"
+          }
+        ],
+        "art_scene": "A lone pickup truck idles at a frosty crossroads on an empty back road at dawn, with warm gold light breaking through winter clouds over bare trees.",
+        "description": "For a long time I thought my past had the last word on me, that I'd used up whatever grace I had coming. Ephesians 1:4 says God chose us before the world even began, which means He saw every wrong turn ahead of time and chose me anyway. This song is for anybody who's been told they're too far gone. You're not disqualified.",
+        "tags": [
+          "christian country worship",
+          "redemption song",
+          "grace song",
+          "not disqualified",
+          "chosen by god",
+          "testimony song",
+          "country worship anthem",
+          "song about forgiveness"
+        ],
+        "style": "country_worship",
+        "style_label": "country worship anthem",
+        "voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+        "bpm": 82,
+        "theme": "being still chosen in spite of the past",
+        "kind": "Christian Country Song",
+        "persona": "still_chosen",
+        "art_style": "cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, light breaking through darkness, rugged Southern rural setting (back roads, an old truck, a small country church, a porch at night, fields at first light), hopeful and masculine, no faces, no text",
+        "chunks": [
+          {
+            "start": 0.0,
+            "end": 4.098,
+            "name": "Intro",
+            "lines": []
+          },
+          {
+            "start": 4.1,
+            "end": 36.086,
+            "name": "Verse 1",
+            "lines": [
+              "I've got a past that still knows where I live",
+              "Some nights it knocks on the door",
+              "It reads me the list of my worst mistakes",
+              "Like I haven't heard it before",
+              "But there's a cold wind moving down these back roads",
+              "And a voice cutting clean through the dark",
+              "Saying I saw every mile that you ran",
+              "And I never let go of your heart"
+            ]
+          },
+          {
+            "start": 36.08,
+            "end": 52.073,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You didn't wait till I got it right",
+              "You didn't need me to be strong",
+              "You walked straight into the middle of my mess",
+              "And called me back where I belong"
+            ]
+          },
+          {
+            "start": 52.08,
+            "end": 80.067,
+            "name": "Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "You knew it all and chose me anyway"
+            ]
+          },
+          {
+            "start": 80.07,
+            "end": 112.056,
+            "name": "Verse 2",
+            "lines": [
+              "I used to think that grace had a limit",
+              "And I'd used up all of mine",
+              "Thought I burned every bridge back to heaven",
+              "Stood alone on the wrong side of the line",
+              "But You wrote my name before the mountains",
+              "Before the first star lit the sky",
+              "You don't take back what You've given",
+              "And You don't change Your mind"
+            ]
+          },
+          {
+            "start": 112.05,
+            "end": 128.043,
+            "name": "Pre-Chorus",
+            "lines": [
+              "You didn't wait till I got it right",
+              "You didn't need me to be strong",
+              "You walked straight into the middle of my mess",
+              "And called me back where I belong"
+            ]
+          },
+          {
+            "start": 128.04,
+            "end": 156.027,
+            "name": "Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "You knew it all and chose me anyway"
+            ]
+          },
+          {
+            "start": 156.03,
+            "end": 188.016,
+            "name": "Bridge",
+            "lines": [
+              "Let the accuser talk all night",
+              "Let the old voices rattle the door",
+              "I'm not disqualified",
+              "I'm not on the outside anymore",
+              "You chose me, You chose me",
+              "Before the world began",
+              "You chose me, You chose me",
+              "And I'm held in nail-scarred hands"
+            ]
+          },
+          {
+            "start": 188.02,
+            "end": 220.006,
+            "name": "Final Chorus",
+            "lines": [
+              "You knew it all and chose me anyway",
+              "Every scar, every wrong turn, every stain",
+              "Before I ever spoke Your name",
+              "You had already made a way",
+              "I'm not who I used to be",
+              "And the old me doesn't get the final say",
+              "Oh, You knew it all",
+              "And You chose me anyway"
+            ]
+          },
+          {
+            "start": 220.0,
+            "end": 229.995,
+            "name": "Outro",
+            "lines": [
+              "Not disqualified",
+              "Still chosen, chosen anyway"
+            ]
+          }
+        ]
+      },
+      "song_style": "country_worship",
+      "song_voice": "male lead vocal, warm country-pop tenor with a gritty, raspy edge, soulful Southern delivery, conversational and heartfelt in the verses, opening up into a powerful raspy chorus",
+      "song_theme": "being still chosen in spite of the past",
+      "seconds": 230.1,
+      "vocal": true,
+      "tag": "track-2026-12-20",
+      "slack_ts": "1797782231.893409",
+      "attempt": 0,
+      "created_at": "2026-12-20T15:57:14.367444Z"
     }
   ],
   "mixes": [
@@ -12558,6 +12848,108 @@
       ],
       "youtube_id": "dCE8D7pClyY",
       "approved_at": "2026-12-17T18:20:06.921433Z"
+    },
+    {
+      "id": "comp-2026-12-20-sunday",
+      "kind": "mix",
+      "comp": "sunday",
+      "week": "comp-2026-12-20-sunday",
+      "status": "pending",
+      "title": "Sunday Worship Songs 🙏 1 Hour of New Christian Worship Music",
+      "tag": "comp-2026-12-20-sunday",
+      "slack_ts": "1797782437.320199",
+      "chapters": [
+        [
+          0.0,
+          "Faith Gets the Door"
+        ],
+        [
+          225.112,
+          "Before the House Wakes"
+        ],
+        [
+          450.224,
+          "Headlights Far Enough"
+        ],
+        [
+          675.336,
+          "He's Making Room"
+        ],
+        [
+          820.288,
+          "Even in the Whiteout"
+        ],
+        [
+          1045.448,
+          "Porch Light On"
+        ],
+        [
+          1270.392,
+          "Still a Long Way Off"
+        ],
+        [
+          1495.432,
+          "Forward Over Familiar"
+        ],
+        [
+          1720.424,
+          "Enough for Today"
+        ],
+        [
+          1945.608,
+          "Lower Ground"
+        ],
+        [
+          2170.672,
+          "Stayed on You"
+        ],
+        [
+          2395.616,
+          "Whisper Over Thunder"
+        ],
+        [
+          2620.68,
+          "The Cross Changed Everything"
+        ],
+        [
+          2845.72,
+          "Known and Chosen"
+        ],
+        [
+          3070.6639999999998,
+          "Knees Over Crown"
+        ],
+        [
+          3295.7039999999997,
+          "Outlasted Me"
+        ],
+        [
+          3520.7679999999996,
+          "Slow Down, Soul"
+        ]
+      ],
+      "n_hymns": 17,
+      "seconds": 3750.8,
+      "songs": true,
+      "track_ids": [
+        "2026-12-19",
+        "2026-11-12-p1",
+        "2026-12-02",
+        "2026-11-11-r1",
+        "2026-12-09",
+        "2026-12-04",
+        "2026-11-26",
+        "2026-12-08",
+        "2026-12-13",
+        "2026-12-16",
+        "2026-11-13",
+        "2026-12-06",
+        "2026-12-05",
+        "2026-12-03",
+        "2026-12-01",
+        "2026-12-11",
+        "2026-12-07"
+      ]
     }
   ],
   "eps": [
@@ -12616,14 +13008,28 @@
       ],
       "slack_ts": "1797215189.289609",
       "created": "2026-12-13"
+    },
+    {
+      "id": "hymn-ep-4",
+      "n": 4,
+      "name": "Still Chosen, Vol. 4",
+      "track_ids": [
+        "2026-12-13",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "slack_ts": "1797782551.766279",
+      "created": "2026-12-20"
     }
   ],
   "ledger": {
     "2026-11": 7489,
-    "2026-12": 4107
+    "2026-12": 4336
   },
   "counters": {
     "weekly": 1,
-    "hymn_ep": 3
+    "hymn_ep": 4
   }
 }
