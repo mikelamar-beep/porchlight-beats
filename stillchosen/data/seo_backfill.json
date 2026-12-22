@@ -1,0 +1,337 @@
+{
+ "songs": {
+  "Kingdom Over Comfort": {
+   "search_title": "Christian Rap About Living for Something Bigger",
+   "about": "living for something bigger than yourself",
+   "short_hook": "What are you living for? Kingdom over comfort",
+   "thumb_text": "WORTH IT ALL",
+   "question": "What has following Jesus been worth to you?"
+  },
+  "Chosen Anyway": {
+   "search_title": "Christian Country Song for Anyone Who Feels Too Far Gone",
+   "about": "being chosen by God in spite of your past",
+   "short_hook": "He knew it all and chose me anyway",
+   "thumb_text": "HE CHOSE ME ANYWAY",
+   "question": "Who needs to hear today that they're not too far gone?"
+  },
+  "Faith Gets the Door": {
+   "search_title": "Christian Country Song for When Fear Comes Knocking",
+   "about": "choosing faith over fear",
+   "short_hook": "When fear comes knocking, faith gets the door",
+   "thumb_text": "WHEN FEAR KNOCKS",
+   "question": "What fear are you handing over to God today?"
+  },
+  "Praise Over Panic": {
+   "search_title": "Worship Song for When You're Fighting a Battle",
+   "about": "praising God in the middle of the battle",
+   "short_hook": "Sing before the battle: praise over panic",
+   "thumb_text": "PRAISE FIRST",
+   "question": "What battle are you praising God through right now?"
+  },
+  "Lower Ground": {
+   "search_title": "Christian Country Song About Laying Down Your Pride",
+   "about": "humility and laying down your pride",
+   "short_hook": "I've been right and I've been lonely",
+   "thumb_text": "LAY IT DOWN",
+   "question": "What did God teach you when you finally let go of pride?"
+  },
+  "Start With My Heart": {
+   "search_title": "Christian Country Song About Being Made New",
+   "about": "God giving you a new heart",
+   "short_hook": "Don't just fix what people see, Lord",
+   "thumb_text": "MAKE ME NEW",
+   "question": "What is God rebuilding in you right now?"
+  },
+  "Enough for Today": {
+   "search_title": "Worship Song for When You're Worn Out",
+   "about": "God's grace for hard seasons",
+   "short_hook": "Worn out? There's grace enough for today",
+   "thumb_text": "GRACE FOR TODAY",
+   "question": "What do you need God's grace for today?"
+  },
+  "Outlasted Me": {
+   "search_title": "Christian Country Song About God's Love That Never Quits",
+   "about": "God's love that never gives up on you",
+   "short_hook": "I ran, but His love outlasted me",
+   "thumb_text": "HE NEVER QUIT ON ME",
+   "question": "When did you realize God never gave up on you?"
+  },
+  "Fresh Snow Mercy": {
+   "search_title": "Christian Country Song About New Mercies Every Morning",
+   "about": "God's mercies that are new every morning",
+   "short_hook": "Yesterday's buried: fresh snow mercy",
+   "thumb_text": "NEW EVERY MORNING",
+   "question": "What are you leaving in yesterday?"
+  },
+  "Even in the Whiteout": {
+   "search_title": "Worship Song for When You Can't See the Way",
+   "about": "trusting God when you can't see the way",
+   "short_hook": "Can't see the road? He's still leading",
+   "thumb_text": "WHEN YOU CAN'T SEE",
+   "question": "Where are you trusting God without seeing the whole road?"
+  },
+  "Forward Over Familiar": {
+   "search_title": "Christian Rap About Leaving the Old Life Behind",
+   "about": "leaving the old life behind",
+   "short_hook": "I'm not walking back in: forward over familiar",
+   "thumb_text": "NO GOING BACK",
+   "question": "What did you leave behind to follow Jesus?"
+  },
+  "Slow Down, Soul": {
+   "search_title": "Christian Country Song for an Anxious Heart (Psalm 46:10)",
+   "about": "finding rest and being still before God",
+   "short_hook": "Anxious heart? Slow down, soul, He's still God",
+   "thumb_text": "HE'S STILL GOD",
+   "question": "What is God asking you to stop carrying?"
+  },
+  "Whisper Over Thunder": {
+   "search_title": "Christian Country Song About Hearing God's Voice",
+   "about": "hearing God's voice in the quiet",
+   "short_hook": "God wasn't in the thunder. He was in the whisper",
+   "thumb_text": "HE CAME IN A WHISPER",
+   "question": "Where do you hear God best?"
+  },
+  "The Cross Changed Everything": {
+   "search_title": "Worship Song About Freedom in Jesus",
+   "about": "freedom in Christ and what Jesus did on the cross",
+   "short_hook": "What I could never carry, He nailed to a tree",
+   "thumb_text": "IT CHANGED EVERYTHING",
+   "question": "How did the cross change everything for you?"
+  },
+  "Porch Light On": {
+   "search_title": "Christian Rap About the Prodigal Son Coming Home",
+   "about": "the prodigal son coming home",
+   "short_hook": "Been gone a long time? The light's still on",
+   "thumb_text": "COME HOME",
+   "question": "Who are you praying comes home?"
+  },
+  "Headlights Far Enough": {
+   "search_title": "Christian Country Song About Faith Over Fear",
+   "about": "trusting God one step at a time",
+   "short_hook": "You don't need the whole road, just the next step",
+   "thumb_text": "FAITH OVER FEAR",
+   "question": "What's the next step God is asking you to take?"
+  },
+  "Knees Over Crown": {
+   "search_title": "Worship Song About Surrender and Humility",
+   "about": "surrender and humility before God",
+   "short_hook": "Every throne I built, I'm tearing down",
+   "thumb_text": "LAY DOWN THE CROWN",
+   "question": "What are you surrendering to God today?"
+  },
+  "Still a Long Way Off": {
+   "search_title": "Christian Country Song About the Prodigal Son (Luke 15)",
+   "about": "the prodigal son and a Father who runs to meet you",
+   "short_hook": "He came running when I was still a long way off",
+   "thumb_text": "HE CAME RUNNING",
+   "question": "When did God meet you while you were still a long way off?"
+  },
+  "Strong Where I Break": {
+   "search_title": "Worship Song for When You Feel Weak",
+   "about": "God's strength in our weakness",
+   "short_hook": "You don't have to hide where you're broken",
+   "thumb_text": "STRONG WHEN I'M WEAK",
+   "question": "Where has God been strong when you were weak?"
+  },
+  "Stayed on You": {
+   "search_title": "Christian Country Song About Perfect Peace (Isaiah 26:3)",
+   "about": "finding perfect peace in God",
+   "short_hook": "I choose stillness over striving",
+   "thumb_text": "PEACE OVER PRESSURE",
+   "question": "Where do you need God's peace this week?"
+  },
+  "Before the House Wakes": {
+   "search_title": "Christian Country Song About Quiet Time With God",
+   "about": "quiet time with God in the early morning",
+   "short_hook": "Before the noise starts, meet Him in the quiet",
+   "thumb_text": "MEET HIM IN THE QUIET",
+   "question": "When do you spend quiet time with God?"
+  }
+ },
+ "videos": {
+  "WkyQZxHOa2U": {
+   "title": "Peace Over Pressure | Christian Rap for When Life Feels Heavy",
+   "tags": [
+    "peace over pressure",
+    "christian rap",
+    "christian hip hop",
+    "christian rap songs",
+    "songs about peace",
+    "faith over fear",
+    "christian music",
+    "new christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "Peace Over Pressure is a reminder that",
+     "\"Peace Over Pressure\" is an original Christian rap song about choosing God's peace.\n🎧 For fans of NF, Lecrae and TobyMac. Original music by Still Chosen, not affiliated with these artists.\n\nPeace Over Pressure is a reminder that"
+    ],
+    [
+     "#christianrap #nfstyle",
+     "#christianrap"
+    ]
+   ]
+  },
+  "r-gNPZbOxbg": {
+   "tags": [
+    "teach my heart to trust",
+    "worship song about trusting god",
+    "songs about trusting god",
+    "surrender worship song",
+    "trust in jesus song",
+    "faith over fear",
+    "worship songs",
+    "worship songs with lyrics",
+    "new worship songs",
+    "praise and worship",
+    "christian music",
+    "christian songs",
+    "new christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "Perfect for personal devotion, worship sessions, or church playlists.",
+     "Perfect for personal devotion, worship sessions, or church playlists.\n🎧 For fans of Elevation Worship, Maverick City Music and Brandon Lake. Original music by Still Chosen, not affiliated with these artists."
+    ],
+    [
+     "🎵 Listen on Spotify / Apple Music / Other Platforms: [Link]\n\n",
+     ""
+    ],
+    [
+     "(Insert full lyrics here, formatted with line breaks for readability)",
+     "[Verse 1]\nI’ve been holding the weight of tomorrow\nTrying to see what I can’t control\nEvery step feels unsure in the shadow\nBut You’re there, even when I don’t know\n\n[Verse 2]\nI believe, but my faith feels fragile\nI confess that I still want the throne\nI hear You whisper, child, just follow\nBut letting go feels unknown\n\n[Pre-Chorus]\nI don’t need all the answers\nI don’t need every sign\nJust teach my heart surrender\nTeach my heart to trust this time\n\n[Chorus]\nSo I will trust You, Jesus\nEven when I can’t see\nI’ll lay down all my plans now\nYou’re who I need\nI’m done with all the fighting\nI give You all of me\nTeach my heart to trust You\nJesus, I believe\n\n[Verse 3]\nI’ve been standing at the edge of faith\nHalf step forward, half step back\nBut You’re calling me into deeper waters\nWhere fear can’t hold me back\n\n[Pre-Chorus]\nI don’t need control anymore\nI don’t need my own way\nIf You’re leading, I will follow\nI choose faith over fear today\n\n[Bridge]\nIf You say walk, I’ll walk\nIf You say wait, I’ll wait\nYou are faithful through it all\nYou’ve never failed me yet\nIf You call, I’ll answer\nIf You speak, I’ll obey\nMy life is in Your hands now\nI trust You with my faith\n\n[Final Chorus]\nI will trust You, Jesus\nEvery breath I breathe\nMy future’s in Your promise\nYou’re all I need\nNo fear can stand against me\nYour love is covering me\nTeach my heart to trust You\nJesus, I believe\n\n[Outro]\nTeach my heart to trust You\nI’m still learning how to be free\n\n💬 What are you trusting God with today? Tell me in the comments."
+    ],
+    [
+     "🔔 Subscribe for more uplifting worship songs: [Your Channel Link]",
+     "🔔 Subscribe for more uplifting worship songs: https://www.youtube.com/@StillChosenMedia"
+    ]
+   ]
+  },
+  "D8SLHWrAmzE": {
+   "title": "All This Time | Christian Country Love Song About God's Timing",
+   "tags": [
+    "all this time",
+    "christian love song",
+    "christian country love song",
+    "christian wedding song",
+    "songs about gods timing",
+    "christian country songs",
+    "christian country music",
+    "christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "“All This Time” — an official Still Chosen release.",
+     "“All This Time” is an original Christian country love song about God's perfect timing.\n🎧 For fans of Anne Wilson, Zach Williams and Brandon Lake. Original music by Still Chosen, not affiliated with these artists.\n"
+    ]
+   ]
+  },
+  "9m604SBN7dc": {
+   "title": "Back to Life Again | Worship Song About Finding God Again",
+   "tags": [
+    "back to life again",
+    "worship song about grace",
+    "redemption song",
+    "songs about finding god",
+    "songs about gods mercy",
+    "worship songs",
+    "worship songs with lyrics",
+    "new worship songs",
+    "praise and worship",
+    "christian music",
+    "christian songs",
+    "new christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "Back to Life Again (OFFICIAL Worship Cover)",
+     "Back to Life Again | Original worship song about finding God again\n🎧 For fans of Elevation Worship, Maverick City Music and Brandon Lake. Original music by Still Chosen, not affiliated with these artists.\n"
+    ],
+    [
+     "more worship covers and originals every week",
+     "more original worship songs"
+    ]
+   ]
+  },
+  "Nh5t_s9xDww": {
+   "title": "In Your Arms Again | Worship Song About Redemption",
+   "tags": [
+    "in your arms again",
+    "redemption song",
+    "worship song about redemption",
+    "identity in christ song",
+    "songs about gods love",
+    "worship songs",
+    "worship songs with lyrics",
+    "new worship songs",
+    "praise and worship",
+    "christian music",
+    "christian songs",
+    "new christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "In Your Arms Again (OFFICIAL Worship Cover)",
+     "In Your Arms Again | Original worship song about redemption\n🎧 For fans of Elevation Worship, Maverick City Music and Brandon Lake. Original music by Still Chosen, not affiliated with these artists.\n"
+    ],
+    [
+     "more worship covers, originals, and Christian remixes.",
+     "more original worship songs."
+    ]
+   ]
+  },
+  "Jb-dVUZIsXQ": {
+   "title": "Bottle to Bible | Christian Rap Testimony of Redemption",
+   "tags": [
+    "bottle to bible",
+    "christian rap",
+    "testimony rap",
+    "christian hip hop",
+    "christian rap songs",
+    "redemption song",
+    "christian testimony song",
+    "christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "“Bottle to Bible” is a real testimony of redemption.",
+     "“Bottle to Bible” is an original Christian rap song and a real testimony of redemption.\n🎧 For fans of NF, Lecrae and TobyMac. Original music by Still Chosen, not affiliated with these artists.\n"
+    ]
+   ]
+  },
+  "yqDScoxCBUk": {
+   "title": "Still Chosen | Worship Song for Anyone Who Feels Unworthy",
+   "tags": [
+    "still chosen song",
+    "chosen by god song",
+    "worship song about grace",
+    "songs about gods love",
+    "identity in christ song",
+    "worship songs",
+    "worship songs with lyrics",
+    "new worship songs",
+    "praise and worship",
+    "christian music",
+    "christian songs",
+    "new christian music",
+    "still chosen"
+   ],
+   "edit": [
+    [
+     "🎵 STILL CHOSEN — Worship Music",
+     "\"Still Chosen\" is an original worship song about being loved and called by God.\n🎧 For fans of Elevation Worship, Maverick City Music and Brandon Lake. Original music by Still Chosen, not affiliated with these artists."
+    ],
+    [
+     "#StillChosen #WorshipMusic\n#StillChosen #Worship #ChristianMusic #GospelMusic #PraiseAndWorship #MaverickCity #ElevationWorship #WorshipSong #FaithMusic #AISong",
+     "#WorshipMusic #ChristianMusic #StillChosen #AISong"
+    ]
+   ]
+  }
+ }
+}

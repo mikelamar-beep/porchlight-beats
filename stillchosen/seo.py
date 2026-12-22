@@ -8,6 +8,7 @@ because that's what YouTube shows in search results.
 from __future__ import annotations
 
 import datetime as dt
+import re
 
 from . import video
 
@@ -174,12 +175,59 @@ SONG_TAGS = ["new christian music", "christian songs", "worship songs", "new wor
              "christian music 2026", "still chosen"]
 
 
+# Still Chosen artist channel. Search data (vidIQ, Dec 2026): "christian country music" and "christian
+# country songs" are searched and lightly contested, so the genre phrase leads the part after the song name.
+# Big-name artists appear once, as a plain "For fans of" sentence in the description. They stay out of titles
+# and tags: YouTube treats names of artists who aren't in the video as misleading metadata.
+SC_KIND = {
+    "Christian Country Song": {
+        "fans": "Anne Wilson, Zach Williams and Brandon Lake", "hashtags": "#christiancountry #christianmusic #countrygospel",
+        "tags": ["christian country songs", "christian country music", "country gospel songs", "country gospel music"]},
+    "Worship Song": {
+        "fans": "Elevation Worship, Maverick City Music and Brandon Lake", "hashtags": "#worship #christianmusic #worshipsongs",
+        "tags": ["worship songs", "worship songs with lyrics", "new worship songs", "praise and worship"]},
+    "Christian Rap Song": {
+        "fans": "NF, Lecrae and TobyMac", "hashtags": "#christianrap #christianmusic #christianhiphop",
+        "tags": ["christian rap", "christian hip hop", "christian rap songs", "testimony rap"]},
+}
+SC_TAGS = ["christian music", "christian songs", "new christian music", "still chosen"]
+ARTISTS = ["anne wilson", "zach williams", "brandon lake", "elevation", "maverick city", "lecrae", "tobymac", "nf",
+           "bethel", "hillsong", "phil wickham", "crowder", "lauren daigle", "for king", "casting crowns", "forrest frank"]
+HEAR_NEXT = ("Teach My Heart to Trust", "https://youtu.be/r-gNPZbOxbg")  # the channel's most-watched song
+
+
+def _names_artist(text: str) -> bool:
+    return any(re.search(rf"\b{re.escape(a)}\b", text.lower()) for a in ARTISTS)
+
+
+def _sc(song: dict) -> tuple[str, dict]:
+    kind = song.get("kind") if song.get("kind") in SC_KIND else "Worship Song"
+    return kind, SC_KIND[kind]
+
+
+def song_seo(song: dict) -> dict:
+    """The song's search copy (written by the songwriter), with safe fallbacks for anything missing or off-spec."""
+    raw = {k: " ".join(str(v).split()) for k, v in (song.get("seo") or {}).items() if v}
+    kind, _ = _sc(song)
+    theme = song.get("theme", "faith").split(":")[0]
+    out = {"search_title": f"{kind} About Faith and Grace", "about": theme,
+           "short_hook": song["title"], "thumb_text": song["title"],
+           "question": "Which line spoke to you? Tell me in the comments."}
+    limits = {"search_title": 64, "about": 90, "short_hook": 60, "thumb_text": 24, "question": 120}
+    for k, n in limits.items():
+        v = raw.get(k, "")
+        if v and len(v) <= n and not _names_artist(v) and not re.search(r"[<>#]", v):
+            if k != "search_title" or v.lower().startswith(kind.lower().removesuffix(" song")):
+                out[k] = v
+    return out
+
+
 def song_title(song: dict, brand: str) -> str:
     kind = song.get("kind") or SONG_KIND.get(song.get("style"), ("New Christian Song", ""))[0]
-    if song.get("persona") == "still_chosen":  # an artist channel: "Song (Official Lyric Video) | Still Chosen"
-        for t in (f"{song['title']} (Official Lyric Video) | {brand} | {kind}",
-                  f"{song['title']} (Official Lyric Video) | {brand}", f"{song['title']} | {brand}"):
-            if len(t) <= 100:
+    if song.get("persona") == "still_chosen":  # "Song | Genre + who it's for (Lyrics)"
+        base = f"{song['title']} | {song_seo(song)['search_title']}"
+        for t in (f"{base} (Lyrics)" if not base.endswith(")") else base, base, f"{song['title']} | {kind}"):
+            if len(t) <= 90:
                 return t
     for t in (f"{song['title']} (Lyric Video) | {kind} – {brand}", f"{song['title']} (Lyric Video) | {kind}",
               f"{song['title']} | {kind}"):
@@ -191,43 +239,81 @@ def song_title(song: dict, brand: str) -> str:
 def song_short_title(song: dict) -> str:
     tag = SONG_KIND.get(song.get("style"), ("", "#christianmusic"))[1]
     if song.get("persona") == "still_chosen":
-        return _cap(f"{song['title']} 🙏 Still Chosen #shorts #christianmusic #testimony", 100)
+        _, k = _sc(song)
+        return _cap(f"{song_seo(song)['short_hook']} 🙏 {k['hashtags'].split()[0]} #shorts", 100)
     return _cap(f"{song['title']} 🙏 new worship song #shorts {tag} #christianmusic", 100)
 
 
+def _fans(k: dict, brand: str) -> str:
+    return f"🎧 For fans of {k['fans']}. Original music by {brand}, not affiliated with these artists."
+
+
+def song_chapters(sections: list[dict]) -> list[tuple[float, str]]:
+    """YouTube chapters: first at 0:00, each at least 10 s long."""
+    chapters: list[tuple[float, str]] = []
+    for c in sections:
+        if not chapters:
+            chapters.append((0.0, c["name"]))
+        elif c["start"] - chapters[-1][0] < 10:
+            chapters[-1] = (chapters[-1][0], f"{chapters[-1][1]} & {c['name']}")
+        else:
+            chapters.append((c["start"], c["name"]))
+    return chapters
+
+
 def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[float, str]]) -> str:
-    kind = SONG_KIND.get(song.get("style"), ("New Christian Song", "#christianmusic"))
-    label = song.get("style_label", "worship song")
-    label = label if label.endswith(("anthem", "ballad", "song")) else f"{label} song"
-    tagline = (f"Lyrics below 👇 · Real story, real grace. Not disqualified. — {cfg['brand']}"
-               if song.get("persona") == "still_chosen"
-               else f"Lyrics below 👇 · A new Christian song every day from {cfg['brand']}.")
-    lines = [f"\"{song['title']}\" — a new original {label} about "
-             f"{song.get('theme', 'faith')}, inspired by {song['scripture']}.",
-             tagline, "",
-             song.get("description", "").strip(), ""]
+    brand = cfg["brand"]
+    sc = song.get("persona") == "still_chosen"
+    if sc:
+        kind, k = _sc(song)
+        x = song_seo(song)
+        noun = {"Christian Country Song": "Christian country song", "Worship Song": "worship song",
+                "Christian Rap Song": "Christian rap song"}[kind]
+        lines = [f"\"{song['title']}\" is an original {noun} about {x['about']}, inspired by {song['scripture']}.",
+                 _fans(k, brand), "", song.get("description", "").strip(), "",
+                 f"💬 {x['question']}",
+                 f"▶️ Hear next: {HEAR_NEXT[0]} {HEAR_NEXT[1]}",
+                 "🔔 Subscribe for new songs: https://www.youtube.com/@StillChosenMedia", ""]
+        hashtags = k["hashtags"]
+    else:
+        kind2 = SONG_KIND.get(song.get("style"), ("New Christian Song", "#christianmusic"))
+        label = song.get("style_label", "worship song")
+        label = label if label.endswith(("anthem", "ballad", "song")) else f"{label} song"
+        lines = [f"\"{song['title']}\" — a new original {label} about "
+                 f"{song.get('theme', 'faith')}, inspired by {song['scripture']}.",
+                 f"Lyrics below 👇 · A new Christian song every day from {brand}.", "",
+                 song.get("description", "").strip(), "", "🔔 Subscribe for more songs like this.", ""]
+        hashtags = f"#worship #christianmusic {kind2[1] if kind2[1] not in ('#worship', '#christianmusic') else '#newmusic'}"
+    lines += ["📖 Lyrics", lyrics, ""]
     if len(chapters) >= 3:
         lines.append("⏱️ Song sections")
         lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
         lines.append("")
-    lines += ["📖 Lyrics", lyrics, "",
-              f"🎵 {cfg['brand']} · {song['scripture']}",
-              "🔔 Subscribe for more songs like this.", "",
-              cfg["youtube"]["song_disclosure"], "",
-              f"#worship #christianmusic {kind[1] if kind[1] not in ('#worship', '#christianmusic') else '#newmusic'}"]
-    return "\n".join(lines)[:4900]
+    tail = "\n".join([f"🎵 {brand} · {song['scripture']}", cfg["youtube"]["song_disclosure"], "", hashtags])
+    return "\n".join(lines)[:4890 - len(tail)].rstrip() + "\n\n" + tail
 
 
 def song_short_description(cfg: dict, song: dict) -> str:
+    if song.get("persona") == "still_chosen":
+        kind, k = _sc(song)
+        x = song_seo(song)
+        return (f"\"{song['title']}\" by {cfg['brand']}: an original song about {x['about']} ({song['scripture']}).\n"
+                f"{_fans(k, cfg['brand'])}\n\n▶️ The full song with lyrics is on the channel.\n💬 {x['question']}\n\n"
+                f"{cfg['youtube']['song_disclosure']}\n\n{k['hashtags']}")
     return (f"\"{song['title']}\" — full lyric video on the channel 🙏 ({song['scripture']})\n\n"
             f"{cfg['youtube']['song_disclosure']}\n\n#shorts #worship #christianmusic")
 
 
 def song_tags(song: dict) -> list[str]:
     t = song["title"].lower().replace(",", "")
-    kind = SONG_KIND.get(song.get("style"), ("new christian song", ""))[0].lower()
-    tags = [t, f"{t} lyrics", f"{t} song", kind, f"songs about {song.get('theme', 'faith')}",
-            song["scripture"].lower()] + SONG_TAGS + list(song.get("tags", []))
+    if song.get("persona") == "still_chosen":
+        _, k = _sc(song)
+        tags = [t, f"{t} still chosen"] + k["tags"] + [song["scripture"].lower()] + SC_TAGS + \
+               [x for x in song.get("tags", []) if not _names_artist(x)]
+    else:
+        kind = SONG_KIND.get(song.get("style"), ("new christian song", ""))[0].lower()
+        tags = [t, f"{t} lyrics", f"{t} song", kind, f"songs about {song.get('theme', 'faith')}",
+                song["scripture"].lower()] + SONG_TAGS + list(song.get("tags", []))
     out, total = [], 0
     for x in dict.fromkeys(tags):
         if total + len(x) + 2 > 480:

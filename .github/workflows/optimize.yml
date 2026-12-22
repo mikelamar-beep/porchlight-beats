@@ -1,0 +1,73 @@
+name: Optimize live videos
+
+# Rewrite titles, descriptions, tags and thumbnails on the live videos (originals are backed up to research/).
+# preview = change nothing · test = one video · apply = everything · restore = put the original text back
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to do"
+        type: choice
+        options: [preview, test, apply, restore]
+        default: preview
+
+concurrency:
+  group: stillchosen
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg (fast cached static build)
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+          github-token: ${{ github.token }}
+      - name: Fallback ffmpeg install (only if the fast one failed)
+        if: steps.ffmpeg.outcome != 'success'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Fonts and Python packages
+        timeout-minutes: 10
+        run: |
+          if [ ! -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ]; then
+            timeout 120 sudo apt-get install -y -qq fonts-dejavu-core > /dev/null 2>&1 || echo "font install skipped (titles will be omitted)"
+          fi
+          pip install -q -r requirements.txt
+          ffmpeg -version | head -1
+      - name: Optimize
+        run: python -m stillchosen optimize "${{ inputs.mode }}"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "still-chosen-bot"
+          git config user.email "still-chosen-bot@users.noreply.github.com"
+          git add state/ research/
+          if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+          git commit -m "state: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

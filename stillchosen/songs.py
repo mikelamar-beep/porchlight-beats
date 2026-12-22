@@ -88,6 +88,8 @@ SONG_TOOL = {
             "art_scene": {"type": "string"},
             "description": {"type": "string"},
             "tags": {"type": "array", "items": {"type": "string"}},
+            "seo": {"type": "object", "properties": {k: {"type": "string"} for k in
+                    ("search_title", "about", "short_hook", "thumb_text", "question")}},
         },
         "required": ["title", "scripture", "sections", "art_scene", "description", "tags"],
     },
@@ -243,7 +245,8 @@ def write_song(cfg: dict, day: dt.date, state: dict, rng: random.Random) -> dict
     song = None
     if not dry_run():
         prompt = P.USER.format(date=day.isoformat(), season=_season(day), theme=theme,
-                             style_label=P.STYLES[style]["label"], voice=voice, bpm=bpm,
+                             style_label=P.STYLES[style]["label"],
+                             kind=P.STYLES[style].get("kind", ""), voice=voice, bpm=bpm,
                              recent=", ".join(recent) or "none yet")
         for attempt in range(2):
             try:

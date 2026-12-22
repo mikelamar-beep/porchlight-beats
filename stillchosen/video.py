@@ -137,6 +137,39 @@ def thumbnail(image: Path, out: Path, title: str, subtitle: str | None = None) -
     return out
 
 
+def hook_thumbnail(image: Path, out: Path, text: str) -> Path:
+    """Thumbnail that reads on a phone: brightened art, two or three huge words per line, last line gold."""
+    from PIL import Image, ImageDraw, ImageEnhance, ImageFont
+
+    W, H = 1280, 720
+    im = Image.open(image).convert("RGB")
+    ch = im.width * 9 // 16
+    top = max(0, (im.height - ch) // 2)
+    im = im.crop((0, top, im.width, min(im.height, top + ch))).resize((W, H), Image.LANCZOS)
+    im = ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.25)).enhance(1.2)
+    shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 90) * 1.15))
+    im.paste(Image.new("RGB", (W, H), (4, 10, 20)), (0, 0), shade)
+    words = text.upper().split()
+    best = [words]
+    if len(words) > 1:  # the most even two-line split
+        cut = min(range(1, len(words)), key=lambda i: abs(len(" ".join(words[:i])) - len(" ".join(words[i:]))))
+        best = [words[:cut], words[cut:]]
+    rows = [" ".join(r) for r in best]
+    path = str(Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Anton-Regular.ttf")
+    size = 168
+    while size > 80 and max(ImageFont.truetype(path, size).getlength(r) for r in rows) > W - 150:
+        size -= 4
+    font, d = ImageFont.truetype(path, size), ImageDraw.Draw(im)
+    step = int(size * 1.12)
+    base = H - 48 - step * (len(rows) - 1)
+    for i, r in enumerate(rows):
+        fill = (255, 200, 61) if i == len(rows) - 1 else (255, 255, 255)
+        d.text((56, base + i * step), r, font=font, fill=fill, anchor="ls", stroke_width=max(5, size // 26),
+               stroke_fill=(5, 10, 18))
+    im.save(out, quality=92)
+    return out
+
+
 def render_short(image: Path, audio: Path, out: Path, title: str, start: float,
                  seconds: float = 45.0, tag: str = "lofi hymn") -> Path:
     """Vertical 1080x1920 YouTube Short: blurred art background, the art in the middle, big title."""

@@ -339,6 +339,9 @@ def main() -> None:
             brand_kit(cfg)
         elif cmd == "scan":
             channel_scan(sys.argv[2])
+        elif cmd == "optimize":
+            from . import optimize
+            optimize.run(cfg, sys.argv[2] if len(sys.argv) > 2 else "preview")
         elif cmd == "approve":
             approve(cfg, sys.argv[2])
         elif cmd == "voices":

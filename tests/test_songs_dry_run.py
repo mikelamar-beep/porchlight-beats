@@ -84,7 +84,7 @@ kit = list((ROOT / ".local_storage" / "hymn-ep-1").glob("*.zip"))[0]
 info = zipfile.ZipFile(kit).read("RELEASE-INFO.txt").decode()
 assert "original" in info and "[Chorus]" in info, info[:400]
 log = "\n".join(json.loads(x)["text"] for x in (slack.FAKE_DIR / "messages.log").read_text().splitlines())
-assert log.count("short.mp4") == 5 and "Lyric Video)" in log and "📖 Lyrics" in log and "*Lyrics*" in log
+assert log.count("short.mp4") == 5 and "(Lyrics)" in log and "For fans of" in log and "📖 Lyrics" in log and "*Lyrics*" in log
 assert "Intro & " in log or "00:00" in log
 
 # previews: a bonus song with the normal ✅ flow that never replaces the day's song
