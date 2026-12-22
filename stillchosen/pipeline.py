@@ -630,21 +630,16 @@ def publish_song_track(cfg: dict, item: dict) -> None:
         get_storage().get(item["tag"], tmp)
         mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", sections,
                                        song["title"], cfg["brand"])
-        thumb = video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO")
+        thumb = (video.hook_thumbnail(tmp / "art.png", tmp / "thumb.jpg", seo.song_seo(song)["thumb_text"])
+                 if song.get("persona") == "still_chosen" else
+                 video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO"))
         c0 = next((c for c in sections if "chorus" in c["name"].lower()), sections[min(1, len(sections) - 1)])
         short_len = min(cfg["shorts"].get("seconds", 45), max(20.0, c0["end"] - c0["start"] + 6))
         short_mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", sections,
                                              song["title"], cfg["brand"], size=(1080, 1920),
                                              start=max(0.0, c0["start"] - 1.5), seconds=short_len,
                                              vertical_title=song["title"])
-        chapters: list[tuple[float, str]] = []
-        for c in sections:  # YouTube chapters: first at 0:00, each at least 10 s long
-            if not chapters:
-                chapters.append((0.0, c["name"]))
-            elif c["start"] - chapters[-1][0] < 10:
-                chapters[-1] = (chapters[-1][0], f"{chapters[-1][1]} & {c['name']}")
-            else:
-                chapters.append((c["start"], c["name"]))
+        chapters = seo.song_chapters(sections)
         title = seo.song_title(song, cfg["brand"])
         desc = seo.song_description(cfg, song, songs.lyrics_text(song), chapters)
         tags = seo.song_tags(song)

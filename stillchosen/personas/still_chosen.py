@@ -106,7 +106,15 @@ Call the write_song tool with:
   Lines 4-11 words with natural stresses; repeated choruses use identical lines (a final chorus may vary).
 - "art_scene": one sentence: a moody, cinematic scene for the cover that fits the song (no faces, no text)
 - "description": 2-3 sentences for YouTube in his voice about what the song means, mentioning the scripture once. No hashtags.
-- "tags": 8 lowercase YouTube search tags about the song's message (e.g. "redemption song")"""
+- "tags": 8 lowercase YouTube search tags about the song's message (e.g. "redemption song"). No artist names.
+- "seo": YouTube search copy. Never name an artist or band here. Be truthful to the song. An object with:
+  - "search_title": goes after the song name in the video title. Starts with exactly "{kind}" (for rap, "Christian Rap"),
+    then who it's for or what it's about in words people search, max 60 characters, Title Case.
+    e.g. "Christian Country Song for When Fear Comes Knocking", "Worship Song for When You're Worn Out"
+  - "about": 3-8 lowercase words finishing "an original song about ..."
+  - "short_hook": the Short's title, max 55 characters: the most relatable line or feeling in the chorus, no hashtags
+  - "thumb_text": 2-4 words for the thumbnail, max 22 characters: the feeling or promise, not the song title
+  - "question": one short, sincere question for the comments, max 110 characters"""
 
 
 def examples() -> str:

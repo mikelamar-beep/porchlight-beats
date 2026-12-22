@@ -172,3 +172,8 @@ slack-app-manifest.yaml
 tests/test_hymns_dry_run.py ← simulated hymn week, no API keys needed: python tests/test_hymns_dry_run.py
 tests/test_dry_run.py       ← same for the original lofi format
 ```
+
+## YouTube search copy (Still Chosen)
+Titles are `Song | genre + who it's for (Lyrics)`; the songwriter fills in `seo` for each new song and `seo.py` checks it.
+Similar artists appear only as a "For fans of" sentence in the description, never in titles or tags (YouTube's misleading-metadata rules).
+Actions → **Optimize live videos** updates what's already published (`preview`, `test`, `apply`), and `restore` puts the original text back.
