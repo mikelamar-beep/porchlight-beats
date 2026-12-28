@@ -11531,6 +11531,504 @@
       "youtube_id": "gjLDFILSXYU",
       "short_id": "zlvDZ5mBWMk",
       "approved_at": "2026-12-21T21:31:49.277246Z"
+    },
+    {
+      "id": "2026-12-28-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-28",
+      "publish_on": "2026-12-28",
+      "status": "scheduled",
+      "title": "Every Wall Comes Down",
+      "song": {
+        "title": "Every Wall Comes Down",
+        "scripture": "Joshua 6:20",
+        "suno_id": "5308c0a7-cc45-4744-8ff1-cce4c404b687",
+        "bpm": 74,
+        "theme": "breakthrough: walls falling at the name of Jesus",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "When I had no fight left in me",
+              "You were singing over me",
+              "When the night was closing in",
+              "You were there, You've always been"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "So here we stand with open hands",
+              "On the promise of who You are",
+              "There is no fear that stands a chance",
+              "When we remember who You are"
+            ]
+          },
+          {
+            "name": "Pre-Chorus",
+            "lines": [
+              "I hear freedom coming",
+              "I hear chains hit the floor"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save",
+              "Let the heavens hear it",
+              "Let the whole earth shake",
+              "Every wall comes down",
+              "At the sound of Your name"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save",
+              "Let the heavens hear it",
+              "Let the whole earth shake",
+              "Every wall comes down",
+              "At the sound of Your name"
+            ]
+          },
+          {
+            "name": "Tag",
+            "lines": [
+              "Jesus, Jesus",
+              "Every wall comes down",
+              "Jesus, Jesus",
+              "Every wall comes down"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "At the sound of Your name",
+              "At the sound of Your name"
+            ]
+          }
+        ],
+        "art_scene": "A packed arena worship night seen from deep in the crowd: thousands of raised hands in silhouette, a full band and choir small on a wide stage, huge beams of white and gold light bursting through haze. No faces, no text.",
+        "description": "At Jericho, God's people didn't tear the walls down. They lifted up a shout, and He did the rest. This one starts with one quiet voice and ends with everybody singing, because whatever wall you're facing today still has to answer to the name of Jesus.",
+        "tags": [
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "every wall comes down",
+          "breakthrough worship",
+          "joshua 6",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "Worship Song for Breakthrough When You Have No Fight Left",
+          "about": "walls falling at the name of Jesus",
+          "short_hook": "Every wall has to come down",
+          "thumb_text": "EVERY WALL FALLS",
+          "question": "What wall are you believing God to bring down?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 14.34
+          },
+          {
+            "start": 14.34,
+            "name": "Verse 1",
+            "lines": [
+              "When I had no fight left in me",
+              "You were singing over me",
+              "When the night was closing in",
+              "You were there, You've always been"
+            ],
+            "line_times": [
+              [
+                14.64,
+                21.946469500924216
+              ],
+              [
+                21.946469500924216,
+                27.79164510166359
+              ],
+              [
+                27.79164510166359,
+                34.85456561922366
+              ],
+              [
+                34.85456561922366,
+                43.13523105360444
+              ]
+            ],
+            "end": 44.135
+          },
+          {
+            "start": 44.135,
+            "name": "Chorus",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save"
+            ],
+            "line_times": [
+              [
+                43.13523105360444,
+                48.249759704251396
+              ],
+              [
+                48.249759704251396,
+                54.338484288354906
+              ],
+              [
+                54.338484288354906,
+                59.45301293900186
+              ],
+              [
+                59.45301293900186,
+                64.81109057301295
+              ]
+            ],
+            "end": 65.811
+          },
+          {
+            "start": 65.811,
+            "name": "Verse 2",
+            "lines": [
+              "So here we stand with open hands",
+              "On the promise of who You are",
+              "There is no fear that stands a chance",
+              "When we remember who You are"
+            ],
+            "line_times": [
+              [
+                64.81109057301295,
+                72.60465804066544
+              ],
+              [
+                72.60465804066544,
+                79.66757855822551
+              ],
+              [
+                79.66757855822551,
+                88.67889094269871
+              ],
+              [
+                88.67889094269871,
+                95.49826247689465
+              ]
+            ],
+            "end": 96.498
+          },
+          {
+            "start": 96.498,
+            "name": "Pre-Chorus",
+            "lines": [
+              "I hear freedom coming",
+              "I hear chains hit the floor"
+            ],
+            "line_times": [
+              [
+                95.49826247689465,
+                100.6127911275416
+              ],
+              [
+                100.6127911275416,
+                107.18861367837339
+              ]
+            ],
+            "end": 108.189
+          },
+          {
+            "start": 108.189,
+            "name": "Chorus 2",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save",
+              "Let the heavens hear it",
+              "Let the whole earth shake",
+              "Every wall comes down",
+              "At the sound of Your name"
+            ],
+            "line_times": [
+              [
+                107.18861367837339,
+                112.30314232902033
+              ],
+              [
+                112.30314232902033,
+                118.39186691312385
+              ],
+              [
+                118.39186691312385,
+                123.5063955637708
+              ],
+              [
+                123.5063955637708,
+                128.86447319778188
+              ],
+              [
+                128.86447319778188,
+                134.46609981515712
+              ],
+              [
+                134.46609981515712,
+                140.55482439926064
+              ],
+              [
+                140.55482439926064,
+                145.66935304990758
+              ],
+              [
+                145.66935304990758,
+                151.7580776340111
+              ]
+            ],
+            "end": 152.758
+          },
+          {
+            "start": 152.758,
+            "name": "Bridge",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ],
+            "line_times": [
+              [
+                151.7580776340111,
+                158.57744916820704
+              ],
+              [
+                158.57744916820704,
+                165.15327171903883
+              ]
+            ],
+            "end": 166.153
+          },
+          {
+            "start": 166.153,
+            "name": "Bridge 2",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ],
+            "line_times": [
+              [
+                165.15327171903883,
+                171.97264325323476
+              ],
+              [
+                171.97264325323476,
+                178.54846580406655
+              ]
+            ],
+            "end": 179.548
+          },
+          {
+            "start": 179.548,
+            "name": "Bridge 3",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ],
+            "line_times": [
+              [
+                178.54846580406655,
+                185.3678373382625
+              ],
+              [
+                185.3678373382625,
+                191.94365988909428
+              ]
+            ],
+            "end": 192.944
+          },
+          {
+            "start": 192.944,
+            "name": "Bridge 4",
+            "lines": [
+              "We will sing until they fall",
+              "You are greater than it all"
+            ],
+            "line_times": [
+              [
+                191.94365988909428,
+                198.76303142329022
+              ],
+              [
+                198.76303142329022,
+                205.338853974122
+              ]
+            ],
+            "end": 206.339
+          },
+          {
+            "start": 206.339,
+            "name": "Final Chorus",
+            "lines": [
+              "Every wall comes down",
+              "At the sound of Your name",
+              "Every heart cries out",
+              "You are mighty to save",
+              "Let the heavens hear it",
+              "Let the whole earth shake",
+              "Every wall comes down",
+              "At the sound of Your name"
+            ],
+            "line_times": [
+              [
+                205.338853974122,
+                210.45338262476895
+              ],
+              [
+                210.45338262476895,
+                216.54210720887247
+              ],
+              [
+                216.54210720887247,
+                221.6566358595194
+              ],
+              [
+                221.6566358595194,
+                227.0147134935305
+              ],
+              [
+                227.0147134935305,
+                232.61634011090575
+              ],
+              [
+                232.61634011090575,
+                238.70506469500927
+              ],
+              [
+                238.70506469500927,
+                243.81959334565622
+              ],
+              [
+                243.81959334565622,
+                249.90831792975973
+              ]
+            ],
+            "end": 250.908
+          },
+          {
+            "start": 250.908,
+            "name": "Tag",
+            "lines": [
+              "Jesus, Jesus",
+              "Every wall comes down",
+              "Jesus, Jesus",
+              "Every wall comes down"
+            ],
+            "line_times": [
+              [
+                249.90831792975973,
+                252.83090573012942
+              ],
+              [
+                252.83090573012942,
+                257.94543438077636
+              ],
+              [
+                257.94543438077636,
+                260.86802218114605
+              ],
+              [
+                260.86802218114605,
+                265.982550831793
+              ]
+            ],
+            "end": 266.983
+          },
+          {
+            "start": 266.983,
+            "name": "Outro",
+            "lines": [
+              "At the sound of Your name",
+              "At the sound of Your name"
+            ],
+            "line_times": [
+              [
+                265.982550831793,
+                272.0712754158965
+              ],
+              [
+                272.0712754158965,
+                278.15999999999997
+              ]
+            ],
+            "end": 292.8
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "breakthrough: walls falling at the name of Jesus",
+      "seconds": 292.8,
+      "vocal": true,
+      "tag": "track-2026-12-28-w",
+      "slack_ts": "1798477681.522259",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "5308c0a7-cc45-4744-8ff1-cce4c404b687",
+      "lyrics_timed": false,
+      "created_at": "2026-12-28T17:08:01.776691Z"
     }
   ],
   "mixes": [
