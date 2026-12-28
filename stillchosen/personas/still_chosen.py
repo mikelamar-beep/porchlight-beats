@@ -77,6 +77,9 @@ Write WORSHIP, not storytelling:
   in the band. Second Chorus opens up. Pull back again to almost nothing, then a Bridge that starts whispered and adds
   harmonies, toms, choir and crowd on each repeat, into a huge Final Chorus and a soaring tag on the title or the name
   of Jesus. Then let it fall away. No chants, shouting or gang vocals before the bridge.
+- Pacing Mike picked (Dec 28, 2026), for a song of about 4:45: hushed until about 0:40, light drums and bass creep in,
+  the full band only arrives at the second Chorus (about 1:45), pull back, then climb through the Bridge to the biggest
+  moment at about 3:30-4:10, then a quiet piano ending. Repeat the Bridge lines 4 times, growing each time.
 - The bridge is the peak: 2-4 short, shoutable lines, repeated and building, like a room that won't stop singing.
 - Corporate and declarative: "we" and "our" as much as "I". Victory, freedom, joy, awe, the name of Jesus.
 - Write each section's "feel" as that climb, e.g. "one voice, almost whispered" -> "held back, tender" -> "guitars and

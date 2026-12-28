@@ -17,7 +17,7 @@ schedule:
     3: study               # Thursday
     6: sunday              # Sunday
   bpm: [72, 80]            # hymn arrangement tempo range
-  song_max_seconds: 230    # songs format: longest song (~3:50); typical songs land around 3:00-3:40
+  song_max_seconds: 295    # songs format: longest song (~4:55); the slow build Mike likes needs about 4:45
   track_seconds: [228, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
   video_plays: 3             # daily YouTube video plays the song 3× with crossfades (~12 min)
 
