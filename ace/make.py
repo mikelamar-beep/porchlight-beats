@@ -8,6 +8,7 @@ import soundfile as sf
 server, model, seed, out = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve(), int(sys.argv[3]), sys.argv[4]
 here, tmp, port = Path(__file__).parent, Path(tempfile.mkdtemp()), 18080
 entry = {"family": "ace_music", "mode": "streaming", "path": str(model), "id": "output", "task": "gen",
+         "session_options": {"mem_saver": "true"},
          "model_spec_override": str(server.parent / "model_specs" / "ace_music.json")}
 (tmp / "server.json").write_text(json.dumps({"host": "127.0.0.1", "port": port, "backend": "cpu", "threads": 4,
                                              "lazy_load": False, "models": [entry]}))
