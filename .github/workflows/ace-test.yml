@@ -41,7 +41,7 @@ jobs:
       - name: Get and convert the model
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
-          hf download ACE-Music/ACE-Music-V1-Flash --local-dir models --exclude "*.gguf" "gguf/*"
+          hf download ACE-Music/ACE-Music-V1-Flash --local-dir models --exclude "*.gguf"
           ls -la models models/*; mkdir -p models/gguf; cd flash
           C=src/cpp/build/_deps/llama-src; Q=$(find src/cpp/build -name llama-quantize -type f | head -1)
           python $C/convert_hf_to_gguf.py ../models/lm --outfile /tmp/lm-24.gguf --outtype f16
