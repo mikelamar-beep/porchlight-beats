@@ -98,6 +98,14 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
     return vid
 
 
+class LimitReached(RuntimeError):
+    """YouTube won't take more uploads from this channel (or this app) today."""
+
+
+def over_limit(e: Exception) -> bool:
+    return any(k in str(e) for k in ("uploadLimitExceeded", "quotaExceeded", "exceeded the number of videos"))
+
+
 def create_playlist(cfg: dict, title: str, description: str) -> str:
     if dry_run():
         return "DRYRUN_PLAYLIST_ID"
