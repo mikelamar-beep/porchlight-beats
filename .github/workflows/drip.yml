@@ -1,15 +1,10 @@
 name: Daily backlog post
 
 # Posts already-made songs from the queue (state/tracks.json, status "queued"): config.yaml `backlog` sets how
-# many a day and how far apart. Runs more often than that because GitHub delays and drops scheduled runs.
+# many a day. Songs are uploaded early and YouTube releases them on time, because GitHub drops scheduled runs.
 on:
   schedule:
-    - cron: "17 11 * * *"
-    - cron: "47 13 * * *"
-    - cron: "17 16 * * *"
-    - cron: "47 18 * * *"
-    - cron: "17 21 * * *"
-    - cron: "47 23 * * *"
+    - cron: "13 */2 * * *"   # any one of these a day is enough
   workflow_dispatch:
     inputs:
       force:

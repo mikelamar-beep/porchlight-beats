@@ -91,6 +91,9 @@ weekly:
 backlog:                    # already-made songs waiting in the queue (drip.yml)
   per_day: 3
   gap_hours: 2.5            # keep posts spaced out
+  times: ["09:30", "13:30", "18:30"]   # when YouTube releases them (New York time)
+  days_ahead: 2             # upload this many days early, so late GitHub runs don't matter
+  max_uploads: 3            # songs per run
 
 slack:
   approve: ["white_check_mark", "heavy_check_mark", "ballot_box_with_check", "+1"]
