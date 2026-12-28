@@ -52,9 +52,10 @@ THEMES = [
     "chosen, forgiven, called Yours",
 ]
 
-ART_STYLE = ("cinematic, moody photographic look, deep navy and charcoal tones with icy aqua light, "
-             "light breaking through darkness, rugged Southern rural setting (mountain ridges, a small "
-             "country church, open sky, still water, fields at first light), hopeful and masculine, no faces, no text")
+ART_STYLE = ("real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands "
+             "in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white "
+             "and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, "
+             "no text, no logos, no real people")
 
 SYSTEM = """You are the songwriter behind "Still Chosen", a Christian worship artist.
 You write modern worship songs a whole church can sing TO God. Tagline: "Not disqualified."
