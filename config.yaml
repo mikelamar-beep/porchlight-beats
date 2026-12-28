@@ -94,6 +94,7 @@ backlog:                    # already-made songs waiting in the queue (drip.yml)
   times: ["09:30", "13:30", "18:30"]   # when YouTube releases them (New York time)
   days_ahead: 2             # upload this many days early, so late GitHub runs don't matter
   max_uploads: 3            # songs per run
+  songs_per_24h: 4          # each is a video + a Short; YouTube refused the 11th upload in a day (Dec 28 2026)
 
 slack:
   approve: ["white_check_mark", "heavy_check_mark", "ballot_box_with_check", "+1"]

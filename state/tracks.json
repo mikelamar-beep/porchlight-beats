@@ -3385,9 +3385,7 @@
       "slack_ts": "1795175274.260349",
       "attempt": 0,
       "created_at": "2026-11-20T11:47:57.033708Z",
-      "queue_order": 18,
-      "approved_at": "2026-12-28T19:56:02.771215Z",
-      "queue_tries": 1
+      "queue_order": -1
     },
     {
       "id": "2026-11-21",
@@ -4502,9 +4500,7 @@
       "slack_ts": "1795520868.326969",
       "attempt": 0,
       "created_at": "2026-11-24T11:47:50.037805Z",
-      "queue_order": 17,
-      "approved_at": "2026-12-28T19:53:45.763128Z",
-      "queue_tries": 1
+      "queue_order": -2
     },
     {
       "id": "2026-11-25",

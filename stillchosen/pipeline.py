@@ -197,6 +197,11 @@ def drip(cfg: dict) -> None:
     force = os.environ.get("STILLCHOSEN_FORCE") == "1"
     for _ in range(1 if force else cfg["backlog"].get("max_uploads", 3)):
         n = now(cfg)
+        recent = sum(1 for t in state["tracks"] if t.get("youtube_id") and t.get("approved_at") and dt.timedelta(0)
+                     <= n - dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00")) < dt.timedelta(hours=24))
+        if recent >= cfg["backlog"].get("songs_per_24h", 4) and not force:
+            print(f"[drip] {recent} songs uploaded in the last 24 hours; staying under YouTube's daily limit")
+            return
         found = _next_post(cfg, state, n)
         if force:  # one song, public now
             ready = [t for t in state["tracks"] if t.get("status") == "scheduled"
@@ -216,10 +221,17 @@ def drip(cfg: dict) -> None:
         if at > n:
             item["publish_at"] = at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         print(f"[drip] uploading {item['id']} {item['title']} for {at.astimezone(tz):%a %b %d %H:%M}")
+        item["wait_for_limit"], limited = True, False
         try:
             publish_song_track(cfg, item)
+        except youtube.LimitReached:
+            limited = True
+            print("[drip] YouTube's daily upload limit is reached; trying again on a later run")
         finally:
-            if item.get("youtube_id"):  # it's up, even if the Short or a Slack message failed afterwards
+            item.pop("wait_for_limit", None)
+            if limited:  # not the song's fault: keep its place in line
+                item.pop("publish_at", None)
+            elif item.get("youtube_id"):  # it's up, even if the Short or a Slack message failed afterwards
                 item["status"] = "approved"
                 item.setdefault("approved_at", dt.datetime.utcnow().isoformat() + "Z")
             else:  # not up: go to the back of the line, and stop after three tries
@@ -250,6 +262,8 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
         try:
             vid = youtube.upload(cfg, mp4, title, desc, tags, thumb, publish_at=item.get("publish_at"))
         except Exception as e:  # never lose an approved video: fall back to the manual hand-off
+            if youtube.over_limit(e) and item.get("wait_for_limit"):
+                raise youtube.LimitReached(str(e)) from e
             print(f"[youtube] upload failed: {e!r}")
             slack.post(f"⚠️ YouTube upload failed ({str(e)[:180]}). Here's the manual version instead.", ts)
             _deliver({**cfg, "youtube": {**cfg["youtube"], "mode": "manual"}}, item, mp4, thumb, title, desc,

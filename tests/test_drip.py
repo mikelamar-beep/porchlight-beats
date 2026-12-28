@@ -47,7 +47,7 @@ Q = lambda ids: [{"id": c, "title": c, "status": "queued", "queue_order": n, "sl
 sp.write_text(json.dumps({"tracks": Q("tuvwxyz") + [
     {"id": "old", "title": "old", "status": "approved", "youtube_id": "1", "approved_at": "2027-01-05T19:53:00Z", "slack_ts": "o"},
     {"id": "new", "title": "new", "status": "scheduled", "publish_on": "2027-01-06", "slack_ts": "n"}]}))
-mode["v"], cfg["backlog"] = "ok", {**load_config()["backlog"]}
+mode["v"], cfg["backlog"] = "ok", {**load_config()["backlog"], "songs_per_24h": 99}
 posted.clear()
 run("2027-01-05T15:30:00")                               # one run books the next two days
 assert posted == ["t", "new", "u"], posted
@@ -62,6 +62,27 @@ assert posted[-1] == "late" and "publish_at" not in get("late")  # its day is ne
 sp.write_text(json.dumps({"tracks": Q("mn")}))
 os.environ["STILLCHOSEN_FORCE"] = "1"; run("2027-01-06T12:00:00"); os.environ["STILLCHOSEN_FORCE"] = ""  # noqa: E702
 assert posted[-1] == "m" and "publish_at" not in get("m")
+cfg["backlog"]["songs_per_24h"] = 4
+sp.write_text(json.dumps({"tracks": Q("123456789")}))
+posted.clear()
+for h in ("01", "03", "05", "07"):
+    run(f"2027-02-01T{h}:00:00")
+assert len(posted) == 4                                  # stays under YouTube's daily limit
+run("2027-02-02T07:30:00")
+assert len(posted) > 4
+real = pipeline.publish_song_track
+
+
+def limited(cfg, item):
+    assert youtube.over_limit(Exception("reason: uploadLimitExceeded")) and item["wait_for_limit"]
+    raise youtube.LimitReached("x")
+
+
+sp.write_text(json.dumps({"tracks": Q("k")}))
+pipeline.publish_song_track = limited
+for _ in range(5):
+    run("2027-02-03T07:30:00")
+assert get("k")["status"] == "queued" and "queue_tries" not in get("k") and "wait_for_limit" not in get("k")
 tags = youtube.clean_tags(["two words"] + [f"tag number {i} here" for i in range(60)] + ["a,b<c>"])
 assert sum(len(t) + 2 for t in tags) + len(tags) <= 500 and youtube.clean_tags(["a,b<c>"]) == ["a bc"]
 print("DRIP CHECKS PASSED")
