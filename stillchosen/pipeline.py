@@ -156,16 +156,20 @@ def poll(cfg: dict) -> None:
 
 
 def drip(cfg: dict) -> None:
-    """Post one backlog song (status "queued") a day, in queue order. Safe to run many times a day:
-    it does nothing once a song has gone up today. A ❌ in Slack still drops a queued song."""
+    """Post the next backlog song (status "queued"), up to backlog.per_day a day and at least backlog.gap_hours
+    apart. Safe to run as often as you like. A ❌ in Slack still drops a queued song."""
     state = st.load()
-    tz, today = ZoneInfo(cfg["timezone"]), now(cfg).date()
-    for t in state["tracks"]:
-        if t.get("youtube_id") and t.get("approved_at"):
-            at = dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00"))
-            if at.astimezone(tz).date() == today:
-                print(f"[drip] {t['title']} already went up today")
-                return
+    tz, n = ZoneInfo(cfg["timezone"]), now(cfg)
+    posted = [dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00")).astimezone(tz)
+              for t in state["tracks"] if t.get("youtube_id") and t.get("approved_at")]
+    today = sum(1 for p in posted if p.date() == n.date())
+    if today >= cfg["backlog"]["per_day"]:
+        print(f"[drip] {today} songs already went up today")
+        return
+    if posted and n - max(posted) < dt.timedelta(hours=cfg["backlog"]["gap_hours"]) \
+            and os.environ.get("STILLCHOSEN_FORCE") != "1":
+        print("[drip] too soon after the last song")
+        return
     queue = sorted((t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
     for item in queue:
         if slack.decision(cfg, item["slack_ts"]) == "skip":

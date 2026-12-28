@@ -1,12 +1,21 @@
 name: Daily backlog post
 
-# Posts one already-made song from the queue each day (state/tracks.json, status "queued").
-# Runs twice in case GitHub drops or fails one; the second run does nothing if a song already went up.
+# Posts already-made songs from the queue (state/tracks.json, status "queued"): config.yaml `backlog` sets how
+# many a day and how far apart. Runs more often than that because GitHub delays and drops scheduled runs.
 on:
   schedule:
-    - cron: "17 14 * * *"
-    - cron: "43 19 * * *"
+    - cron: "17 11 * * *"
+    - cron: "47 13 * * *"
+    - cron: "17 16 * * *"
+    - cron: "47 18 * * *"
+    - cron: "17 21 * * *"
+    - cron: "47 23 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Post now, ignoring the gap between songs"
+        type: boolean
+        default: false
 
 concurrency:
   group: stillchosen
@@ -29,6 +38,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       GH_TOKEN: ${{ github.token }}
+      STILLCHOSEN_FORCE: ${{ inputs.force && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

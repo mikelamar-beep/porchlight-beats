@@ -83,6 +83,10 @@ weekly:
   ep_name_template: "Still Chosen, Vol. {n}"    # (Porchlight used "Porch Worship"/"Porch Hymns"/"Porch Sessions")
   mix_title_template: "Porch Sessions Vol. {n} 🌙 lofi beats to relax & study to"
 
+backlog:                    # already-made songs waiting in the queue (drip.yml)
+  per_day: 3
+  gap_hours: 2.5            # keep posts spaced out
+
 slack:
   approve: ["white_check_mark", "heavy_check_mark", "ballot_box_with_check", "+1"]
   skip: ["x", "no_entry_sign", "-1"]
