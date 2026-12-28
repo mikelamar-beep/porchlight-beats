@@ -5334,7 +5334,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-27",
-      "status": "queued",
+      "status": "approved",
       "title": "Louder Than the Echoes",
       "song": {
         "title": "Louder Than the Echoes",
@@ -5601,7 +5601,10 @@
       "slack_ts": "1795779998.501779",
       "attempt": 0,
       "created_at": "2026-11-27T11:46:39.461687Z",
-      "queue_order": 4
+      "queue_order": 4,
+      "youtube_id": "avDiJPgMUus",
+      "short_id": "LmDgcGXQVoo",
+      "approved_at": "2026-12-28T14:39:49.700108Z"
     },
     {
       "id": "2026-11-28",
