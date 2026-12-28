@@ -303,6 +303,9 @@ def main() -> None:
             pipeline.daily(cfg)
         elif cmd == "poll":
             pipeline.poll(cfg)
+        elif cmd == "visibility":  # visibility private ID ID ...
+            from . import youtube
+            youtube.set_visibility(cfg, sys.argv[3:], sys.argv[2])
         elif cmd == "drip":
             pipeline.drip(cfg)
         elif cmd == "suno":  # the song's JSON, download link and day arrive as environment variables

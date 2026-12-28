@@ -121,3 +121,24 @@ def add_to_playlist(cfg: dict, playlist: str, vid: str) -> None:
         return
     _client().playlistItems().insert(part="snippet", body={"snippet": {
         "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+
+
+def set_visibility(cfg: dict, vids: list[str], privacy: str) -> None:
+    """Make uploaded videos private, unlisted or public."""
+    if privacy not in ("private", "unlisted", "public"):
+        raise ValueError(privacy)
+    if dry_run():
+        return
+    yt = _client()
+    check_channel(cfg, yt)
+    for vid in vids:
+        items = yt.videos().list(part="status", id=vid).execute()["items"]
+        if not items:
+            raise RuntimeError(f"no such video on this channel: {vid}")
+        old = items[0]["status"]
+        status = {k: old[k] for k in ("license", "embeddable", "publicStatsViewable") if k in old}
+        yt.videos().update(part="status", body={"id": vid, "status": {
+            **status, "privacyStatus": privacy, "selfDeclaredMadeForKids": False,
+            "containsSyntheticMedia": True}}).execute()
+        now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+        print(f"[youtube] {vid}: {old['privacyStatus']} -> {now['privacyStatus']}")
