@@ -26,6 +26,16 @@ songs originals. If he picks hymn-inspired originals: new words and tune of our 
 never using the hymn's title or lines. If a real hymn ever does get made, set hymn_credit in song.json (from
 hymns.json `credit`) so nothing calls it original.
 
+### What works for hymns (Mike: "this is much better", Dec 28 2026)
+ACE Music sings public-domain words and follows a score. `hymns/it-is-well/` holds the score, style and words he liked
+("It Is Well (Big Build)", https://acemusic.ai/song/jy54id5c2nee and https://acemusic.ai/song/ydxrsz5n5npc);
+`hymns/make_score_example.py` shows how the score was made. The first try sounded "a little christmasy": avoid hymnal
+chords, even quarter notes, the tune on solo piano, bells and classical choir. Use modern chords (I, IV, vi, Vsus4), push
+notes an eighth early, verse one an octave low, a bridge in three rising steps, and last choruses above everything else.
+**Mike will not pay for ACE** (Dec 28). Songs from its free plan are tests: no downloads, no commercial use, not even
+after upgrading. Never post one. The open ACE Music v1 Flash model is being tested on branch `ace-test`; if it sounds
+good enough, hymns can come back for free.
+
 ## Adding a picked song
 Get a fresh link with `audio-download`, then start `suno.yml` on main. Wait for each run to finish before starting
 the next: GitHub cancels extra waiting runs.
