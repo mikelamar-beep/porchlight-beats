@@ -1,0 +1,34 @@
+name: Change a video's visibility
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "YouTube video IDs, separated by spaces"
+        required: true
+      privacy:
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+
+permissions:
+  contents: read
+
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      IDS: ${{ inputs.ids }}
+      PRIVACY: ${{ inputs.privacy }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: python -m stillchosen visibility "$PRIVACY" $IDS
