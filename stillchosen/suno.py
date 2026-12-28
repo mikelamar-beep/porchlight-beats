@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 import difflib
 import re
+import subprocess
 import tempfile
 from pathlib import Path
 
@@ -23,9 +24,12 @@ def _norm(text: str) -> list[str]:
 
 def hear(audio: Path) -> list[tuple[str, float, float]]:
     """Every sung word with its start and end, heard by an open speech model on this machine."""
+    import numpy as np
     from faster_whisper import WhisperModel
     model = WhisperModel("small.en", device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(audio), word_timestamps=True, vad_filter=False,
+    pcm = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(audio), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout  # decoding here avoids a clash with newer PyAV
+    segments, _ = model.transcribe(np.frombuffer(pcm, dtype=np.float32), word_timestamps=True, vad_filter=False,
                                    condition_on_previous_text=False)
     return [(w.word, w.start, w.end) for s in segments for w in s.words]
 
