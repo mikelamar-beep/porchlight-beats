@@ -3,7 +3,7 @@
 
 artist: "Still Chosen"              # artist name on Spotify/DistroKid (keep it the same forever)
 brand: "Still Chosen"               # how the channel describes itself in titles/descriptions
-persona: "still_chosen"             # songwriter: still_chosen (Mike's story, one male voice) or porchlight_worship
+persona: "still_chosen"             # songwriter: still_chosen (modern worship, one male voice) or porchlight_worship
 format: "songs"                     # songs = brand-new original Christian songs with vocals (current)
                                     # hymns = public-domain hymns as lofi · lofi = original lofi beats
 timezone: "America/New_York"

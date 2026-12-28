@@ -35,6 +35,19 @@ def check_channel(cfg: dict, yt=None) -> str:
     return got["snippet"]["title"]
 
 
+def clean_tags(tags: list[str], limit: int = 480) -> list[str]:
+    """YouTube counts quotes around multi-word tags and the commas between tags toward its 500 characters."""
+    out, total = [], 0
+    for t in tags[:30]:
+        t = " ".join(t.replace("<", "").replace(">", "").replace(",", " ").replace('"', "").split())
+        cost = len(t) + (2 if " " in t else 0) + 1
+        if not t or t in out or total + cost > limit:
+            continue
+        out.append(t)
+        total += cost
+    return out
+
+
 def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str],
            thumb: Path | None = None) -> str:
     if dry_run():
@@ -47,7 +60,7 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
     y = cfg["youtube"]
     body = {
         "snippet": {"title": title[:100], "description": description[:4900],
-                    "tags": tags[:30], "categoryId": y.get("category_id", "10")},
+                    "tags": clean_tags(tags), "categoryId": y.get("category_id", "10")},
         "status": {"privacyStatus": y.get("privacy", "public"),
                    "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},   # YouTube's altered/synthetic content disclosure
@@ -67,6 +80,10 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
     except HttpError as e:
         if e.resp.status == 400 and "containsSyntheticMedia" in str(e):
             body["status"].pop("containsSyntheticMedia")
+            vid = _insert(body)
+        elif e.resp.status == 400 and "invalidTags" in str(e):  # tags are optional; never lose a video over them
+            print("[youtube] tags rejected; uploading without them")
+            body["snippet"].pop("tags")
             vid = _insert(body)
         else:
             raise

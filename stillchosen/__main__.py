@@ -1,4 +1,4 @@
-"""CLI: python -m stillchosen {daily|poll|weekly|selftest|preview [hymn_id] [seconds]}"""
+"""CLI: python -m stillchosen {daily|poll|drip|weekly|selftest|preview [hymn_id] [seconds]}"""
 from __future__ import annotations
 
 import sys
@@ -303,6 +303,8 @@ def main() -> None:
             pipeline.daily(cfg)
         elif cmd == "poll":
             pipeline.poll(cfg)
+        elif cmd == "drip":
+            pipeline.drip(cfg)
         elif cmd == "weekly":
             state = st.load()
             pipeline.weekly(cfg, state, pipeline.now(cfg).date())
