@@ -3,54 +3,71 @@ on:
   push:
     branches: [ace-test]
 permissions:
-  contents: read
+  contents: write
 concurrency: {group: ace-test, cancel-in-progress: true}
 jobs:
-  song:
+  hymn:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
-    strategy:
-      fail-fast: false
-      matrix:
-        size: [q8, q4]
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Free disk space and add swap
         run: |
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; 
-          sudo swapoff -a; sudo rm -f /swapfile /mnt/swapfile; sudo fallocate -l 24G /swap2 && sudo chmod 600 /swap2 && sudo mkswap -q /swap2; sudo swapon /swap2
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          sudo swapoff -a; sudo fallocate -l 16G /swap2 && sudo chmod 600 /swap2 && sudo mkswap -q /swap2 && sudo swapon /swap2
           df -h / | tail -1; nproc; free -g
       - name: Get ACE Music
         run: |
           git init -q flash && cd flash
           git fetch -q --depth 1 https://github.com/ACE-Music/ACE-Music-V1-Flash d97b8501184b23875ed4c2020cc124cb450aef24 && git checkout -q FETCH_HEAD
           sudo apt-get update -qq && sudo apt-get install -y -qq ninja-build ffmpeg >/dev/null
-          pip install -q numpy soundfile
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "numpy>=2.3" "scipy>=1.18" pyyaml soundfile tinytag loguru "transformers>=5.20" safetensors "py3langid>=0.3,<0.4" huggingface_hub sentencepiece gguf
       - uses: actions/cache/restore@v4
+        id: cache
         with:
           path: |
             models
-            ~/.local/share/acemusic
-          key: ace-flash-${{ matrix.size }}-b677fc9b
-      - name: Build and download the model
-        run: python flash/src/tools/audiocpp/install.py --backend cpu --families ace_music --build-id test --models models --add flash-${{ matrix.size }} --jobs 4
+            flash/src/cpp/build
+          key: ace-cpp-d97b8501-q8
+      - name: Build the engine
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          cd flash
+          cmake -S src/cpp -B src/cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLLAMA_BUILD_TOOLS=ON
+          cmake --build src/cpp/build -j 4 --target acemusic-lm acemusic-audio llama-quantize
+      - name: Get and convert the model
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          hf download ACE-Music/ACE-Music-V1-Flash --local-dir models --exclude "*.gguf" "gguf/*"
+          ls -la models models/*; mkdir -p models/gguf; cd flash
+          C=src/cpp/build/_deps/llama-src; Q=$(find src/cpp/build -name llama-quantize -type f | head -1)
+          python $C/convert_hf_to_gguf.py ../models/lm --outfile /tmp/lm-24.gguf --outtype f16
+          python src/cpp/convert/convert_lm.py --gguf /tmp/lm-24.gguf --lm ../models/lm --out /tmp/lm.gguf; rm /tmp/lm-24.gguf
+          $Q /tmp/lm.gguf ../models/gguf/lm-Q8_0.gguf Q8_0; rm /tmp/lm.gguf
+          python src/cpp/convert/convert_dit.py --dit ../models/dit --out ../models/gguf/dit.gguf
+          python src/cpp/convert/convert_audio_decoder.py --decoder ../models/decoder --out ../models/gguf/decoder.gguf --f16
+          ls -la ../models/gguf; df -h / | tail -1
       - uses: actions/cache/save@v4
+        if: steps.cache.outputs.cache-hit != 'true'
         continue-on-error: true
         with:
           path: |
             models
-            ~/.local/share/acemusic
-          key: ace-flash-${{ matrix.size }}-b677fc9b
-      - name: Make the song
+            flash/src/cpp/build
+          key: ace-cpp-d97b8501-q8
+      - name: Make the hymn
+        env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          (while sleep 60; do free -m | awk '/Mem|Swap/{printf "%s used %sMB free %sMB  ",$1,$3,$4} END{print ""}'; done) &
-          python ace/make.py ~/.local/share/acemusic/audiocpp/test/audiocpp_server models/audio.cpp/ace-music-v1-flash-${{ matrix.size }}_0.gguf 42 song.wav
-          ffmpeg -loglevel error -y -i song.wav -b:a 256k still-empty-${{ matrix.size }}.mp3
-          ffmpeg -hide_banner -i song.wav -af loudnorm=print_format=summary -f null - 2>&1 | tail -12
+          (while sleep 120; do free -m | awk '/Mem|Swap/{printf "%s used %sMB free %sMB  ",$1,$3,$4} END{print ""}'; done) &
+          cd flash; python -m acemusic.generate --help | head -60
+          python -m acemusic.generate --backend cpp --lm-backend cpp --staged --whole-song --models ../models --bits 8 --draft-text 0 --draft-music 0 \
+            --caption "$(tr '\n' ' ' < ../ace/caption.txt)" --lyrics "$(cat ../ace/lyrics.txt)" --score ../ace/score.abc --seed 42 --out ../runs
+          cd ..; ffmpeg -loglevel error -y -i "$(find runs -name music.wav | head -1)" -b:a 256k it-is-well-free.mp3
+          ffmpeg -hide_banner -i it-is-well-free.mp3 -af loudnorm=print_format=summary -f null - 2>&1 | tail -12
+          gh release create ace-hymn-${{ github.run_id }} it-is-well-free.mp3 --latest=false --prerelease --title "ACE test, not for posting" --notes "test" --repo ${{ github.repository }}
       - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: still-empty-${{ matrix.size }}
-          path: "*.mp3"
+        if: failure()
+        with: {name: logs, path: "runs/**/logs/*"}
