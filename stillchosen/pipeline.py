@@ -155,6 +155,39 @@ def poll(cfg: dict) -> None:
         st.save(state)
 
 
+def drip(cfg: dict) -> None:
+    """Post one backlog song (status "queued") a day, in queue order. Safe to run many times a day:
+    it does nothing once a song has gone up today. A ❌ in Slack still drops a queued song."""
+    state = st.load()
+    tz, today = ZoneInfo(cfg["timezone"]), now(cfg).date()
+    for t in state["tracks"]:
+        if t.get("youtube_id") and t.get("approved_at"):
+            at = dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00"))
+            if at.astimezone(tz).date() == today:
+                print(f"[drip] {t['title']} already went up today")
+                return
+    queue = sorted((t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
+    for item in queue:
+        if slack.decision(cfg, item["slack_ts"]) == "skip":
+            item["status"] = "skipped"
+            st.save(state)
+            continue
+        print(f"[drip] posting {item['id']} {item['title']} ({len(queue)} in the queue)")
+        try:
+            publish_song_track(cfg, item)
+        finally:
+            if item.get("youtube_id"):  # it's live, even if the Short or a Slack message failed afterwards
+                item["status"] = "approved"
+                item.setdefault("approved_at", dt.datetime.utcnow().isoformat() + "Z")
+            else:  # not live: go to the back of the line, and stop after three tries
+                item["queue_tries"] = item.get("queue_tries", 0) + 1
+                item["status"] = "queued" if item["queue_tries"] < 3 else "failed"
+                item["queue_order"] = max(t["queue_order"] for t in queue) + 1
+            st.save(state)
+        return
+    print("[drip] nothing queued")
+
+
 def _footer(cfg: dict) -> str:
     y = cfg["youtube"]
     return (f"\n\n🎧 {cfg['artist']} — a new cozy lofi beat on the porch every day. Subscribe and stay a while."

@@ -184,7 +184,8 @@ SC_KIND = {
         "fans": "Anne Wilson, Zach Williams and Brandon Lake", "hashtags": "#christiancountry #christianmusic #countrygospel",
         "tags": ["christian country songs", "christian country music", "country gospel songs", "country gospel music"]},
     "Worship Song": {
-        "fans": "Elevation Worship, Maverick City Music and Brandon Lake", "hashtags": "#worship #christianmusic #worshipsongs",
+        "fans": "Elevation Worship, Maverick City Music, Bethel Music, Brandon Lake and Phil Wickham",
+        "hashtags": "#worship #christianmusic #worshipsongs",
         "tags": ["worship songs", "worship songs with lyrics", "new worship songs", "praise and worship"]},
     "Christian Rap Song": {
         "fans": "NF, Lecrae and TobyMac", "hashtags": "#christianrap #christianmusic #christianhiphop",
