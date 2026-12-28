@@ -18,6 +18,18 @@ five songs don't sound alike. Lyrics are original: vertical, simple, singable, S
 Never put artist names in Suno prompts. negative_style: country, rap, lo-fi, over-compressed, cluttered mix,
 screaming, autotune, robotic vocals.
 
+## One hymn a week (Mike, Dec 28 2026)
+One of the five is a traditional hymn in this sound, with the same long build. Only hymns listed in
+`stillchosen/data/hymns.json`, checked as public domain in the US (published 1929 or earlier), and only their original
+words and tune: no modern arrangement, chorus or added verse by a living writer. A new bridge of our own that climbs
+four times is welcome. Good fits: It Is Well, Come Thou Fount, Holy Holy Holy, Crown Him With Many Crowns, Be Thou My
+Vision, Amazing Grace, I Stand Amazed. One a week, no repeats.
+Words alone may give a different tune. To keep the real one, use `audio-covers-create` on a piano guide of the melody
+in Mike's Suno library (named "<hymn> - piano melody guide"; find it with `library-search`). If there's no guide for
+the hymn, use one that has a guide, or say so and make a fifth original instead. In song.json set hymn_credit (from
+hymns.json `credit`), so YouTube and DistroKid name the writers and nothing calls it original.
+Not usable: How Great Thou Art and current worship songs (still under copyright).
+
 ## Adding a picked song
 Get a fresh link with `audio-download`, then start `suno.yml` on main. Wait for each run to finish before starting
 the next: GitHub cancels extra waiting runs.

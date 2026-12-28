@@ -246,7 +246,7 @@ def song_short_title(song: dict) -> str:
 
 
 def _fans(k: dict, brand: str) -> str:
-    return f"🎧 For fans of {k['fans']}. Original music by {brand}, not affiliated with these artists."
+    return f"🎧 For fans of {k['fans']}. Music by {brand}, not affiliated with these artists."
 
 
 def song_chapters(sections: list[dict]) -> list[tuple[float, str]]:
@@ -270,7 +270,8 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
         x = song_seo(song)
         noun = {"Christian Country Song": "Christian country song", "Worship Song": "worship song",
                 "Christian Rap Song": "Christian rap song"}[kind]
-        lines = [f"\"{song['title']}\" is an original {noun} about {x['about']}, inspired by {song['scripture']}.",
+        what = "a big new arrangement of the classic hymn, a" if song.get("hymn_credit") else "an original"
+        lines = [f"\"{song['title']}\" is {what} {noun} about {x['about']}, inspired by {song['scripture']}.",
                  _fans(k, brand), "", song.get("description", "").strip(), "",
                  f"💬 {x['question']}",
                  f"▶️ Hear next: {HEAR_NEXT[0]} {HEAR_NEXT[1]}",
@@ -290,17 +291,25 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
         lines.append("⏱️ Song sections")
         lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
         lines.append("")
-    tail = "\n".join([f"🎵 {brand} · {song['scripture']}", cfg["youtube"]["song_disclosure"], "", hashtags])
+    tail = "\n".join([f"🎵 {brand} · {song['scripture']}", *_made(cfg, song), "", hashtags])
     return "\n".join(lines)[:4890 - len(tail)].rstrip() + "\n\n" + tail
+
+
+def _made(cfg: dict, song: dict) -> list[str]:
+    """How the song was made; public-domain hymns name their writers instead of claiming to be original."""
+    if song.get("hymn_credit"):
+        return [f"{song['hymn_credit']} (public domain). New arrangement by {cfg['brand']}, "
+                "produced with AI-assisted music tools."]
+    return [cfg["youtube"]["song_disclosure"]]
 
 
 def song_short_description(cfg: dict, song: dict) -> str:
     if song.get("persona") == "still_chosen":
         kind, k = _sc(song)
         x = song_seo(song)
-        return (f"\"{song['title']}\" by {cfg['brand']}: an original song about {x['about']} ({song['scripture']}).\n"
+        return (f"\"{song['title']}\" by {cfg['brand']}: {'the classic hymn, new and bigger,' if song.get('hymn_credit') else 'an original song'} about {x['about']} ({song['scripture']}).\n"
                 f"{_fans(k, cfg['brand'])}\n\n▶️ The full song with lyrics is on the channel.\n💬 {x['question']}\n\n"
-                f"{cfg['youtube']['song_disclosure']}\n\n{k['hashtags']}")
+                f"{chr(10).join(_made(cfg, song))}\n\n{k['hashtags']}")
     return (f"\"{song['title']}\" — full lyric video on the channel 🙏 ({song['scripture']})\n\n"
             f"{cfg['youtube']['song_disclosure']}\n\n#shorts #worship #christianmusic")
 
