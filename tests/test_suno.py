@@ -36,6 +36,8 @@ def tone(url, out):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:d=120", str(out)], check=True)
 
 
+make = song
+song = lambda n: {**make(n), **({"hymn_credit": "Words: Horatio Spafford, 1873"} if n == 4 else {})}  # noqa: E731
 for n, day in enumerate(("2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08")):
     suno.add(cfg, song(n), "https://x", day, fetch=tone, listen=lambda p: heard)
 suno.add(cfg, song(0), "https://x", "2027-01-11", fetch=tone)  # the same song twice is ignored
@@ -74,4 +76,9 @@ import zipfile  # noqa: E402
 z = zipfile.ZipFile(next((ROOT / ".local_storage" / s["eps"][0]["id"]).glob("*.zip")))
 info = z.read("RELEASE-INFO.txt").decode()
 assert "Suno, Pro" in info and "ElevenLabs" not in info and "Tidal" in info and len(z.namelist()) == 7
+assert "PUBLIC-DOMAIN" in info and "05. Song 4: Words: Horatio Spafford, 1873" in info
+from stillchosen import seo  # noqa: E402
+new, old = (seo.song_description(cfg, s["tracks"][i]["song"], "x", []) + seo.song_short_description(cfg, s["tracks"][i]["song"]) for i in (0, 4))
+assert "an original" in new and "Spafford" not in new
+assert "original" not in old.lower() and old.count("Spafford") == 2 and "classic hymn" in old
 print("SUNO CHECKS PASSED")

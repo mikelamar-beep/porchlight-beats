@@ -557,13 +557,15 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date, maker: str | None = None) -> N
         cover = art.generate(cfg, {"art_scene": ready[0]["song"]["art_scene"] if maker == "suno" else
                                   "an old open Bible resting on a rocking chair on the porch at dusk, "
                                                 "warm string lights, fireflies, misty mountains"}, tmp / "art.png")
-        lines, credits = [], []
+        lines, credits, hymns = [], [], []
         for i, t in enumerate(ready, 1):
             d = storage.get(t["tag"], tmp / t["id"])
             safe = "".join(ch for ch in t["title"] if ch.isalnum() or ch in " -'").strip()
             video.to_master(d / "audio.mp3", kit_dir / f"{i:02d} - {safe}.flac")
             if t.get("song"):
                 lines.append(f"{i:02d}. {t['title']}")
+                if t["song"].get("hymn_credit"):
+                    hymns.append(f"  {i:02d}. {t['title']}: {t['song']['hymn_credit']}")
                 credits.append(f"[{t['title']}] ({t['song']['scripture']})\n{songs.lyrics_text(t['song'])}")
             else:
                 h = hymn.by_id(t["hymn_id"])
@@ -576,6 +578,9 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date, maker: str | None = None) -> N
                 f"Type: {'EP' if len(ready) <= 6 else 'Album'}\nGenre: Christian & Gospel\n\n"
                 "Tracklist (upload in this order)\n" + "\n".join(lines) + "\n\n"
                 "Songwriter: your legal name (the songs are original). Not covers.\n"
+                + ("These are PUBLIC-DOMAIN hymns, not original songs and not licensed covers. Credit the writers below,\n"
+                   "with your legal name as arranger, and pick DistroKid's public-domain option if it asks:\n"
+                   + "\n".join(hymns) + "\n" if hymns else "") +
                 f"DistroKid AI disclosure: answer YES (music and vocals made with {'Suno, Pro' if maker == 'suno' else 'Eleven Music by ElevenLabs, commercial'}\n"
                 "plan; lyrics written with AI assistance). No explicit content.\n"
                 "Stores: untick Tidal, which turns away fully AI-made songs. Leave Spotify and Apple Music on.\n"
