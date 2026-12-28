@@ -175,6 +175,8 @@ def _next_post(cfg: dict, state: dict, n: dt.datetime) -> tuple[dict, dt.datetim
     booked = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"), key=lambda t: t["publish_on"])
     for ahead in range(b.get("days_ahead", 2) + 1):
         day = n.date() + dt.timedelta(days=ahead)
+        if day.isoformat() in b.get("skip_days", []):
+            continue
         due = [t for t in booked if t["publish_on"] <= day.isoformat()]
         count = sum(1 for g in taken if g.date() == day)
         item = due[0] if due else queue[0] if queue and count < b["per_day"] else None
