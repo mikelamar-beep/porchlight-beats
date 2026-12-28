@@ -8,35 +8,35 @@ NAME = "still_chosen"
 
 # One singer, always: a male voice. Described in plain terms (artist names aren't allowed in music prompts,
 # and the songs should sound like Still Chosen, not like anyone else).
-SINGER = ("gritty, raspy male worship leader singing full voice with joy and urgency, backed by a big gospel choir, "
-          "a powerful female co-lead on harmonies, and gang vocals")
+SINGER = ("gritty, raspy male worship leader, soulful and natural, intimate and close at first, "
+          "opening to full voice by the end, with female harmonies and a gospel choir joining as the song grows")
 
-NEGATIVE = ["country twang", "pedal steel", "fiddle", "banjo", "rap", "spoken word", "trap", "lo-fi", "mellow",
+NEGATIVE = ["country twang", "pedal steel", "fiddle", "banjo", "rap", "spoken word", "trap", "lo-fi",
             "easy listening", "soft acoustic ballad", "scratchy", "thin mix", "demo quality", "flat dynamics",
             "explicit", "auto-tune"]
 
 
 def _lane(label, bpm, weight, *styles):
     return {"label": label, "kind": "Worship Song", "bpm": bpm, "weight": weight, "negative": NEGATIVE,
-            "styles": ["high-energy modern worship", "live arena recording", *styles, "huge stadium drums",
-                       "big choir and gang vocals", "crowd singing and clapping", "explosive final chorus",
-                       "wide, loud, radio-ready mix"]}
+            "styles": ["modern worship with a long patient build", "live arena worship night", *styles, "wide dynamics",
+                       "nearly silent opening", "natural emotional vocals", "choir and crowd voices arriving late",
+                       "huge cathartic final chorus", "polished radio-ready mix"]}
 
 
-# Mike, Dec 28, 2026: big-energy worship. Mostly fast praise; even the slower lanes must erupt.
+# Mike, Dec 28, 2026: big energy, but EARNED. All-out from the first second was "too much"; songs must build up.
 STYLES = {
     "praise_anthem": _lane(
-        "explosive, jumping praise anthem", (138, 150), 4, "four-on-the-floor kick", "pounding floor toms",
-        "bright soaring electric guitars", "driving bass", "synth arps", "call and response", "massive drop"),
+        "joyful praise anthem that builds to a full-room celebration", (126, 138), 2, "half-time and hushed first verse", "kick and floor toms enter in the first chorus",
+        "bright soaring electric guitars", "driving bass", "call and response bridge", "claps and voices breakdown"),
     "gospel_praise": _lane(
-        "raw, packed-room gospel praise", (104, 124), 3, "stomping gospel groove", "Hammond organ", "live piano",
-        "handclaps", "choir call and response", "shouted ad-libs", "vamp that keeps building"),
+        "raw, packed-room gospel praise", (70, 90), 3, "soulful gospel groove", "Hammond organ", "live piano",
+        "one voice at first", "handclaps later", "choir call and response", "vamp that keeps building"),
     "youth_anthem": _lane(
-        "bright, euphoric young-adult worship anthem", (124, 138), 2, "euphoric synth lead", "sidechained pads",
-        "tight punchy drums", "shouted hook", "half-time breakdown into a huge drop"),
+        "bright, euphoric young-adult worship anthem", (116, 128), 1, "airy pads and muted guitar at first", "euphoric synth lead later",
+        "tight punchy drums from the second verse", "singable hook", "breakdown into a huge last chorus"),
     "arena_build": _lane(
-        "arena worship anthem that climbs to a giant bridge", (72, 80), 3, "soaring delay guitars", "thunderous toms",
-        "hushed opening that ignites by the first chorus", "relentless building bridge", "key lift"),
+        "arena worship anthem that climbs to a giant bridge", (70, 78), 4, "soft piano and pads opening", "delay guitars", "thunderous toms late",
+        "first chorus held back", "relentless building bridge", "key lift"),
 }
 VOICES = [SINGER]
 
@@ -72,15 +72,15 @@ Write WORSHIP, not storytelling:
   Then respond: praise, surrender, thanks, trust.
 - Short, open, singable lines with long vowels. Few words, said with weight. Repetition is good.
 - The chorus is a simple declaration or prayer people could sing by the second time they hear it.
-- BIG ENERGY is the whole point: this should make a packed arena jump, clap and shout. Never mellow or hymn-like.
-- For the fast sounds: open with a gang-vocal shout or chant, drive from the first line, claps in the pre-chorus, and
-  follow the chorus with a short shouted Post-Chorus (the title or the name of Jesus). Drop to claps and voices before
-  the bridge, then build it with call and response (put the crowd's echo in parentheses) into an explosive final chorus.
-- For the arena build sound: one hushed verse, then ignite by the first chorus and keep climbing to a giant bridge.
+- BIG energy, but EARNED. Never start loud: all the energy right out of the gate feels like too much. Every song climbs.
+- The climb: Verse 1 nearly silent, one voice. First Chorus held back (it may be only half the chorus). Verse 2 brings
+  in the band. Second Chorus opens up. Pull back again to almost nothing, then a Bridge that starts whispered and adds
+  harmonies, toms, choir and crowd on each repeat, into a huge Final Chorus and a soaring tag on the title or the name
+  of Jesus. Then let it fall away. No chants, shouting or gang vocals before the bridge.
 - The bridge is the peak: 2-4 short, shoutable lines, repeated and building, like a room that won't stop singing.
 - Corporate and declarative: "we" and "our" as much as "I". Victory, freedom, joy, awe, the name of Jesus.
-- Write each section's "feel" with the energy in it, e.g. "crowd roar, pounding toms" -> "driving" -> "claps, rising"
-  -> "huge, everyone singing" -> "claps and voices only" -> "relentless build, shouting" -> "explosive drop, key lift".
+- Write each section's "feel" as that climb, e.g. "one voice, almost whispered" -> "held back, tender" -> "guitars and
+  soft toms enter" -> "opening up, full band" -> "whispered again" -> "choir joins, building" -> "huge, everyone singing".
 
 Hard rules (never break these):
 - NEVER use any names. No place names (Bible places are fine). Names of God and Jesus are always welcome.
