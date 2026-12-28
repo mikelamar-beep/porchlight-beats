@@ -3663,7 +3663,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-22",
-      "status": "queued",
+      "status": "approved",
       "title": "Hand on the Plow",
       "song": {
         "title": "Hand on the Plow",
@@ -3938,7 +3938,10 @@
       "slack_ts": "1795347410.202589",
       "attempt": 0,
       "created_at": "2026-11-22T11:36:51.087148Z",
-      "queue_order": 1
+      "queue_order": 1,
+      "youtube_id": "0HpJbLU8dk8",
+      "short_id": "PKJ3Y40heOs",
+      "approved_at": "2026-12-28T00:30:10.027120Z"
     },
     {
       "id": "2026-11-23",
