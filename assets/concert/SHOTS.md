@@ -6,6 +6,9 @@ Every prompt ends with: "deep blacks, natural film grain, real live concert phot
 Rules: fictional adults only; faces dark, turned away or small; no real artist, church or venue; no lettering, logos,
 skulls or graphics on shirts; check hands, faces and instruments before adding. A clip needs its first ~2.5 s clean.
 
+Mike, later Dec 28: still not big enough energy. Every new shot needs motion and joy: jumping, shouting, claps overhead,
+confetti, strobes, sprinting light. At most 2 more calm shots in total.
+
 | # | shot | energy |
 |---|---|---|
 | 1 | massive arena at its peak: huge abstract gold and white LED wall, band and six singers across a wide stage, thousands jumping with hands raised | big |

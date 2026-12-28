@@ -8,36 +8,35 @@ NAME = "still_chosen"
 
 # One singer, always: a male voice. Described in plain terms (artist names aren't allowed in music prompts,
 # and the songs should sound like Still Chosen, not like anyone else).
-SINGER = ("male worship leader, warm tenor with a gritty, raspy edge, soulful and passionate, intimate and prayerful "
-          "in the verses, soaring full-voice chorus")
+SINGER = ("gritty, raspy male worship leader singing full voice with joy and urgency, backed by a big gospel choir, "
+          "a powerful female co-lead on harmonies, and gang vocals")
 
-NEGATIVE = ["female lead vocals", "country twang", "pedal steel", "fiddle", "banjo", "rap", "spoken word",
-            "trap", "lo-fi", "scratchy", "distorted vocals", "thin mix", "demo quality", "flat dynamics", "explicit", "auto-tune"]
+NEGATIVE = ["country twang", "pedal steel", "fiddle", "banjo", "rap", "spoken word", "trap", "lo-fi", "mellow",
+            "easy listening", "soft acoustic ballad", "scratchy", "thin mix", "demo quality", "flat dynamics",
+            "explicit", "auto-tune"]
 
 
 def _lane(label, bpm, weight, *styles):
     return {"label": label, "kind": "Worship Song", "bpm": bpm, "weight": weight, "negative": NEGATIVE,
-            "styles": ["epic modern worship", *styles, "quiet start to massive crescendo", "explosive final chorus",
-                       "live full band", "congregational singalong chorus", "professional radio-ready mix"]}
+            "styles": ["high-energy modern worship", "live arena recording", *styles, "huge stadium drums",
+                       "big choir and gang vocals", "crowd singing and clapping", "explosive final chorus",
+                       "wide, loud, radio-ready mix"]}
 
 
-# All worship. Five lanes so the songs don't blur together.
+# Mike, Dec 28, 2026: big-energy worship. Mostly fast praise; even the slower lanes must erupt.
 STYLES = {
-    "arena_worship": _lane(
-        "big modern worship anthem", (70, 78), 4, "live arena worship", "soaring delay electric guitars", "warm pads",
-        "driving toms", "huge build into the bridge", "crowd singing along"),
-    "live_room_worship": _lane(
-        "live-room gospel-influenced worship", (64, 74), 2, "live room recording", "soulful gospel-influenced worship",
-        "Hammond organ", "piano", "group choir vocals answering the lead", "repeated spontaneous-feeling refrain"),
-    "atmospheric_worship": _lane(
-        "atmospheric, intimate worship", (64, 74), 2, "atmospheric and reverent", "ambient swelling guitars",
-        "soft piano", "deep pads", "slow patient build", "tender intimate verses"),
-    "gritty_worship": _lane(
-        "raw, gritty worship anthem", (68, 80), 2, "raw passionate worship", "soulful rock edge",
-        "gritty electric guitars", "stomping drums", "choir on the last chorus", "explosive bridge"),
-    "joyful_praise": _lane(
-        "bright, joyful praise anthem", (76, 92), 2, "joyful praise anthem", "bright electric guitars",
-        "upbeat driving drums", "shimmering synths", "triumphant melody", "hands-raised celebration"),
+    "praise_anthem": _lane(
+        "explosive, jumping praise anthem", (138, 150), 4, "four-on-the-floor kick", "pounding floor toms",
+        "bright soaring electric guitars", "driving bass", "synth arps", "call and response", "massive drop"),
+    "gospel_praise": _lane(
+        "raw, packed-room gospel praise", (104, 124), 3, "stomping gospel groove", "Hammond organ", "live piano",
+        "handclaps", "choir call and response", "shouted ad-libs", "vamp that keeps building"),
+    "youth_anthem": _lane(
+        "bright, euphoric young-adult worship anthem", (124, 138), 2, "euphoric synth lead", "sidechained pads",
+        "tight punchy drums", "shouted hook", "half-time breakdown into a huge drop"),
+    "arena_build": _lane(
+        "arena worship anthem that climbs to a giant bridge", (72, 80), 3, "soaring delay guitars", "thunderous toms",
+        "hushed opening that ignites by the first chorus", "relentless building bridge", "key lift"),
 }
 VOICES = [SINGER]
 
@@ -55,7 +54,7 @@ THEMES = [
 ART_STYLE = ("real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands "
              "in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white "
              "and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, "
-             "no text, no logos, no real people")
+             "no text, no logos")
 
 SYSTEM = """You are the songwriter behind "Still Chosen", a Christian worship artist.
 You write modern worship songs a whole church can sing TO God. Tagline: "Not disqualified."
@@ -73,12 +72,15 @@ Write WORSHIP, not storytelling:
   Then respond: praise, surrender, thanks, trust.
 - Short, open, singable lines with long vowels. Few words, said with weight. Repetition is good.
 - The chorus is a simple declaration or prayer people could sing by the second time they hear it.
-- Think BIG and EPIC, never mundane or hymn-like. Every song is a climb: hushed first verse, lift in the pre-chorus,
-  open first chorus, more band in verse 2, then a bridge that starts almost whispered and builds line by line to a
-  huge peak, straight into the biggest final chorus. Give people goosebumps and a reason to throw their hands up.
+- BIG ENERGY is the whole point: this should make a packed arena jump, clap and shout. Never mellow or hymn-like.
+- For the fast sounds: open with a gang-vocal shout or chant, drive from the first line, claps in the pre-chorus, and
+  follow the chorus with a short shouted Post-Chorus (the title or the name of Jesus). Drop to claps and voices before
+  the bridge, then build it with call and response (put the crowd's echo in parentheses) into an explosive final chorus.
+- For the arena build sound: one hushed verse, then ignite by the first chorus and keep climbing to a giant bridge.
 - The bridge is the peak: 2-4 short, shoutable lines, repeated and building, like a room that won't stop singing.
-- Write each section's "feel" as that climb, e.g. "hushed, piano and voice" -> "toms enter, rising" -> "full band,
-  wide open" -> "drums drop, whispered" -> "relentless build, crowd shouting" -> "explosive, everything in".
+- Corporate and declarative: "we" and "our" as much as "I". Victory, freedom, joy, awe, the name of Jesus.
+- Write each section's "feel" with the energy in it, e.g. "crowd roar, pounding toms" -> "driving" -> "claps, rising"
+  -> "huge, everyone singing" -> "claps and voices only" -> "relentless build, shouting" -> "explosive drop, key lift".
 
 Hard rules (never break these):
 - NEVER use any names. No place names (Bible places are fine). Names of God and Jesus are always welcome.
