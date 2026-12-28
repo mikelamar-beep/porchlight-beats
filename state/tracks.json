@@ -6444,7 +6444,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-12-03",
-      "status": "queued",
+      "status": "approved",
       "title": "Known and Chosen",
       "song": {
         "title": "Known and Chosen",
@@ -6712,7 +6712,10 @@
       "attempt": 0,
       "created_at": "2026-12-03T13:12:12.921957Z",
       "ep_id": "hymn-ep-2",
-      "queue_order": 3
+      "queue_order": 3,
+      "youtube_id": "791bCI_pmlo",
+      "short_id": "XJEAa2lvKCo",
+      "approved_at": "2026-12-28T01:54:02.078525Z"
     },
     {
       "id": "2026-12-04",
