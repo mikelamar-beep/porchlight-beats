@@ -159,47 +159,79 @@ def poll(cfg: dict) -> None:
         st.save(state)
 
 
-def drip(cfg: dict) -> None:
-    """Post the next backlog song (status "queued"), up to backlog.per_day a day and at least backlog.gap_hours
-    apart. Safe to run as often as you like. A ❌ in Slack still drops a queued song."""
-    state = st.load()
-    tz, n = ZoneInfo(cfg["timezone"]), now(cfg)
-    suno.weekly_playlist(cfg, state, n.date())
-    due = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"
-                  and t["publish_on"] <= n.date().isoformat()), key=lambda t: t["publish_on"])
-    posted = [dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00")).astimezone(tz)
-              for t in state["tracks"] if t.get("youtube_id") and t.get("approved_at")]
-    today = sum(1 for p in posted if p.date() == n.date())
-    if today >= cfg["backlog"]["per_day"] and not due:
-        print(f"[drip] {today} songs already went up today")
-        return
-    if posted and n - max(posted) < dt.timedelta(hours=cfg["backlog"]["gap_hours"]) \
-            and os.environ.get("STILLCHOSEN_FORCE") != "1":
-        print("[drip] too soon after the last song")
-        return
+def _golive(t: dict) -> dt.datetime | None:
+    """When a song is (or will be) public."""
+    when = t.get("publish_at") or t.get("approved_at")
+    return dt.datetime.fromisoformat(when.replace("Z", "+00:00")) if t.get("youtube_id") and when else None
+
+
+def _next_post(cfg: dict, state: dict, n: dt.datetime) -> tuple[dict, dt.datetime] | None:
+    """The next song to upload and the time YouTube should release it. The weekday song gets its own day;
+    queued songs fill up to per_day around it."""
+    b, tz = cfg["backlog"], ZoneInfo(cfg["timezone"])
+    gap = dt.timedelta(hours=b["gap_hours"])
+    taken = [g.astimezone(tz) for t in state["tracks"] if (g := _golive(t))]
     queue = sorted((t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
-    for item in due + queue:  # the new weekday song always goes first
+    booked = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"), key=lambda t: t["publish_on"])
+    for ahead in range(b.get("days_ahead", 2) + 1):
+        day = n.date() + dt.timedelta(days=ahead)
+        due = [t for t in booked if t["publish_on"] <= day.isoformat()]
+        count = sum(1 for g in taken if g.date() == day)
+        item = due[0] if due else queue[0] if queue and count < b["per_day"] else None
+        if not item:
+            continue
+        for hm in b["times"]:
+            at = dt.datetime.combine(day, dt.time.fromisoformat(hm), tz)
+            if at > n + dt.timedelta(minutes=20) and all(abs(at - g) >= gap for g in taken):
+                return item, at
+        if due and ahead == 0 and all(abs(n - g) >= dt.timedelta(minutes=30) for g in taken):
+            return item, n  # its day is nearly over: post it right away rather than a day late
+    return None
+
+
+def drip(cfg: dict) -> None:
+    """Upload upcoming songs early (up to backlog.days_ahead) and let YouTube release each at its time, so a
+    late or missed GitHub run doesn't cost a day. Safe to run as often as you like."""
+    state, tz = st.load(), ZoneInfo(cfg["timezone"])
+    suno.weekly_playlist(cfg, state, now(cfg).date())
+    force = os.environ.get("STILLCHOSEN_FORCE") == "1"
+    for _ in range(1 if force else cfg["backlog"].get("max_uploads", 3)):
+        n = now(cfg)
+        found = _next_post(cfg, state, n)
+        if force:  # one song, public now
+            ready = [t for t in state["tracks"] if t.get("status") == "scheduled"
+                     and t["publish_on"] <= n.date().isoformat()] or sorted(
+                (t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
+            found = (ready[0], n) if ready else None
+        if not found:
+            print("[drip] nothing to upload")
+            return
+        item, at = found
         waiting = item["status"]
         if slack.decision(cfg, item["slack_ts"]) == "skip":
             item["status"] = "skipped"
             st.save(state)
             continue
-        print(f"[drip] posting {item['id']} {item['title']} ({len(queue)} in the queue)")
+        item.pop("publish_at", None)
+        if at > n:
+            item["publish_at"] = at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        print(f"[drip] uploading {item['id']} {item['title']} for {at.astimezone(tz):%a %b %d %H:%M}")
         try:
             publish_song_track(cfg, item)
         finally:
-            if item.get("youtube_id"):  # it's live, even if the Short or a Slack message failed afterwards
+            if item.get("youtube_id"):  # it's up, even if the Short or a Slack message failed afterwards
                 item["status"] = "approved"
                 item.setdefault("approved_at", dt.datetime.utcnow().isoformat() + "Z")
-            else:  # not live: go to the back of the line, and stop after three tries
+            else:  # not up: go to the back of the line, and stop after three tries
+                item.pop("publish_at", None)
                 item["queue_tries"] = item.get("queue_tries", 0) + 1
                 item["status"] = waiting if item["queue_tries"] < 3 else "failed"
                 if waiting == "queued":
-                    item["queue_order"] = max(t["queue_order"] for t in queue) + 1
+                    item["queue_order"] = max(t.get("queue_order", 0) for t in state["tracks"]) + 1
             st.save(state)
         suno.weekly_playlist(cfg, state, n.date())
-        return
-    print("[drip] nothing queued")
+        if not item.get("youtube_id"):
+            return  # YouTube is refusing uploads for now (often the daily limit); the next run tries again
 
 
 def _footer(cfg: dict) -> str:
@@ -216,7 +248,7 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
     ts = item["slack_ts"]
     if cfg["youtube"].get("mode") == "api":
         try:
-            vid = youtube.upload(cfg, mp4, title, desc, tags, thumb)
+            vid = youtube.upload(cfg, mp4, title, desc, tags, thumb, publish_at=item.get("publish_at"))
         except Exception as e:  # never lose an approved video: fall back to the manual hand-off
             print(f"[youtube] upload failed: {e!r}")
             slack.post(f"⚠️ YouTube upload failed ({str(e)[:180]}). Here's the manual version instead.", ts)
@@ -225,8 +257,13 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
             return
         item["youtube_id"] = vid
         msg = f"✅ Live on YouTube: https://youtu.be/{vid}"
+        if item.get("publish_at"):
+            at = dt.datetime.fromisoformat(item["publish_at"].replace("Z", "+00:00")).astimezone(ZoneInfo(cfg["timezone"]))
+            msg = (f"🗓️ Uploaded. YouTube makes it public {at:%A, %b %d at %I:%M %p}: https://youtu.be/{vid}\n"
+                   f"To stop it, delete it at https://studio.youtube.com/video/{vid}/edit")
         if short:
-            sid = youtube.upload(cfg, short["mp4"], short["title"], short["desc"], short["tags"])
+            sid = youtube.upload(cfg, short["mp4"], short["title"], short["desc"], short["tags"],
+                                 publish_at=item.get("publish_at"))
             item["short_id"] = sid
             msg += f"\n📱 Short: https://youtube.com/shorts/{sid}"
         slack.post(msg, ts)

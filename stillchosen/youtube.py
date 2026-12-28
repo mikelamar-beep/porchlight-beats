@@ -49,7 +49,7 @@ def clean_tags(tags: list[str], limit: int = 480) -> list[str]:
 
 
 def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str],
-           thumb: Path | None = None) -> str:
+           thumb: Path | None = None, publish_at: str | None = None) -> str:
     if dry_run():
         return "DRYRUN_VIDEO_ID"
     from googleapiclient.errors import HttpError
@@ -65,6 +65,9 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
                    "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},   # YouTube's altered/synthetic content disclosure
     }
+
+    if publish_at:  # YouTube keeps it private and releases it at this time
+        body["status"].update(privacyStatus="private", publishAt=publish_at)
 
     def _insert(b):
         req = yt.videos().insert(part="snippet,status", body=b,

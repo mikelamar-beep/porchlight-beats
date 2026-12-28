@@ -58,11 +58,13 @@ slack.decision = lambda cfg, ts: None
 youtube.create_playlist = lambda cfg, title, d: added.append(title) or "PL1"
 youtube.add_to_playlist = lambda cfg, p, v: added.append(v)
 run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
-run("2027-01-03T12:00:00")
-assert posted == ["old"]                                       # nothing goes up before its day
-for d in range(4, 9):
-    run(f"2027-01-0{d}T08:00:00"); run(f"2027-01-0{d}T12:00:00")  # noqa: E702
-    assert posted[-1] == f"2027-01-0{d}-w" and len(posted) == d - 2 and bool(added) == (d == 8)
+for d in range(3, 9):
+    run(f"2027-01-0{d}T12:00:00")
+    assert bool(added) == (d == 8), d
+assert sorted(posted) == sorted(["old"] + [f"2027-01-0{d}-w" for d in range(4, 9)])
+for t in st.load()["tracks"]:                                   # uploaded early, public at 9:30 on its own day
+    if t["id"] != "old":
+        assert t["publish_at"] == t["publish_on"] + "T14:30:00Z", t
 assert added[0] == "New Worship Songs | Week of Jan 4-8, 2027 | Still Chosen" and len(added) == 6
 run("2027-01-09T12:00:00")
 assert len(added) == 6                                         # one playlist a week
