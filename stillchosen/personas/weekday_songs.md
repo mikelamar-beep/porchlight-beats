@@ -18,17 +18,13 @@ five songs don't sound alike. Lyrics are original: vertical, simple, singable, S
 Never put artist names in Suno prompts. negative_style: country, rap, lo-fi, over-compressed, cluttered mix,
 screaming, autotune, robotic vocals.
 
-## One hymn a week (Mike, Dec 28 2026)
-One of the five is a traditional hymn in this sound, with the same long build. Only hymns listed in
-`stillchosen/data/hymns.json`, checked as public domain in the US (published 1929 or earlier), and only their original
-words and tune: no modern arrangement, chorus or added verse by a living writer. A new bridge of our own that climbs
-four times is welcome. Good fits: It Is Well, Come Thou Fount, Holy Holy Holy, Crown Him With Many Crowns, Be Thou My
-Vision, Amazing Grace, I Stand Amazed. One a week, no repeats.
-Words alone may give a different tune. To keep the real one, use `audio-covers-create` on a piano guide of the melody
-in Mike's Suno library (named "<hymn> - piano melody guide"; find it with `library-search`). If there's no guide for
-the hymn, use one that has a guide, or say so and make a fifth original instead. In song.json set hymn_credit (from
-hymns.json `credit`), so YouTube and DistroKid name the writers and nothing calls it original.
-Not usable: How Great Thou Art and current worship songs (still under copyright).
+## Hymns: on hold, don't generate them
+Mike wants one traditional hymn a week in this sound. On Dec 28 2026 Suno refused "It Is Well" (1873) twice and
+"Come Thou Fount" (1758) once as "copyrighted material", although both are public domain. Refused calls cost nothing.
+Don't keep testing hymns or disguise the words to get past the filter. Until Mike decides otherwise, make all five
+songs originals. If he picks hymn-inspired originals: new words and tune of our own on the hymn's theme, called original,
+never using the hymn's title or lines. If a real hymn ever does get made, set hymn_credit in song.json (from
+hymns.json `credit`) so nothing calls it original.
 
 ## Adding a picked song
 Get a fresh link with `audio-download`, then start `suno.yml` on main. Wait for each run to finish before starting
