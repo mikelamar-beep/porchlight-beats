@@ -229,12 +229,63 @@ def _lyric_layer(path: Path, w: int, h: int, lines: list[str], header: str, size
     return _text_layer(path, w, h, spec)
 
 
+LIVE_FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Anton-Regular.ttf"
+
+
+def live_captions(sections: list[dict], most: int = 4) -> list[dict]:
+    """Split long sections so at most `most` lines show at once, timed by how much there is to sing."""
+    out = []
+    for s in sections:
+        lines = s["lines"]
+        n = max(1, -(-len(lines) // most))
+        per = -(-len(lines) // n) if lines else 0
+        groups = [lines[i:i + per] for i in range(0, len(lines), per)] if lines else []
+        weight, clock = sum(len(x) for x in lines) or 1, s["start"]
+        for g in groups:
+            end = clock + (s["end"] - s["start"]) * sum(len(x) for x in g) / weight
+            out.append({**s, "lines": g, "start": clock, "end": end})
+            clock = end
+    return out
+
+
+def _live_lyric_layer(path: Path, w: int, h: int, lines: list[str]) -> Path:
+    """Bold lyrics low on the screen over a soft shadow, so the concert stays visible."""
+    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+    size = int(h * (0.036 if h > w else 0.058))
+    font = ImageFont.truetype(str(LIVE_FONT), size)
+    rows = [r for ln in lines for r in _wrap(ln.upper(), 60 if w > h else 29)]
+    step, floor = int(size * 1.32), int(h * (0.80 if h > w else 0.90))
+    top = floor - step * len(rows)
+    shade = Image.new("L", (1, h), 0)
+    for y in range(h):
+        up = (y - (top - h * 0.16)) / (h * 0.22)
+        shade.putpixel((0, y), int(165 * min(1.0, max(0.0, up))))
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    img.putalpha(shade.resize((w, h)))
+    glow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    draw, sharp = ImageDraw.Draw(glow), []
+    for i, row in enumerate(rows):
+        x = (w - draw.textlength(row, font=font)) / 2
+        draw.text((x, top + i * step + 3), row, font=font, fill=(0, 0, 0, 230))
+        sharp.append((x, top + i * step, row))
+    img = Image.alpha_composite(img, glow.filter(ImageFilter.GaussianBlur(size * 0.12)))
+    draw = ImageDraw.Draw(img)
+    for x, y, row in sharp:
+        draw.text((x, y), row, font=font, fill=(255, 255, 255, 250))
+    img.save(path)
+    return path
+
+
 def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict], title: str, artist: str,
                        size: tuple[int, int] = (1920, 1080), start: float = 0.0, seconds: float | None = None,
-                       vertical_title: str | None = None) -> Path:
+                       vertical_title: str | None = None, footage: Path | None = None) -> Path:
     """Lyric video: the song's artwork, dimmed, with each section's lyrics shown while it plays.
-    sections: [{start, end, name, lines}]. With start/seconds it renders an excerpt (used for Shorts)."""
+    sections: [{start, end, name, lines}]. With start/seconds it renders an excerpt (used for Shorts).
+    footage: a silent video to use as the background instead of the still artwork."""
     W, H = size
+    if footage:
+        sections = live_captions(sections)
     total = seconds if seconds is not None else duration(audio) - start
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -251,15 +302,17 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
                                     str(int(H * (0.1 if H > W else 0.09))))] if (vertical_title or W > H) else [])
         artist_layer = _text_layer(tmp / "artist.png", W, H,
                                    [(artist, int(H * 0.028), "center", str(-int(H * (0.05 if H > W else 0.06))))])
-        inputs = ["-loop", "1", "-framerate", "24", "-i", str(bg), "-i", str(title_layer), "-i", str(artist_layer)]
+        back = ["-i", str(footage)] if footage else ["-loop", "1", "-framerate", "24", "-i", str(bg)]
+        inputs = [*back, "-i", str(title_layer), "-i", str(artist_layer)]
         chain, last = [], "[0:v]"
         idx = 3
         win0, win1 = start, start + total
         shown = [s for s in sections if s["lines"] and s["end"] > win0 and s["start"] < win1]
         for k, s in enumerate(shown):
-            lay = _lyric_layer(tmp / f"l{k}.png", W, H, s["lines"], "", int(H * (0.034 if H > W else 0.05)))
+            lay = _live_lyric_layer(tmp / f"l{k}.png", W, H, s["lines"]) if footage else \
+                _lyric_layer(tmp / f"l{k}.png", W, H, s["lines"], "", int(H * (0.034 if H > W else 0.05)))
             inputs += ["-i", str(lay)]
-            a, b = max(0.0, s["start"] - start - 0.3), min(total, s["end"] - start - 0.2)
+            a, b = max(0.0, s["start"] - start - 0.3), min(total, s["end"] - start - 0.3)
             chain.append(f"{last}[{idx}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{k}]")
             last = f"[o{k}]"
             idx += 1
@@ -272,7 +325,8 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
             af = f"afade=t=in:d=0.8,afade=t=out:st={max(0.0, total - 2.0):.2f}:d=2," + af
         _run(inputs + ["-ss", f"{start:.2f}", "-t", f"{total:.2f}", "-i", str(audio),
                        "-filter_complex", ";".join(chain), "-map", "[v]", "-map", f"{idx}:a", "-af", af,
-                       "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "20", "-r", "24",
+                       "-c:v", "libx264", "-preset", "veryfast", *([] if footage else ["-tune", "stillimage"]), "-crf", "20",
+                       "-r", "24",
                        "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out)])
     return out
 

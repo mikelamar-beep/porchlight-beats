@@ -10,7 +10,7 @@ import zipfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from . import art, concept, hymn, music, seo, slack, songs, state as st, video, youtube
+from . import art, concept, concert, hymn, music, seo, slack, songs, state as st, video, youtube
 from .storage import get_storage
 
 
@@ -665,17 +665,23 @@ def publish_song_track(cfg: dict, item: dict) -> None:
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         get_storage().get(item["tag"], tmp)
+        live = song.get("persona") == "still_chosen" and concert.ready(cfg)
+        footage = concert.background(sections, 0.0, video.duration(tmp / "audio.mp3") + 0.2, (1920, 1080),
+                                     tmp / "live.mp4", item["id"]) if live else None
         mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", sections,
-                                       song["title"], cfg["brand"])
+                                       song["title"], cfg["brand"], footage=footage)
         thumb = (video.hook_thumbnail(tmp / "art.png", tmp / "thumb.jpg", seo.song_seo(song)["thumb_text"])
                  if song.get("persona") == "still_chosen" else
                  video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO"))
         c0 = next((c for c in sections if "chorus" in c["name"].lower()), sections[min(1, len(sections) - 1)])
         short_len = min(cfg["shorts"].get("seconds", 45), max(20.0, c0["end"] - c0["start"] + 6))
+        short_at = max(0.0, c0["start"] - 1.5)
+        short_footage = concert.background(sections, short_at, short_len + 0.2, (1080, 1920), tmp / "live-short.mp4",
+                                           item["id"] + "-short") if live else None
         short_mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", sections,
                                              song["title"], cfg["brand"], size=(1080, 1920),
-                                             start=max(0.0, c0["start"] - 1.5), seconds=short_len,
-                                             vertical_title=song["title"])
+                                             start=short_at, seconds=short_len,
+                                             vertical_title=song["title"], footage=short_footage)
         chapters = seo.song_chapters(sections)
         title = seo.song_title(song, cfg["brand"])
         desc = seo.song_description(cfg, song, songs.lyrics_text(song), chapters)

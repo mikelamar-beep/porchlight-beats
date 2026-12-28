@@ -1,0 +1,25 @@
+"""python tests/test_concert.py — concert footage covers the song exactly, varies, and matches its energy."""
+import json, sys, tempfile  # noqa: E401
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from stillchosen import concert, video  # noqa: E402
+names = ["Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Chorus", "Bridge", "Final Chorus", "Outro"]
+secs = [{"name": n, "start": 12.0 + 25 * i, "end": 34.0 + 25 * i, "lines": ["la"]} for i, n in enumerate(names)]
+lib = concert.library()
+assert lib and all(set(s["energy"]) <= {"calm", "build", "big"} for s in lib)
+tl = concert.timeline(secs, 0, 230)
+assert tl[0][0] == 0 and tl[-1][1] == 230 and all(a[1] == b[0] for a, b in zip(tl, tl[1:]))
+assert [e for *_, e in tl] == ["calm", "calm", "build", "big", "build", "big", "big", "big", "calm"]
+shots = [{"file": f"{i}.jpg", "path": Path(f"{i}.jpg"), "energy": ["calm", "build", "big"]} for i in range(12)]
+p = concert.plan(secs, 0, 230, shots, "x")
+assert abs(sum(s["seconds"] for s in p) - 230) < 1e-6 and all(a["path"] != b["path"] for a, b in zip(p, p[1:]))
+assert p == concert.plan(secs, 0, 230, shots, "x") and len({s["path"] for s in p}) == 12
+assert concert.timeline(secs, 62, 45)[0][2] == "big"
+assert not concert.ready({}) and not concert.ready({"concert": {"enabled": True, "min_shots": 999}})
+caps = video.live_captions([{"name": "Verse", "start": 10, "end": 30, "lines": ["one two three"] * 8}])
+assert [len(c["lines"]) for c in caps] == [4, 4] and caps[0]["end"] == caps[1]["start"] == 20 and caps[-1]["end"] == 30
+with tempfile.TemporaryDirectory() as td:
+    out = concert.background(secs, 60.5, 10, (540, 960), Path(td) / "v.mp4", "t")
+    assert abs(video.duration(out) - 10) < 0.1
+print("CONCERT CHECKS PASSED")

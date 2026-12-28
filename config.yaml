@@ -72,6 +72,10 @@ shorts:                     # a 45-second vertical Short with every approved son
   enabled: true
   seconds: 45
 
+concert:                    # live-worship-night videos cut from the shots in assets/concert
+  enabled: true
+  min_shots: 10             # keep the artwork look until there's enough variety
+
 compilations:
   minutes: 60               # target length of each compilation video
   min_tracks: 3             # approved hymns needed before compilations start
