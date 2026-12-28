@@ -11,6 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import art, concept, concert, hymn, music, seo, slack, songs, state as st, video, youtube
+from . import suno
 from .storage import get_storage
 
 
@@ -35,7 +36,9 @@ def daily(cfg: dict) -> None:
     state = st.load()
     today = n.date().isoformat()
     dailies = [t for t in state["tracks"] if t["date"] == today and not t.get("preview")]
-    if dailies and not forced:
+    if cfg["music"].get("provider") == "suno":
+        print("[daily] songs come from Suno (suno.yml); only compilations and the Sunday kit run here")
+    elif dailies and not forced:
         print(f"[daily] track for {today} already exists")
     else:
         # A forced re-make replaces today's earlier version(s) and needs a fresh asset tag.
@@ -51,8 +54,9 @@ def daily(cfg: dict) -> None:
             compilation(cfg, state, n.date(), theme)
             st.save(state)
         if n.weekday() == cfg["schedule"]["weekly_weekday"]:
-            hymn_ep(cfg, state, n.date())
-            st.save(state)
+            for maker in ("suno", None):
+                hymn_ep(cfg, state, n.date(), maker)
+                st.save(state)
     elif n.weekday() == cfg["schedule"]["weekly_weekday"]:
         weekly(cfg, state, n.date())
         st.save(state)
@@ -160,10 +164,13 @@ def drip(cfg: dict) -> None:
     apart. Safe to run as often as you like. A ❌ in Slack still drops a queued song."""
     state = st.load()
     tz, n = ZoneInfo(cfg["timezone"]), now(cfg)
+    suno.weekly_playlist(cfg, state, n.date())
+    due = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"
+                  and t["publish_on"] <= n.date().isoformat()), key=lambda t: t["publish_on"])
     posted = [dt.datetime.fromisoformat(t["approved_at"].replace("Z", "+00:00")).astimezone(tz)
               for t in state["tracks"] if t.get("youtube_id") and t.get("approved_at")]
     today = sum(1 for p in posted if p.date() == n.date())
-    if today >= cfg["backlog"]["per_day"]:
+    if today >= cfg["backlog"]["per_day"] and not due:
         print(f"[drip] {today} songs already went up today")
         return
     if posted and n - max(posted) < dt.timedelta(hours=cfg["backlog"]["gap_hours"]) \
@@ -171,7 +178,8 @@ def drip(cfg: dict) -> None:
         print("[drip] too soon after the last song")
         return
     queue = sorted((t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
-    for item in queue:
+    for item in due + queue:  # the new weekday song always goes first
+        waiting = item["status"]
         if slack.decision(cfg, item["slack_ts"]) == "skip":
             item["status"] = "skipped"
             st.save(state)
@@ -185,9 +193,11 @@ def drip(cfg: dict) -> None:
                 item.setdefault("approved_at", dt.datetime.utcnow().isoformat() + "Z")
             else:  # not live: go to the back of the line, and stop after three tries
                 item["queue_tries"] = item.get("queue_tries", 0) + 1
-                item["status"] = "queued" if item["queue_tries"] < 3 else "failed"
-                item["queue_order"] = max(t["queue_order"] for t in queue) + 1
+                item["status"] = waiting if item["queue_tries"] < 3 else "failed"
+                if waiting == "queued":
+                    item["queue_order"] = max(t["queue_order"] for t in queue) + 1
             st.save(state)
+        suno.weekly_playlist(cfg, state, n.date())
         return
     print("[drip] nothing queued")
 
@@ -525,12 +535,14 @@ def publish_compilation(cfg: dict, item: dict) -> None:
         _deliver(cfg, item, mp4, thumb, item["title"], desc, tags)
 
 
-def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
-    """Sunday Spotify/DistroKid kit from this week's new hymns."""
-    if any(e.get("created") == day.isoformat() for e in state["eps"]):
+def hymn_ep(cfg: dict, state: dict, day: dt.date, maker: str | None = None) -> None:
+    """Sunday Spotify/DistroKid kit from this week's new songs. Suno songs and older ones are separate releases."""
+    if any(e.get("created") == day.isoformat() and e.get("maker") == maker for e in state["eps"]):
         return
     w = cfg["weekly"]
-    ready = [t for t in _hymn_library(state) if not t.get("ep_id")][:14]
+    ready = [t for t in _hymn_library(state) if not t.get("ep_id") and t.get("maker") == maker][:14]
+    if not ready:
+        return
     if len(ready) < w["min_tracks"]:
         slack.post(f"💿 Spotify kit skipped: only {len(ready)} new approved hymn(s) this week "
                    f"(need {w['min_tracks']}). They'll roll into next week's release.")
@@ -542,7 +554,8 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
         tmp = Path(td)
         kit_dir = tmp / "kit"
         kit_dir.mkdir()
-        cover = art.generate(cfg, {"art_scene": "an old open Bible resting on a rocking chair on the porch at dusk, "
+        cover = art.generate(cfg, {"art_scene": ready[0]["song"]["art_scene"] if maker == "suno" else
+                                  "an old open Bible resting on a rocking chair on the porch at dusk, "
                                                 "warm string lights, fireflies, misty mountains"}, tmp / "art.png")
         lines, credits = [], []
         for i, t in enumerate(ready, 1):
@@ -563,8 +576,9 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
                 f"Type: {'EP' if len(ready) <= 6 else 'Album'}\nGenre: Christian & Gospel\n\n"
                 "Tracklist (upload in this order)\n" + "\n".join(lines) + "\n\n"
                 "Songwriter: your legal name (the songs are original). Not covers.\n"
-                "DistroKid AI disclosure: answer YES (music and vocals made with Eleven Music by ElevenLabs,\n"
-                "commercial plan; lyrics written with AI assistance). No explicit content.\n"
+                f"DistroKid AI disclosure: answer YES (music and vocals made with {'Suno, Pro' if maker == 'suno' else 'Eleven Music by ElevenLabs, commercial'}\n"
+                "plan; lyrics written with AI assistance). No explicit content.\n"
+                "Stores: untick Tidal, which turns away fully AI-made songs. Leave Spotify and Apple Music on.\n"
                 "Release date = 1 week out. Skip the YouTube Content ID add-on (it can claim your own videos).\n\n"
                 "Lyrics (paste into DistroKid's lyrics field if you like)\n\n" + "\n\n".join(credits) + "\n",
                 encoding="utf-8")
@@ -592,7 +606,7 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date) -> None:
             f"Download: {storage.url(f'hymn-ep-{n}')}\n"
             "On a computer: distrokid.com → Upload → drop in the FLACs and cover, copy details from "
             "RELEASE-INFO.txt (it explains the public-domain and AI questions). About 5 minutes.")
-    state["eps"].append({"id": f"hymn-ep-{n}", "n": n, "name": ep_name, "track_ids": [t["id"] for t in ready],
+    state["eps"].append({"id": f"hymn-ep-{n}", "n": n, "name": ep_name, "track_ids": [t["id"] for t in ready], "maker": maker,
                          "slack_ts": ets, "created": day.isoformat()})
     for t in ready:
         t["ep_id"] = f"hymn-ep-{n}"

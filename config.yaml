@@ -21,7 +21,8 @@ schedule:
   track_seconds: [228, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
   video_plays: 3             # daily YouTube video plays the song 3× with crossfades (~12 min)
 
-music:                      # ElevenLabs Eleven Music (official API)
+music:                      # songs now come from Suno Pro (suno.yml); the rest is the old ElevenLabs setup
+  provider: "suno"          # suno = no songs are made here; elevenlabs = the old daily song
   model_id: "music_v2_5"
   song_model_id: "music_v2_5"      # songs format: composition plans need music_v2 / music_v2_5
   song_output_format: "mp3_48000_192"

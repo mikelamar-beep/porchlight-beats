@@ -1,0 +1,177 @@
+"""Weekday worship songs made in Suno: bring a finished, hand-picked song in, line up its lyrics, and book its day.
+
+The song is made and downloaded outside this repo (Suno has no key here). suno.yml receives the words and a
+temporary download link; this module stores the audio and art, times each lyric line and saves the track as
+"scheduled". pipeline.drip() posts it on its day. Everything here runs free on GitHub.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import difflib
+import re
+import tempfile
+from pathlib import Path
+
+from . import art, slack, songs, video
+from . import state as st
+from .storage import get_storage
+
+
+def _norm(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower().replace("'", "").replace("\u2019", ""))
+
+
+def hear(audio: Path) -> list[tuple[str, float, float]]:
+    """Every sung word with its start and end, heard by an open speech model on this machine."""
+    from faster_whisper import WhisperModel
+    model = WhisperModel("small.en", device="cpu", compute_type="int8")
+    segments, _ = model.transcribe(str(audio), word_timestamps=True, vad_filter=False,
+                                   condition_on_previous_text=False)
+    return [(w.word, w.start, w.end) for s in segments for w in s.words]
+
+
+def line_times(sections: list[dict], heard: list[tuple[str, float, float]], total: float) -> list[list[float]] | None:
+    """[start, end] for every lyric line, or None if too little was recognised to trust."""
+    lines = [x for s in sections for x in s.get("lines", [])]
+    want = [(w, i) for i, x in enumerate(lines) for w in _norm(x)]
+    got = [(w, a, b) for word, a, b in heard for w in _norm(word)]
+    match = difflib.SequenceMatcher(None, [w for w, _ in want], [w for w, _, _ in got], autojunk=False)
+    times: list[list[float] | None] = [None] * len(lines)
+    for block in match.get_matching_blocks():
+        for k in range(block.size):
+            i, (_, a, b) = want[block.a + k][1], got[block.b + k]
+            times[i] = [a, b] if times[i] is None else [times[i][0], max(times[i][1], b)]
+    known = [i for i, t in enumerate(times) if t]
+    if len(known) < 0.6 * len(lines):
+        return None
+    for i, t in enumerate(times):  # share the gap between the lines on either side
+        if t is None:
+            before = max((k for k in known if k < i), default=None)
+            after = min((k for k in known if k > i), default=None)
+            a = times[before][1] if before is not None else max(0.0, times[after][0] - 5.0 * (after - i))
+            b = times[after][0] if after is not None else min(total, a + 5.0 * (len(lines) - i))
+            n = (after if after is not None else len(lines)) - i
+            times[i] = [a, a + min(5.0, max(0.1, 0.8 * (b - a) / n))]
+            known.append(i)
+    return times
+
+
+def build_chunks(sections: list[dict], times: list[list[float]] | None, total: float) -> list[dict]:
+    """Back-to-back sections covering the whole song, with instrumental stretches of their own."""
+    sung = [s for s in sections if s.get("lines")]
+    if times is None:  # no usable timing: spread the words by length
+        lines = [x for s in sung for x in s["lines"]]
+        clock, span = total * 0.05, total * 0.9 / (sum(len(x) for x in lines) or 1)
+        times = []
+        for x in lines:
+            times.append([clock, clock + len(x) * span])
+            clock += len(x) * span
+    out, i, clock = [], 0, 0.0
+    for s in sung:
+        t = times[i:i + len(s["lines"])]
+        i += len(s["lines"])
+        start = max(clock, t[0][0] - 0.3)
+        if start - clock > 8 or not out:
+            if start > 0:
+                out.append({"start": clock, "name": "Instrumental" if out else "Intro", "lines": []})
+        else:
+            start = clock
+        out.append({"start": start, "name": s["name"], "lines": s["lines"], "line_times": t})
+        clock = min(total, t[-1][1] + 1.0)
+    for a, b in zip(out, out[1:]):
+        a["end"] = b["start"]
+    out[-1]["end"] = total
+    return [{**c, "start": round(c["start"], 3), "end": round(c["end"], 3)} for c in out]
+
+
+def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear) -> dict:
+    """Store the picked song and book it for `day` (YYYY-MM-DD)."""
+    dt.date.fromisoformat(day)
+    songs._validate(song)
+    state = st.load()
+    done = next((t for t in state["tracks"] if t.get("suno_id") == song["suno_id"]), None)
+    if done:
+        print(f"[suno] {song['title']} is already in ({done['status']})")
+        return done
+    if any(t["id"] == f"{day}-w" for t in state["tracks"]):
+        raise RuntimeError(f"{day} already has a weekday song")
+    P = songs.persona(cfg)
+    style = song.setdefault("style", "arena_build")
+    song.setdefault("style_label", P.STYLES[style]["label"])
+    song.setdefault("kind", P.STYLES[style].get("kind"))
+    song.setdefault("voice", "male worship leader")
+    song.update({"persona": P.NAME, "art_style": P.ART_STYLE, "maker": "suno"})
+    song["tags"] = [str(t).lower()[:30] for t in song.get("tags", [])][:10]
+    tid = f"{day}-w"
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+        (fetch or _fetch)(audio_url, tmp / "audio.mp3")
+        total = video.duration(tmp / "audio.mp3")
+        if not 90 <= total <= 480:
+            raise RuntimeError(f"the audio is {total:.0f} seconds long, which doesn't look like a full song")
+        try:
+            times = line_times(song["sections"], listen(tmp / "audio.mp3"), total)
+        except Exception as e:  # captions are then spread evenly; never lose the song over them
+            print(f"[suno] lyric timing failed: {e!r}")
+            times = None
+        print(f"[suno] lyric lines timed from the audio: {bool(times)}")
+        song["chunks"] = build_chunks(song["sections"], times, total)
+        image = art.generate(cfg, {"art_scene": song["art_scene"], "title": song["title"]}, tmp / "art.png")
+        (tmp / "concept.json").write_text(songs.json_safe(song), encoding="utf-8")
+        get_storage().put(f"track-{tid}", [tmp / "audio.mp3", image, tmp / "concept.json"],
+                          title=f"{song['title']} ({tid})")
+        ts = slack.post(f"🎶 *{song['title']}* is booked for {dt.date.fromisoformat(day):%A, %b %d}.\n"
+                        f"_{song['scripture']}_\nIt posts to YouTube by itself that day. React ❌ to stop it.")
+        slack.upload(image, ts, title=f"{song['title']} - art")
+    track = {"id": tid, "kind": "track", "series": "songs", "date": day, "publish_on": day, "status": "scheduled",
+             "title": song["title"], "song": song, "song_style": style, "song_voice": song["voice"],
+             "song_theme": song.get("theme", "worship"), "seconds": round(total, 1), "vocal": True,
+             "tag": f"track-{tid}", "slack_ts": ts, "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
+             "lyrics_timed": bool(times), "created_at": dt.datetime.utcnow().isoformat() + "Z"}
+    state["tracks"].append(track)
+    st.save(state)
+    return track
+
+
+def _fetch(url: str, out: Path) -> None:
+    import requests
+    if not url.startswith("https://"):
+        raise RuntimeError("the download link must start with https://")
+    r = requests.get(url, timeout=180)
+    r.raise_for_status()
+    out.write_bytes(r.content)
+
+
+def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
+    """Once a week's weekday songs are all up (Friday on), put them in one YouTube playlist."""
+    from . import youtube
+    weeks: dict[dt.date, list[dict]] = {}
+    for t in state["tracks"]:
+        if t.get("maker") == "suno":
+            d = dt.date.fromisoformat(t["publish_on"])
+            weeks.setdefault(d - dt.timedelta(days=d.weekday()), []).append(t)
+    lists = state.setdefault("playlists", {})
+    for monday, tracks in sorted(weeks.items()):
+        ready = sorted((t for t in tracks if t.get("youtube_id")), key=lambda t: t["publish_on"])
+        entry = lists.get(monday.isoformat(), {})
+        if today < monday + dt.timedelta(days=4) or any(t["status"] == "scheduled" for t in tracks) \
+                or len(ready) < 2 or entry.get("done"):
+            continue
+        friday = monday + dt.timedelta(days=4)
+        end = f"{friday.day}" if friday.month == monday.month else f"{friday:%b} {friday.day}"
+        title = f"New Worship Songs | Week of {monday:%b} {monday.day}-{end}, {friday.year} | {cfg['brand']}"
+        lists[monday.isoformat()] = entry
+        if not entry.get("id"):
+            entry["id"] = youtube.create_playlist(cfg, title, "This week's original worship songs from "
+                                                  f"{cfg['brand']}.\n\n" + "\n".join(t["title"] for t in ready))
+            entry["added"] = []
+            st.save(state)
+        for t in ready:
+            if t["youtube_id"] not in entry["added"]:
+                youtube.add_to_playlist(cfg, entry["id"], t["youtube_id"])
+                entry["added"].append(t["youtube_id"])
+                st.save(state)
+        entry["done"] = True
+        st.save(state)
+        slack.post(f"📃 This week's playlist is live ({len(ready)} songs): "
+                   f"https://www.youtube.com/playlist?list={entry['id']}")
