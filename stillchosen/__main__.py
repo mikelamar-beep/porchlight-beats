@@ -305,6 +305,14 @@ def main() -> None:
             pipeline.poll(cfg)
         elif cmd == "drip":
             pipeline.drip(cfg)
+        elif cmd == "suno":  # the song's JSON, download link and day arrive as environment variables
+            import json
+            import os
+
+            from . import suno
+            t = suno.add(cfg, json.loads(os.environ["SUNO_SONG"]), os.environ["SUNO_AUDIO_URL"],
+                         os.environ["SUNO_DAY"])
+            print(t["id"], t["title"], t["status"])
         elif cmd == "weekly":
             state = st.load()
             pipeline.weekly(cfg, state, pipeline.now(cfg).date())

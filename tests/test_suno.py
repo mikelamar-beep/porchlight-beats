@@ -1,0 +1,77 @@
+"""python tests/test_suno.py: import a song, time its lyrics, post on its day, weekly playlist and kit."""
+import json, os, subprocess, sys, tempfile  # noqa: E401
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+sp = Path(tempfile.mkdtemp()) / "t.json"
+os.environ.update(STILLCHOSEN_DRY_RUN="1", STILLCHOSEN_STATE=str(sp))
+from stillchosen import pipeline, slack, state as st, suno, video, youtube  # noqa: E402
+from stillchosen.config import load_config  # noqa: E402
+cfg = load_config()
+song = lambda n: {"title": f"Song {n}", "scripture": "Joshua 6:20", "art_scene": "stage", "description": "d",  # noqa: E731
+                  "tags": ["worship"], "suno_id": f"s{n}", "bpm": 74, "theme": "praise", "sections": [
+    {"name": "Verse 1", "lines": ["When I had no fight left in me", "You were singing over me"]},
+    {"name": "Chorus", "lines": ["Every wall comes down", "At the sound of Your name"]},
+    {"name": "Bridge", "lines": ["We will sing until they fall", "You're greater than it all"]},
+    {"name": "Chorus 2", "lines": ["Every wall comes down", "At the sound of Your name"]}]}
+want = [18, 25, 44, 51, 80, 86, 100, 107]
+heard = []
+for i, (x, t) in enumerate(zip([l for s in song(0)["sections"] for l in s["lines"]], want)):
+    if i != 3:  # one line the listener missed completely
+        heard += [(" " + w, t + k * .4, t + k * .4 + .3) for k, w in enumerate(x.replace("wall", "war").split())]
+times = suno.line_times(song(0)["sections"], heard, 120)
+assert all(abs(t[0] - w) < 1.2 for i, (t, w) in enumerate(zip(times, want)) if i != 3), times
+assert 45 < times[3][0] < 80
+assert suno.line_times(song(0)["sections"], heard[:6], 120) is None
+c = suno.build_chunks(song(0)["sections"], times, 120)
+assert c[0]["name"] == "Intro" and c[0]["start"] == 0 and c[-1]["end"] == 120
+assert all(a["end"] == b["start"] and a["end"] > a["start"] for a, b in zip(c, c[1:]))
+cap = video.live_captions(c)
+assert all(a["end"] <= b["start"] + .01 for a, b in zip(cap, cap[1:])), cap
+flat = suno.build_chunks(song(0)["sections"], None, 120)
+assert flat[0]["start"] == 0 and flat[-1]["end"] == 120
+
+
+def tone(url, out):
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:d=120", str(out)], check=True)
+
+
+for n, day in enumerate(("2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08")):
+    suno.add(cfg, song(n), "https://x", day, fetch=tone, listen=lambda p: heard)
+suno.add(cfg, song(0), "https://x", "2027-01-11", fetch=tone)  # the same song twice is ignored
+s = st.load()
+assert len(s["tracks"]) == 5 and all(t["lyrics_timed"] for t in s["tracks"])
+s["tracks"].append({"id": "old", "title": "old", "status": "queued", "queue_order": 0, "slack_ts": "o"})
+st.save(s)
+posted, added = [], []
+
+
+def fake(cfg, item):
+    posted.append(item["id"]); item["youtube_id"] = "yt" + item["id"]; item["status"] = "approved"  # noqa: E702
+    item["approved_at"] = pipeline.now(cfg).astimezone(pipeline.dt.timezone.utc).replace(tzinfo=None).isoformat() + "Z"
+
+
+real, pipeline.publish_song_track = pipeline.publish_song_track, fake
+slack.decision = lambda cfg, ts: None
+youtube.create_playlist = lambda cfg, title, d: added.append(title) or "PL1"
+youtube.add_to_playlist = lambda cfg, p, v: added.append(v)
+run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
+run("2027-01-03T12:00:00")
+assert posted == ["old"]                                       # nothing goes up before its day
+for d in range(4, 9):
+    run(f"2027-01-0{d}T08:00:00"); run(f"2027-01-0{d}T12:00:00")  # noqa: E702
+    assert posted[-1] == f"2027-01-0{d}-w" and len(posted) == d - 2 and bool(added) == (d == 8)
+assert added[0] == "New Worship Songs | Week of Jan 4-8, 2027 | Still Chosen" and len(added) == 6
+run("2027-01-09T12:00:00")
+assert len(added) == 6                                         # one playlist a week
+os.environ["STILLCHOSEN_NOW"] = "2027-01-10T08:00:00"
+pipeline.compilation = lambda *a: None
+s = st.load(); s["tracks"] = [t for t in s["tracks"] if t["id"] != "old"]; st.save(s)  # noqa: E702
+pipeline.daily(cfg); pipeline.daily(cfg)  # noqa: E702
+s = st.load()
+assert len(s["tracks"]) == 5 and len(s["eps"]) == 1 and len(s["eps"][0]["track_ids"]) == 5
+import zipfile  # noqa: E402
+z = zipfile.ZipFile(next((ROOT / ".local_storage" / s["eps"][0]["id"]).glob("*.zip")))
+info = z.read("RELEASE-INFO.txt").decode()
+assert "Suno, Pro" in info and "ElevenLabs" not in info and "Tidal" in info and len(z.namelist()) == 7
+print("SUNO CHECKS PASSED")

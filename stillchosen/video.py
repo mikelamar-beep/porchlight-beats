@@ -237,6 +237,15 @@ def live_captions(sections: list[dict], most: int = 4) -> list[dict]:
     out = []
     for s in sections:
         lines = s["lines"]
+        if lines and s.get("line_times"):  # real timings: words come up as they're sung and clear in the gaps
+            n = -(-len(lines) // most)
+            per = -(-len(lines) // n)
+            for i in range(0, len(lines), per):
+                t = s["line_times"][i:i + per]
+                following = s["line_times"][i + per][0] - 0.3 if i + per < len(lines) else s["end"]
+                out.append({**s, "lines": lines[i:i + per], "start": max(0.0, t[0][0] - 0.3),
+                            "end": max(t[-1][1], min(following, t[-1][1] + 2.5))})
+            continue
         n = max(1, -(-len(lines) // most))
         per = -(-len(lines) // n) if lines else 0
         groups = [lines[i:i + per] for i in range(0, len(lines), per)] if lines else []

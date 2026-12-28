@@ -20,6 +20,7 @@ cfg_text = (ROOT / "config.yaml").read_text()
 assert 'format: "songs"' in cfg_text
 cfg_text = cfg_text.replace('mode: "api"', 'mode: "manual"')  # check the Slack hand-off text too
 cfg_text = cfg_text.replace("song_max_seconds: 230", "song_max_seconds: 50").replace("minutes: 60 ", "minutes: 2 ")
+cfg_text = cfg_text.replace('provider: "suno"', 'provider: "elevenlabs"')      # the in-pipeline songwriter still works
 (tmp / "config.yaml").write_text(cfg_text)
 os.environ["STILLCHOSEN_CONFIG"] = str(tmp / "config.yaml")
 shutil.rmtree(ROOT / ".local_storage", ignore_errors=True)

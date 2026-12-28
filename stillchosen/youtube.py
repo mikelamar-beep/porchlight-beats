@@ -93,3 +93,20 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
         except Exception as e:
             print(f"[youtube] thumbnail skipped: {e}")
     return vid
+
+
+def create_playlist(cfg: dict, title: str, description: str) -> str:
+    if dry_run():
+        return "DRYRUN_PLAYLIST_ID"
+    yt = _client()
+    check_channel(cfg, yt)
+    return yt.playlists().insert(part="snippet,status", body={
+        "snippet": {"title": title[:150], "description": description[:4900]},
+        "status": {"privacyStatus": cfg["youtube"].get("privacy", "public")}}).execute()["id"]
+
+
+def add_to_playlist(cfg: dict, playlist: str, vid: str) -> None:
+    if dry_run():
+        return
+    _client().playlistItems().insert(part="snippet", body={"snippet": {
+        "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
