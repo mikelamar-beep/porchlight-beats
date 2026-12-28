@@ -687,7 +687,8 @@ def publish_song_track(cfg: dict, item: dict) -> None:
         thumb = (video.hook_thumbnail(tmp / "art.png", tmp / "thumb.jpg", seo.song_seo(song)["thumb_text"])
                  if song.get("persona") == "still_chosen" else
                  video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO"))
-        c0 = next((c for c in sections if "chorus" in c["name"].lower()), sections[min(1, len(sections) - 1)])
+        c0 = next((c for c in sections if "final chorus" in c["name"].lower()),  # slow builds: use the peak
+                  next((c for c in sections if "chorus" in c["name"].lower()), sections[min(1, len(sections) - 1)]))
         short_len = min(cfg["shorts"].get("seconds", 45), max(20.0, c0["end"] - c0["start"] + 6))
         short_at = max(0.0, c0["start"] - 1.5)
         short_footage = concert.background(sections, short_at, short_len + 0.2, (1080, 1920), tmp / "live-short.mp4",
