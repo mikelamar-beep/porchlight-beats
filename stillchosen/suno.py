@@ -158,10 +158,11 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
         if given and len(given) != sum(len(s["lines"]) for s in song["sections"]):
             raise RuntimeError("line_times needs one [start, end] for every lyric line")
         try:
-            words = None if given and fade else listen(tmp / "audio.mp3")
+            words = None if given and fade else [] if given else listen(tmp / "audio.mp3")
             times = given or line_times(song["sections"], words, total)
-            if times and words and fade is None:
-                fade = swell_after(tmp / "audio.mp3", times[-1], words, total)
+            if times and (words or given) and fade is None:
+                known = {w for s in song["sections"] for x in s["lines"] for w in _norm(x)}  # ignore misheard noise
+                fade = swell_after(tmp / "audio.mp3", times[-1], [w for w in words if set(_norm(w[0])) & known], total)
         except Exception as e:  # captions are then spread evenly; never lose the song over them
             print(f"[suno] lyric timing failed: {e!r}")
             times = None
@@ -177,13 +178,10 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
             get_storage().put(tag, files, title=f"{song['title']} ({tid})")
         else:
             get_storage().add(tag, files)  # overwrites the first copy
-        ts = slack.post(f"🎶 *{song['title']}* is booked for {dt.date.fromisoformat(day):%A, %b %d}.\n"
-                        f"_{song['scripture']}_\nIt posts to YouTube by itself that day. React ❌ to stop it.")
-        slack.upload(image, ts, title=f"{song['title']} - art")
     track = {"id": tid, "kind": "track", "series": "songs", "date": day, "publish_on": day, "status": "scheduled",
              "title": song["title"], "song": song, "song_style": style, "song_voice": song["voice"],
              "song_theme": song.get("theme", "worship"), "seconds": round(total, 1), "vocal": True,
-             "tag": tag, "slack_ts": ts, "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
+             "tag": tag, "slack_ts": "", "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
              "lyrics_timed": bool(times), "created_at": dt.datetime.utcnow().isoformat() + "Z"}
     state["tracks"].insert(len(state["tracks"]) if place is None else place, track)
     st.save(state)
@@ -233,5 +231,5 @@ def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
                 st.save(state)
         entry["done"] = True
         st.save(state)
-        slack.post(f"📃 This week's playlist is live ({len(ready)} songs): "
+        slack.announce(f"📃 This week's playlist is live ({len(ready)} songs): "
                    f"https://www.youtube.com/playlist?list={entry['id']}")
