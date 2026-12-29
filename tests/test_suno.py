@@ -61,6 +61,12 @@ s = st.load(); s["tracks"][0].update(id="moved", publish_on="2027-02-01"); st.sa
 assert suno.add(cfg, song(9), "https://x", "2027-01-04", fetch=tone)["tag"] == "track-2027-01-04-w2"  # files kept apart
 s = st.load(); s["tracks"].pop(); s["tracks"][0].update(id="2027-01-04-w", publish_on="2027-01-04"); st.save(s)  # noqa: E702
 
+loud = Path(tempfile.mkdtemp()) / "swell.mp3"                    # quiet last line, then a loud swell with nobody singing
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=220:d=120", "-af",
+                "volume='if(gt(t,112),1,0.1)':eval=frame", str(loud)], check=True)
+assert suno.swell_after(loud, (105, 109), [("name", 108, 109)], 120) == 110
+assert suno.swell_after(loud, (105, 109), [("name", 108, 109), ("oh", 117, 119)], 120) is None  # still singing: leave it
+
 try:
     suno.add(cfg, song(9), "https://x", "2027-01-09", fetch=tone)
     raise SystemExit("a weekend song should be refused")
