@@ -12556,7 +12556,7 @@
       "series": "songs",
       "date": "2026-12-30",
       "publish_on": "2026-12-30",
-      "status": "scheduled",
+      "status": "approved",
       "title": "Crowns at Your Feet",
       "song": {
         "title": "Crowns at Your Feet",
@@ -12967,7 +12967,11 @@
       "maker": "suno",
       "suno_id": "0a4dd239-e620-41a7-a156-e003953c12ba",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T14:25:16.594181Z"
+      "created_at": "2026-12-29T14:25:16.594181Z",
+      "publish_at": "2026-12-30T14:30:00Z",
+      "youtube_id": "Q5paC4vsJvc",
+      "short_id": "F-fzPFgDqTQ",
+      "approved_at": "2026-12-29T14:32:04.411917Z"
     },
     {
       "id": "2026-12-31-w",
@@ -12975,7 +12979,7 @@
       "series": "songs",
       "date": "2026-12-31",
       "publish_on": "2026-12-31",
-      "status": "scheduled",
+      "status": "approved",
       "title": "Carried Me Here",
       "song": {
         "title": "Carried Me Here",
@@ -13412,7 +13416,11 @@
       "maker": "suno",
       "suno_id": "f8cfd43a-5b6f-4c00-948b-cbeaa4ea3636",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T14:11:33.231892Z"
+      "created_at": "2026-12-29T14:11:33.231892Z",
+      "publish_at": "2026-12-31T14:30:00Z",
+      "youtube_id": "0OHvH-29A2w",
+      "short_id": "3PGc7o6OE_o",
+      "approved_at": "2026-12-29T14:33:53.738590Z"
     },
     {
       "id": "2027-01-01-w",
