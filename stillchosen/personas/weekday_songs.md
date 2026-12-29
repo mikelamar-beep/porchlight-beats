@@ -46,5 +46,9 @@ the next: GitHub cancels extra waiting runs.
 song.json: title, scripture, sections [{name, lines}] (sung lines only, in the order they're sung), art_scene (a live
 worship night, no faces, no text), description (2 or 3 sentences), tags, theme, bpm, suno_id (the picked version), and
 seo {search_title, about, short_hook, thumb_text, question}.
+Check every picked song's last 30 seconds: "Even Here" had a loud bass swell after its last line. `fade_from` (seconds) in
+song.json eases the ending out, `line_times` ([[start, end], ...], one per line) sets exact lyric times, and `redo: true`
+replaces a song that is booked but not uploaded yet.
+**New style only** (Mike, Dec 29: "I don't want those. Pivot to the new style"): the 12 older songs are held. Don't post them.
 `drip.yml` posts it on its day, makes the playlist after Friday's song, and `daily.yml` makes the kit on Sunday.
 Never title anything "live at", and leave YouTube's AI label on.

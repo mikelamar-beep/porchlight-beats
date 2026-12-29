@@ -41,6 +41,10 @@ song = lambda n: {**make(n), **({"hymn_credit": "Words: Horatio Spafford, 1873"}
 for n, day in enumerate(("2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08")):
     suno.add(cfg, song(n), "https://x", day, fetch=tone, listen=lambda p: heard)
 suno.add(cfg, song(0), "https://x", "2027-01-11", fetch=tone)  # the same song twice is ignored
+lt = [[i * 10 + 1, i * 10 + 5] for i in range(8)]
+suno.add(cfg, {**song(1), "redo": True, "fade_from": 100, "line_times": lt}, "https://x", "2027-01-05", fetch=tone)
+fixed = next(t for t in st.load()["tracks"] if t.get("suno_id") == "s1")
+assert abs(fixed["seconds"] - 109) < .2 and fixed["publish_on"] == "2027-01-05" and fixed["song"]["chunks"][-1]["line_times"][-1] == lt[-1]
 s = st.load()
 assert len(s["tracks"]) == 5 and all(t["lyrics_timed"] for t in s["tracks"])
 s["tracks"].append({"id": "old", "title": "old", "status": "queued", "queue_order": 0, "slack_ts": "o"})

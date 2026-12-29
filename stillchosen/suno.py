@@ -94,7 +94,10 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
     songs._validate(song)
     state = st.load()
     done = next((t for t in state["tracks"] if t.get("suno_id") == song["suno_id"]), None)
-    if done:
+    if done and song.pop("redo", False) and done["status"] == "scheduled":  # same song, better ending or timings
+        day = done["publish_on"]
+        state["tracks"].remove(done)
+    elif done:
         print(f"[suno] {song['title']} is already in ({done['status']})")
         return done
     if any(t["id"] == f"{day}-w" for t in state["tracks"]):
@@ -113,8 +116,19 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
         total = video.duration(tmp / "audio.mp3")
         if not 90 <= total <= 480:
             raise RuntimeError(f"the audio is {total:.0f} seconds long, which doesn't look like a full song")
+        fade = song.pop("fade_from", None)
+        if fade:  # Suno sometimes swells or restarts after the last line: ease it out over nine seconds
+            total = min(total, fade + 9)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp / "audio.mp3"), "-af",
+                            f"volume='if(lt(t,{fade}),1,if(lt(t,{fade}+4),pow(10,-(t-{fade})/4*0.85),"
+                            f"0.141*max(0,1-(t-{fade}-4)/4.8)))':eval=frame,atrim=0:{total}",
+                            "-b:a", "320k", str(tmp / "faded.mp3")], check=True)
+            (tmp / "faded.mp3").replace(tmp / "audio.mp3")
+        given = song.pop("line_times", None)
+        if given and len(given) != sum(len(s["lines"]) for s in song["sections"]):
+            raise RuntimeError("line_times needs one [start, end] for every lyric line")
         try:
-            times = line_times(song["sections"], listen(tmp / "audio.mp3"), total)
+            times = given or line_times(song["sections"], listen(tmp / "audio.mp3"), total)
         except Exception as e:  # captions are then spread evenly; never lose the song over them
             print(f"[suno] lyric timing failed: {e!r}")
             times = None
