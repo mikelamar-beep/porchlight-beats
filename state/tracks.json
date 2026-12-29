@@ -2011,7 +2011,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-16",
-      "status": "queued",
+      "status": "approved",
       "title": "Faith Over Sight",
       "song": {
         "title": "Faith Over Sight",
@@ -2290,7 +2290,11 @@
       "slack_ts": "1794830226.894239",
       "attempt": 0,
       "created_at": "2026-11-16T11:57:07.801538Z",
-      "queue_order": 7
+      "queue_order": 7,
+      "publish_at": "2026-12-29T23:30:00Z",
+      "youtube_id": "Xj-EGQUUrU8",
+      "short_id": "A-7XJ9ROzrY",
+      "approved_at": "2026-12-29T02:17:15.388774Z"
     },
     {
       "id": "2026-11-17",
@@ -3130,7 +3134,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-20",
-      "status": "queued",
+      "status": "approved",
       "title": "Paid on a Hill",
       "song": {
         "title": "Paid on a Hill",
@@ -3385,7 +3389,11 @@
       "slack_ts": "1795175274.260349",
       "attempt": 0,
       "created_at": "2026-11-20T11:47:57.033708Z",
-      "queue_order": -1
+      "queue_order": -1,
+      "publish_at": "2026-12-29T18:30:00Z",
+      "youtube_id": "buHzq3hwSMg",
+      "short_id": "ECsCjTGKmvU",
+      "approved_at": "2026-12-29T02:15:41.955843Z"
     },
     {
       "id": "2026-11-21",
@@ -3951,7 +3959,7 @@
       "kind": "track",
       "series": "songs",
       "date": "2026-11-23",
-      "status": "queued",
+      "status": "approved",
       "title": "Still Got a Sunrise",
       "song": {
         "title": "Still Got a Sunrise",
@@ -4226,7 +4234,11 @@
       "slack_ts": "1795434322.151139",
       "attempt": 0,
       "created_at": "2026-11-23T11:45:23.020035Z",
-      "queue_order": 8
+      "queue_order": 8,
+      "publish_at": "2026-12-30T14:30:00Z",
+      "youtube_id": "Y3E8CJ_Mngk",
+      "short_id": "nbUYem85vRw",
+      "approved_at": "2026-12-29T02:18:58.176343Z"
     },
     {
       "id": "2026-11-24",
