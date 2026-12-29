@@ -40,6 +40,20 @@ def post(text: str, thread_ts: str | None = None) -> str:
     return _call("chat.postMessage", **payload)["ts"]
 
 
+def announce(text: str, at: float | None = None) -> None:
+    """A finished-news message with the video preview, sent now or (Slack holds it) at `at`, in epoch seconds."""
+    if at is None or at < time.time() + 60:
+        at = None
+    if dry_run():
+        post(f"[at {at:.0f}] {text}" if at else text)
+        return
+    payload = {"channel": _channel(), "text": text, "unfurl_links": True, "unfurl_media": True}
+    if at:
+        _call("chat.scheduleMessage", post_at=int(at), **payload)
+    else:
+        _call("chat.postMessage", **payload)
+
+
 def upload(path: Path, thread_ts: str | None = None, title: str | None = None, comment: str | None = None) -> None:
     """Slack's current upload flow (files.getUploadURLExternal -> PUT -> complete)."""
     path = Path(path)

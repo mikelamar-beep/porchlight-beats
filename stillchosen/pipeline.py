@@ -220,7 +220,7 @@ def drip(cfg: dict) -> None:
             return
         item, at = found
         waiting = item["status"]
-        if slack.decision(cfg, item["slack_ts"]) == "skip":
+        if item["slack_ts"] and slack.decision(cfg, item["slack_ts"]) == "skip":
             item["status"] = "skipped"
             st.save(state)
             continue
@@ -271,7 +271,7 @@ def weekly_mix(cfg: dict, state: dict, n: dt.datetime) -> None:
     if not old:
         old = {"id": mid, "kind": "mix", "week": mid, "tag": mid, "status": "building", "tries": 0, "songs": True,
                "track_ids": [t["id"] for t in week],
-               "slack_ts": slack.post(f"📼 Making Saturday's playlist video ({len(week)} songs, {label}).")}
+               "slack_ts": "", "maker": "suno"}
         state["mixes"].append(old)
     old["tries"] += 1
     st.save(state)
@@ -347,7 +347,12 @@ def _deliver(cfg: dict, item: dict, mp4: Path, thumb: Path, title: str, desc: st
                                  publish_at=item.get("publish_at"))
             item["short_id"] = sid
             msg += f"\n📱 Short: https://youtube.com/shorts/{sid}"
-        slack.post(msg, ts)
+        if item.get("maker") == "suno":  # no approvals: just say it's posted, once it's public
+            text = f"✅ Posted: *{item['title']}*\nhttps://youtu.be/{vid}"
+            text += f"\nShort: https://youtube.com/shorts/{item['short_id']}" if short else ""
+            slack.announce(text, at.timestamp() + 300 if item.get("publish_at") else None)
+        else:
+            slack.post(msg, ts)
     else:
         if mp4.stat().st_size > SLACK_MAX_BYTES:  # too big for Slack: park it in the GitHub release
             get_storage().add(item["tag"], [mp4])
@@ -802,7 +807,8 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
 
 
 def publish_song_track(cfg: dict, item: dict) -> None:
-    slack.post("⏳ Approved — rendering the lyric video and the Short…", item["slack_ts"])
+    if item.get("maker") != "suno":
+        slack.post("⏳ Approved — rendering the lyric video and the Short…", item["slack_ts"])
     song = item["song"]
     sections = song["chunks"]
     with tempfile.TemporaryDirectory() as td:

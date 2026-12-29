@@ -43,6 +43,11 @@ after upgrading. Never post one. The open ACE Music v1 Flash model was tried on 
 "That song is terrible. Sounds monotone ai." Don't use it or test it again.
 
 ## Adding a picked song
+Fully automated (Mike, Dec 29 2026: "Use your own judgment. This should be fully automated."): pick the version yourself.
+No approval requests in Slack; he only gets a "Posted" message with the link once a video is public.
+Always read `audio-lyrics-alignment` for the picked version before importing it. Suno sometimes leaves out the closing lines
+("Crowns at Your Feet" did): remove lines it didn't sing from `sections`, and put its times in `line_times`, one per line.
+Set `fade_from` half a second after its last word if the music gets loud again after that.
 Get a fresh link with `audio-download`, then start `suno.yml` on main. Wait for each run to finish before starting
 the next: GitHub cancels extra waiting runs.
 
