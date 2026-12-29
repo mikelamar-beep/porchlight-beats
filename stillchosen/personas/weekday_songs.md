@@ -3,8 +3,11 @@
 Plan (Mike, Dec 28 2026): one new Suno song each weekday on YouTube, a weekly YouTube playlist, and one weekly
 DistroKid upload for Spotify and Apple Music. "Don't burn all the credits."
 
-**Every day** (Mike, Dec 29 2026): "we need to be posting video everyday, in the new format." No empty days, weekends
-included. Suno Pro gives 20 downloads a month (25 were left on Dec 29), so there can't be a new song on all 30 days.
+**The week** (Mike, Dec 29 2026): "Only post Monday - Friday. Make a playlist post on Saturday. And a distrokid package on
+Sunday for Spotify and Apple Music." The Saturday post is made by itself: the week's songs back to back in one lyric video
+(`weekly_mix` in pipeline.py), plus a YouTube playlist. Suno Pro gives 20 downloads a month (25 were left on Dec 29) and
+some months have up to 23 weekdays, so check `account-usage` and tell Mike early if they will run short.
+"You Came Running" and "Still Rolled Away" (made Dec 29) are for Mon Jan 4 and Tue Jan 5 once Mike picks A or B.
 
 ## Limits
 - One `audio-create` call per song: 10 credits, two versions. No retries unless Mike asks, or both versions fail.
@@ -53,5 +56,5 @@ Check every picked song's last 30 seconds: "Even Here" had a loud bass swell aft
 song.json eases the ending out, `line_times` ([[start, end], ...], one per line) sets exact lyric times, and `redo: true`
 replaces a song that is booked but not uploaded yet.
 **New style only** (Mike, Dec 29: "I don't want those. Pivot to the new style"): the 12 older songs are held. Don't post them.
-`drip.yml` posts it on its day, makes the playlist on Sunday, and `daily.yml` makes the kit on Sunday.
+`drip.yml` posts it on its day, makes the playlist and its video on Saturday, and `daily.yml` makes the kit on Sunday.
 Never title anything "live at", and leave YouTube's AI label on.

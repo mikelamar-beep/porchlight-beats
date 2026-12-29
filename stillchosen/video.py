@@ -379,6 +379,15 @@ def make_mix(audios: list[Path], out: Path, crossfade: float) -> list[float]:
     return starts
 
 
+def join(parts: list[Path], out: Path) -> Path:
+    """Put finished videos (same size and settings) one after another without re-encoding."""
+    names = out.with_suffix(".txt")
+    names.write_text("".join(f"file '{Path(p).resolve()}'\n" for p in parts), encoding="utf-8")
+    _run(["-f", "concat", "-safe", "0", "-i", str(names), "-c", "copy",
+          "-movflags", "+faststart", str(out)])
+    return out
+
+
 def fmt_ts(sec: float) -> str:
     sec = int(sec)
     h, rem = divmod(sec, 3600)

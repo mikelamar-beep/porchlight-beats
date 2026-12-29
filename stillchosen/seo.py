@@ -283,7 +283,7 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
         label = label if label.endswith(("anthem", "ballad", "song")) else f"{label} song"
         lines = [f"\"{song['title']}\" — a new original {label} about "
                  f"{song.get('theme', 'faith')}, inspired by {song['scripture']}.",
-                 f"Lyrics below 👇 · A new Christian song every day from {brand}.", "",
+                 f"Lyrics below 👇 · A new worship song every weekday from {brand}.", "",
                  song.get("description", "").strip(), "", "🔔 Subscribe for more songs like this.", ""]
         hashtags = f"#worship #christianmusic {kind2[1] if kind2[1] not in ('#worship', '#christianmusic') else '#newmusic'}"
     lines += ["📖 Lyrics", lyrics, ""]
@@ -362,6 +362,20 @@ def song_compilation_description(cfg: dict, theme: str, chapters: list[tuple[flo
     lines += ["", f"🔔 Subscribe for a new worship song every day.", "", cfg["youtube"]["song_disclosure"], "",
               "#worship #christianmusic #worshipsongs"]
     return "\n".join(lines)[:4900]
+
+
+def week_description(cfg: dict, chapters: list[tuple[float, str]], label: str) -> str:
+    lines = [f"All {len(chapters)} new worship songs from this week in one playlist, with lyrics ({label}).",
+             "Put it on for prayer, the drive, or Sunday morning. 🙏", "", "⏱️ Songs"]
+    lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
+    lines += ["", "🔔 Subscribe for a new worship song Monday through Friday.", "", cfg["youtube"]["song_disclosure"],
+              "", "#worship #christianmusic #worshipsongs"]
+    return "\n".join(lines)[:4900]
+
+
+def week_tags() -> list[str]:
+    return list(dict.fromkeys(["worship playlist", "new worship songs", "worship songs with lyrics",
+                               "sunday worship songs"] + SONG_TAGS))
 
 
 def song_compilation_tags(theme: str) -> list[str]:

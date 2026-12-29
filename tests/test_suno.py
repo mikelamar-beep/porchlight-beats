@@ -61,20 +61,47 @@ s = st.load(); s["tracks"][0].update(id="moved", publish_on="2027-02-01"); st.sa
 assert suno.add(cfg, song(9), "https://x", "2027-01-04", fetch=tone)["tag"] == "track-2027-01-04-w2"  # files kept apart
 s = st.load(); s["tracks"].pop(); s["tracks"][0].update(id="2027-01-04-w", publish_on="2027-01-04"); st.save(s)  # noqa: E702
 
+try:
+    suno.add(cfg, song(9), "https://x", "2027-01-09", fetch=tone)
+    raise SystemExit("a weekend song should be refused")
+except RuntimeError as e:
+    assert "weekend" in str(e)
+
+
+def clip(cfg, item, tmp):
+    out = tmp / "video.mp4"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=navy:s=320x180:r=24:d=12", "-f", "lavfi",
+                    "-i", "sine=f=220:d=12", "-c:v", "libx264", "-c:a", "aac", "-shortest", str(out)], check=True)
+    return out
+
+
+ups = []
+
+
+def up(cfg, mp4, title, desc, tags, thumb=None, publish_at=None):
+    ups.append((title, desc, round(video.duration(mp4)), publish_at)); return "MIX"  # noqa: E702
+
+
+pipeline._lyric_video, youtube.upload = clip, up
+cfg["youtube"]["mode"] = "api"
 real, pipeline.publish_song_track = pipeline.publish_song_track, fake
 slack.decision = lambda cfg, ts: None
 youtube.create_playlist = lambda cfg, title, d: added.append(title) or "PL1"
 youtube.add_to_playlist = lambda cfg, p, v: added.append(v)
 run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
-for d in range(3, 11):
+for d in range(3, 10):
     run(f"2027-01-{d:02d}T12:00:00")
-    assert bool(added) == (d == 10), d
+    assert bool(added) == (d == 9) and bool(ups) == (d == 9), d
+    if d == 5:
+        m = pipeline.dt.datetime(2027, 1, 8, 18, tzinfo=pipeline.ZoneInfo(cfg["timezone"]))
+        pipeline.weekly_mix(cfg, {"tracks": [], "mixes": []}, m)  # too few songs: nothing is made
 assert sorted(posted) == sorted(["old"] + [f"2027-01-0{d}-w" for d in range(4, 9)])
 for t in st.load()["tracks"]:                                   # uploaded early, public at 9:30 on its own day
     if t["id"] != "old":
         assert t["publish_at"] == t["publish_on"] + "T14:30:00Z", t
-assert added[0] == "New Worship Songs | Week of Jan 4-10, 2027 | Still Chosen" and len(added) == 6
-run("2027-01-10T14:00:00")
+assert added[0] == "New Worship Songs | Week of Jan 4-8, 2027 | Still Chosen" and len(added) == 6
+run("2027-01-09T14:00:00"); run("2027-01-10T14:00:00")  # noqa: E702
+assert len(ups) == 1 and ups[0][2] == 60 and "0:48 Song 4" in ups[0][1], ups  # one playlist video, Saturday only
 assert len(added) == 6                                         # one playlist a week
 os.environ["STILLCHOSEN_NOW"] = "2027-01-10T08:00:00"
 pipeline.compilation = lambda *a: None
