@@ -12052,11 +12052,11 @@
       "approved_at": "2026-12-28T17:12:03.783379Z"
     },
     {
-      "id": "2027-01-04-w",
+      "id": "2026-12-29-w",
       "kind": "track",
       "series": "songs",
-      "date": "2027-01-04",
-      "publish_on": "2027-01-04",
+      "date": "2026-12-29",
+      "publish_on": "2026-12-29",
       "status": "scheduled",
       "title": "Even Here",
       "song": {
@@ -12539,7 +12539,7 @@
       "song_theme": "peace in the storm: God's presence in the middle of it",
       "seconds": 298.3,
       "vocal": true,
-      "tag": "track-2027-01-04-w",
+      "tag": "track-2026-12-29-w",
       "slack_ts": "1798551126.332379",
       "attempt": 0,
       "maker": "suno",
