@@ -13439,6 +13439,475 @@
       "suno_id": "f8cfd43a-5b6f-4c00-948b-cbeaa4ea3636",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:11:33.231892Z"
+    },
+    {
+      "id": "2027-01-01-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2027-01-01",
+      "publish_on": "2027-01-01",
+      "status": "scheduled",
+      "title": "Brand New Mercy",
+      "song": {
+        "title": "Brand New Mercy",
+        "scripture": "Lamentations 3:22-23",
+        "suno_id": "08fcf6d3-4091-4cc6-abdc-573152f6b7c9",
+        "bpm": 112,
+        "theme": "new year, new mercies: God is making all things new",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "Before the sun has touched the rooftops",
+              "Before I say a single word",
+              "You've already signed the morning",
+              "With a mercy undeserved",
+              "Yesterday can't follow me",
+              "Into this light"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "You cut a road across the desert",
+              "You put a river in the sand",
+              "Where I could only see an ending",
+              "You were opening Your hand",
+              "I won't live in what has been",
+              "You're making all things new"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Brand new mercy, here I stand",
+              "God, You're faithful again"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night bursting into sunrise colors, rose, orange and bright gold light flooding from behind a wide stage: thousands of raised hands in silhouette, haze glowing, a full band and choir small in the distance. Joyful and bright. No faces, no text.",
+        "description": "A new year, a clean page, and mercy that got there before you did. This one starts small and builds into a celebration of a God who is faithful again.",
+        "tags": [
+          "brand new mercy",
+          "new year worship song",
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "New Year Worship Song 2027: New Mercies Every Morning",
+          "about": "starting the new year with God's new mercies",
+          "short_hook": "Yesterday can't follow me into this light",
+          "thumb_text": "NEW MERCY 2027",
+          "question": "What new thing are you asking God to do this year?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 19.7
+          },
+          {
+            "start": 19.7,
+            "name": "Verse 1",
+            "lines": [
+              "Before the sun has touched the rooftops",
+              "Before I say a single word",
+              "You've already signed the morning",
+              "With a mercy undeserved",
+              "Yesterday can't follow me",
+              "Into this light"
+            ],
+            "line_times": [
+              [
+                20.000000000000004,
+                23.5
+              ],
+              [
+                23.5,
+                27.26
+              ],
+              [
+                28.580000000000002,
+                32.0
+              ],
+              [
+                32.0,
+                34.58
+              ],
+              [
+                37.82000000000001,
+                41.52
+              ],
+              [
+                41.52,
+                44.66
+              ]
+            ],
+            "end": 45.66
+          },
+          {
+            "start": 45.66,
+            "name": "Chorus",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ],
+            "line_times": [
+              [
+                46.22,
+                49.9
+              ],
+              [
+                50.48,
+                54.56
+              ],
+              [
+                54.56,
+                58.56
+              ],
+              [
+                59.32,
+                61.38
+              ],
+              [
+                64.08,
+                67.66
+              ],
+              [
+                67.66,
+                71.86
+              ],
+              [
+                71.86,
+                78.14
+              ]
+            ],
+            "end": 79.14
+          },
+          {
+            "start": 79.14,
+            "name": "Instrumental",
+            "lines": [],
+            "end": 87.8
+          },
+          {
+            "start": 87.8,
+            "name": "Verse 2",
+            "lines": [
+              "You cut a road across the desert",
+              "You put a river in the sand",
+              "Where I could only see an ending",
+              "You were opening Your hand",
+              "I won't live in what has been",
+              "You're making all things new"
+            ],
+            "line_times": [
+              [
+                88.10000000000001,
+                91.32
+              ],
+              [
+                92.34,
+                95.66
+              ],
+              [
+                96.62,
+                100.1
+              ],
+              [
+                101.14,
+                103.54
+              ],
+              [
+                104.16,
+                108.68
+              ],
+              [
+                108.68,
+                112.94
+              ]
+            ],
+            "end": 113.94
+          },
+          {
+            "start": 113.94,
+            "name": "Chorus 2",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ],
+            "line_times": [
+              [
+                114.16,
+                118.28
+              ],
+              [
+                119.10000000000001,
+                122.44
+              ],
+              [
+                123.08,
+                126.98
+              ],
+              [
+                126.98,
+                129.04
+              ],
+              [
+                131.16,
+                135.56
+              ],
+              [
+                135.56,
+                139.48
+              ],
+              [
+                139.48,
+                145.78
+              ]
+            ],
+            "end": 146.78
+          },
+          {
+            "start": 146.78,
+            "name": "Bridge",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ],
+            "line_times": [
+              [
+                147.85999999999999,
+                153.36
+              ],
+              [
+                153.36,
+                153.616
+              ]
+            ],
+            "end": 154.616
+          },
+          {
+            "start": 154.616,
+            "name": "Bridge 2",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ],
+            "line_times": [
+              [
+                153.68,
+                154.76
+              ],
+              [
+                156.29999999999998,
+                164.58
+              ]
+            ],
+            "end": 165.58
+          },
+          {
+            "start": 165.58,
+            "name": "Bridge 3",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ],
+            "line_times": [
+              [
+                165.16,
+                171.58
+              ],
+              [
+                173.04,
+                182.04
+              ]
+            ],
+            "end": 183.04
+          },
+          {
+            "start": 183.04,
+            "name": "Bridge 4",
+            "lines": [
+              "See it rising, see it rising",
+              "Do a new thing, do it in me"
+            ],
+            "line_times": [
+              [
+                182.04,
+                188.48
+              ],
+              [
+                190.07999999999998,
+                198.48
+              ]
+            ],
+            "end": 199.48
+          },
+          {
+            "start": 199.48,
+            "name": "Final Chorus",
+            "lines": [
+              "Brand new mercy, brand new day",
+              "All my old things washed away",
+              "I can hear the morning sing",
+              "God, You're faithful",
+              "Brand new mercy, here I stand",
+              "With the whole year in Your hand",
+              "God, You're faithful again"
+            ],
+            "line_times": [
+              [
+                199.0,
+                202.5
+              ],
+              [
+                202.5,
+                206.58
+              ],
+              [
+                206.58,
+                209.5
+              ],
+              [
+                210.64,
+                213.26
+              ],
+              [
+                214.78,
+                219.2
+              ],
+              [
+                219.2,
+                223.64
+              ],
+              [
+                228.34,
+                229.84
+              ]
+            ],
+            "end": 230.84
+          },
+          {
+            "start": 230.84,
+            "name": "Outro",
+            "lines": [
+              "Brand new mercy, here I stand",
+              "God, You're faithful again"
+            ],
+            "line_times": [
+              [
+                229.84,
+                240.18
+              ],
+              [
+                240.18,
+                247.24
+              ]
+            ],
+            "end": 255.24
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "new year, new mercies: God is making all things new",
+      "seconds": 255.2,
+      "vocal": true,
+      "tag": "track-2027-01-01-w",
+      "slack_ts": "1798553644.277889",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "08fcf6d3-4091-4cc6-abdc-573152f6b7c9",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T14:14:05.443868Z"
     }
   ],
   "mixes": [
