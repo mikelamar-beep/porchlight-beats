@@ -80,6 +80,7 @@ concert:                    # live-worship-night videos cut from the shots in as
 compilations:
   minutes: 60               # target length of each compilation video
   min_tracks: 3             # approved hymns needed before compilations start
+  min_suno_tracks: 10       # new-style (Suno) songs needed before a long mix is made from them
   crossfade_seconds: 5
 
 weekly:

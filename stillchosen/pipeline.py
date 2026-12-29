@@ -54,9 +54,8 @@ def daily(cfg: dict) -> None:
             compilation(cfg, state, n.date(), theme)
             st.save(state)
         if n.weekday() == cfg["schedule"]["weekly_weekday"]:
-            for maker in ("suno", None):
-                hymn_ep(cfg, state, n.date(), maker)
-                st.save(state)
+            hymn_ep(cfg, state, n.date(), "suno" if cfg["music"].get("provider") == "suno" else None)
+            st.save(state)
     elif n.weekday() == cfg["schedule"]["weekly_weekday"]:
         weekly(cfg, state, n.date())
         st.save(state)
@@ -522,6 +521,11 @@ def compilation(cfg: dict, state: dict, day: dt.date, theme: str) -> None:
         return
     cc = cfg["compilations"]
     lib = sorted(_hymn_library(state), key=lambda t: t["date"], reverse=True)
+    if cfg["music"].get("provider") == "suno":  # new style only: never mix in the older songs
+        lib = [t for t in lib if t.get("maker") == "suno"]
+        if len(lib) < cc["min_suno_tracks"]:
+            print(f"[compilation] only {len(lib)} new-style songs so far; none made")
+            return
     if len(lib) < cc["min_tracks"]:
         slack.post(f"📼 {theme.title()} compilation skipped: only {len(lib)} approved hymn(s) so far "
                    f"(need {cc['min_tracks']}). It starts once the library grows.")
