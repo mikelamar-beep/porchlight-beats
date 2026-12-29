@@ -12994,6 +12994,451 @@
       "suno_id": "0a4dd239-e620-41a7-a156-e003953c12ba",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:08:07.053990Z"
+    },
+    {
+      "id": "2026-12-31-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-31",
+      "publish_on": "2026-12-31",
+      "status": "scheduled",
+      "title": "Carried Me Here",
+      "song": {
+        "title": "Carried Me Here",
+        "scripture": "Deuteronomy 1:31",
+        "suno_id": "f8cfd43a-5b6f-4c00-948b-cbeaa4ea3636",
+        "bpm": 68,
+        "theme": "looking back on the year: God carried me the whole way",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I look back down the road tonight",
+              "At every hill I climbed",
+              "I thought my strength had brought me through",
+              "But it was never mine",
+              "On the days my legs gave out",
+              "Your arms did not"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "Some prayers came back with answers",
+              "And some are waiting still",
+              "I buried things I loved this year",
+              "And You were on that hill",
+              "I don't know what tomorrow holds",
+              "I know who's holding me"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "You carried me, You carried me",
+              "You carried me here"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night in warm candle-like amber and deep violet light: thousands of small phone lights glowing across the crowd, arms lifted in silhouette, a band small on a wide stage, soft haze and one wide warm beam. No faces, no text.",
+        "description": "For the last night of the year, and for anyone who can't quite explain how they made it. The answer in this song is simple: He carried me. It starts almost bare and ends with the whole room singing it.",
+        "tags": [
+          "carried me here",
+          "new years eve worship",
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "New Year's Eve Worship Song: God Carried Me Through This Year",
+          "about": "looking back and seeing God carried you",
+          "short_hook": "My legs gave out. Your arms did not.",
+          "thumb_text": "HE CARRIED ME",
+          "question": "Where did God carry you this year?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 13.4
+          },
+          {
+            "start": 13.4,
+            "name": "Verse 1",
+            "lines": [
+              "I look back down the road tonight",
+              "At every hill I climbed",
+              "I thought my strength had brought me through",
+              "But it was never mine",
+              "On the days my legs gave out",
+              "Your arms did not"
+            ],
+            "line_times": [
+              [
+                13.699999999999996,
+                19.76
+              ],
+              [
+                19.76,
+                24.44
+              ],
+              [
+                25.12,
+                32.96
+              ],
+              [
+                36.08,
+                40.18
+              ],
+              [
+                40.18,
+                45.58
+              ],
+              [
+                45.58,
+                50.14
+              ]
+            ],
+            "end": 51.14
+          },
+          {
+            "start": 51.14,
+            "name": "Chorus",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ],
+            "line_times": [
+              [
+                50.14,
+                56.96
+              ],
+              [
+                56.96,
+                61.2
+              ],
+              [
+                61.2,
+                64.74
+              ],
+              [
+                65.06,
+                68.6
+              ],
+              [
+                71.83999999999999,
+                79.46000000000001
+              ],
+              [
+                79.46,
+                82.61
+              ]
+            ],
+            "end": 83.61
+          },
+          {
+            "start": 83.61,
+            "name": "Verse 2",
+            "lines": [
+              "Some prayers came back with answers",
+              "And some are waiting still",
+              "I buried things I loved this year",
+              "And You were on that hill",
+              "I don't know what tomorrow holds",
+              "I know who's holding me"
+            ],
+            "line_times": [
+              [
+                86.16000000000001,
+                90.52
+              ],
+              [
+                93.46000000000001,
+                97.46
+              ],
+              [
+                100.35000000000001,
+                104.26
+              ],
+              [
+                106.8,
+                111.26
+              ],
+              [
+                113.0,
+                118.2
+              ],
+              [
+                118.2,
+                122.32
+              ]
+            ],
+            "end": 123.32
+          },
+          {
+            "start": 123.32,
+            "name": "Chorus 2",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ],
+            "line_times": [
+              [
+                122.32,
+                128.26
+              ],
+              [
+                129.0,
+                132.38
+              ],
+              [
+                132.38,
+                136.06
+              ],
+              [
+                136.06,
+                140.06
+              ],
+              [
+                143.06,
+                150.74
+              ],
+              [
+                150.74,
+                153.6
+              ]
+            ],
+            "end": 154.6
+          },
+          {
+            "start": 154.6,
+            "name": "Bridge",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ],
+            "line_times": [
+              [
+                156.3,
+                161.9
+              ],
+              [
+                161.9,
+                169.28
+              ]
+            ],
+            "end": 170.28
+          },
+          {
+            "start": 170.28,
+            "name": "Bridge 2",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ],
+            "line_times": [
+              [
+                170.6,
+                175.9
+              ],
+              [
+                175.9,
+                183.08
+              ]
+            ],
+            "end": 184.08
+          },
+          {
+            "start": 184.08,
+            "name": "Bridge 3",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ],
+            "line_times": [
+              [
+                185.28,
+                190.56
+              ],
+              [
+                190.56,
+                198.46
+              ]
+            ],
+            "end": 199.46
+          },
+          {
+            "start": 199.46,
+            "name": "Bridge 4",
+            "lines": [
+              "You didn't bring me this far to leave me",
+              "You won't let go, You won't let go"
+            ],
+            "line_times": [
+              [
+                199.28,
+                204.42
+              ],
+              [
+                204.42,
+                211.72
+              ]
+            ],
+            "end": 212.72
+          },
+          {
+            "start": 212.72,
+            "name": "Final Chorus",
+            "lines": [
+              "You carried me, You carried me",
+              "Every step and every mile",
+              "Like a father with his child",
+              "You never put me down",
+              "You carried me, You carried me",
+              "You carried me here"
+            ],
+            "line_times": [
+              [
+                214.72,
+                220.94
+              ],
+              [
+                220.94,
+                224.56
+              ],
+              [
+                224.56,
+                228.28
+              ],
+              [
+                229.38,
+                232.4
+              ],
+              [
+                235.22,
+                240.12
+              ],
+              [
+                241.06,
+                245.64
+              ]
+            ],
+            "end": 246.64
+          },
+          {
+            "start": 246.64,
+            "name": "Outro",
+            "lines": [
+              "You carried me, You carried me",
+              "You carried me here"
+            ],
+            "line_times": [
+              [
+                249.48,
+                257.78000000000003
+              ],
+              [
+                257.78,
+                261.66
+              ]
+            ],
+            "end": 271.7
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "looking back on the year: God carried me the whole way",
+      "seconds": 271.7,
+      "vocal": true,
+      "tag": "track-2026-12-31-w",
+      "slack_ts": "1798553492.295649",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "f8cfd43a-5b6f-4c00-948b-cbeaa4ea3636",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T14:11:33.231892Z"
     }
   ],
   "mixes": [
