@@ -12057,7 +12057,7 @@
       "series": "songs",
       "date": "2026-12-29",
       "publish_on": "2026-12-29",
-      "status": "scheduled",
+      "status": "approved",
       "title": "Even Here",
       "song": {
         "title": "Even Here",
@@ -12545,7 +12545,10 @@
       "maker": "suno",
       "suno_id": "54536b1f-8b20-42a4-99fe-f8c3f32afd6d",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T13:32:06.876965Z"
+      "created_at": "2026-12-29T13:32:06.876965Z",
+      "youtube_id": "jxYYviNUnLY",
+      "short_id": "m5r2Y27IHdE",
+      "approved_at": "2026-12-29T13:40:24.251570Z"
     }
   ],
   "mixes": [
