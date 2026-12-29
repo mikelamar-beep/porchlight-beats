@@ -57,20 +57,24 @@ def fake(cfg, item):
     item["approved_at"] = pipeline.now(cfg).astimezone(pipeline.dt.timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
 
+s = st.load(); s["tracks"][0].update(id="moved", publish_on="2027-02-01"); st.save(s)  # noqa: E702
+assert suno.add(cfg, song(9), "https://x", "2027-01-04", fetch=tone)["tag"] == "track-2027-01-04-w2"  # files kept apart
+s = st.load(); s["tracks"].pop(); s["tracks"][0].update(id="2027-01-04-w", publish_on="2027-01-04"); st.save(s)  # noqa: E702
+
 real, pipeline.publish_song_track = pipeline.publish_song_track, fake
 slack.decision = lambda cfg, ts: None
 youtube.create_playlist = lambda cfg, title, d: added.append(title) or "PL1"
 youtube.add_to_playlist = lambda cfg, p, v: added.append(v)
 run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
-for d in range(3, 9):
-    run(f"2027-01-0{d}T12:00:00")
-    assert bool(added) == (d == 8), d
+for d in range(3, 11):
+    run(f"2027-01-{d:02d}T12:00:00")
+    assert bool(added) == (d == 10), d
 assert sorted(posted) == sorted(["old"] + [f"2027-01-0{d}-w" for d in range(4, 9)])
 for t in st.load()["tracks"]:                                   # uploaded early, public at 9:30 on its own day
     if t["id"] != "old":
         assert t["publish_at"] == t["publish_on"] + "T14:30:00Z", t
-assert added[0] == "New Worship Songs | Week of Jan 4-8, 2027 | Still Chosen" and len(added) == 6
-run("2027-01-09T12:00:00")
+assert added[0] == "New Worship Songs | Week of Jan 4-10, 2027 | Still Chosen" and len(added) == 6
+run("2027-01-10T14:00:00")
 assert len(added) == 6                                         # one playlist a week
 os.environ["STILLCHOSEN_NOW"] = "2027-01-10T08:00:00"
 pipeline.compilation = lambda *a: None

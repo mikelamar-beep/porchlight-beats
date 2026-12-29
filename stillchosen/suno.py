@@ -102,8 +102,8 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
     elif done:
         print(f"[suno] {song['title']} is already in ({done['status']})")
         return done
-    if any(t["id"] == f"{day}-w" for t in state["tracks"]):
-        raise RuntimeError(f"{day} already has a weekday song")
+    if any(t["id"] == f"{day}-w" or (t.get("maker") == "suno" and t.get("publish_on") == day) for t in state["tracks"]):
+        raise RuntimeError(f"{day} already has a song")
     P = songs.persona(cfg)
     style = song.setdefault("style", "arena_build")
     song.setdefault("style_label", P.STYLES[style]["label"])
@@ -112,6 +112,9 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
     song.update({"persona": P.NAME, "art_style": P.ART_STYLE, "maker": "suno"})
     song["tags"] = [str(t).lower()[:30] for t in song.get("tags", [])][:10]
     tid = f"{day}-w"
+    tag = done["tag"] if place is not None else f"track-{tid}"
+    if place is None and any(t.get("tag") == tag for t in state["tracks"]):
+        tag += "2"  # a song that was moved to another day keeps its files under its first date
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
         (fetch or _fetch)(audio_url, tmp / "audio.mp3")
@@ -140,16 +143,16 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
         (tmp / "concept.json").write_text(songs.json_safe(song), encoding="utf-8")
         files = [tmp / "audio.mp3", image, tmp / "concept.json"]
         if place is None:
-            get_storage().put(f"track-{tid}", files, title=f"{song['title']} ({tid})")
+            get_storage().put(tag, files, title=f"{song['title']} ({tid})")
         else:
-            get_storage().add(f"track-{tid}", files)  # overwrites the first copy
+            get_storage().add(tag, files)  # overwrites the first copy
         ts = slack.post(f"🎶 *{song['title']}* is booked for {dt.date.fromisoformat(day):%A, %b %d}.\n"
                         f"_{song['scripture']}_\nIt posts to YouTube by itself that day. React ❌ to stop it.")
         slack.upload(image, ts, title=f"{song['title']} - art")
     track = {"id": tid, "kind": "track", "series": "songs", "date": day, "publish_on": day, "status": "scheduled",
              "title": song["title"], "song": song, "song_style": style, "song_voice": song["voice"],
              "song_theme": song.get("theme", "worship"), "seconds": round(total, 1), "vocal": True,
-             "tag": f"track-{tid}", "slack_ts": ts, "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
+             "tag": tag, "slack_ts": ts, "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
              "lyrics_timed": bool(times), "created_at": dt.datetime.utcnow().isoformat() + "Z"}
     state["tracks"].insert(len(state["tracks"]) if place is None else place, track)
     st.save(state)
@@ -166,7 +169,7 @@ def _fetch(url: str, out: Path) -> None:
 
 
 def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
-    """Once a week's weekday songs are all up (Friday on), put them in one YouTube playlist."""
+    """Once a week's songs (Monday to Sunday) are all up, on Sunday, put them in one YouTube playlist."""
     from . import youtube
     weeks: dict[dt.date, list[dict]] = {}
     for t in state["tracks"]:
@@ -177,12 +180,12 @@ def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
     for monday, tracks in sorted(weeks.items()):
         ready = sorted((t for t in tracks if t.get("youtube_id")), key=lambda t: t["publish_on"])
         entry = lists.get(monday.isoformat(), {})
-        if today < monday + dt.timedelta(days=4) or any(t["status"] == "scheduled" for t in tracks) \
+        if today < monday + dt.timedelta(days=6) or any(t["status"] == "scheduled" for t in tracks) \
                 or len(ready) < 2 or entry.get("done"):
             continue
-        friday = monday + dt.timedelta(days=4)
-        end = f"{friday.day}" if friday.month == monday.month else f"{friday:%b} {friday.day}"
-        title = f"New Worship Songs | Week of {monday:%b} {monday.day}-{end}, {friday.year} | {cfg['brand']}"
+        sunday = monday + dt.timedelta(days=6)
+        end = f"{sunday.day}" if sunday.month == monday.month else f"{sunday:%b} {sunday.day}"
+        title = f"New Worship Songs | Week of {monday:%b} {monday.day}-{end}, {sunday.year} | {cfg['brand']}"
         lists[monday.isoformat()] = entry
         if not entry.get("id"):
             entry["id"] = youtube.create_playlist(cfg, title, "This week's original worship songs from "
