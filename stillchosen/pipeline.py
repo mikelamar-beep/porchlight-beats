@@ -174,7 +174,7 @@ def _next_post(cfg: dict, state: dict, n: dt.datetime) -> tuple[dict, dt.datetim
     booked = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"), key=lambda t: t["publish_on"])
     for ahead in range(b.get("days_ahead", 2) + 1):
         day = n.date() + dt.timedelta(days=ahead)
-        if day.isoformat() in b.get("skip_days", []):
+        if day.isoformat() in b.get("skip_days", []) or (b.get("weekdays_only") and day.weekday() > 4):
             continue
         due = [t for t in booked if t["publish_on"] <= day.isoformat()]
         count = sum(1 for g in taken if g.date() == day)
@@ -195,6 +195,12 @@ def drip(cfg: dict) -> None:
     late or missed GitHub run doesn't cost a day. Safe to run as often as you like."""
     state, tz = st.load(), ZoneInfo(cfg["timezone"])
     suno.weekly_playlist(cfg, state, now(cfg).date())
+    try:
+        weekly_mix(cfg, state, now(cfg))
+    except youtube.LimitReached:
+        print("[week] YouTube's daily upload limit is reached; trying again on a later run")
+    except Exception as e:  # the songs matter more than the mix; a later run tries again
+        print(f"[week] the playlist video failed: {e!r}")
     force = os.environ.get("STILLCHOSEN_FORCE") == "1"
     for _ in range(1 if force else cfg["backlog"].get("max_uploads", 3)):
         n = now(cfg)
@@ -245,6 +251,66 @@ def drip(cfg: dict) -> None:
         suno.weekly_playlist(cfg, state, n.date())
         if not item.get("youtube_id"):
             return  # YouTube is refusing uploads for now (often the daily limit); the next run tries again
+
+
+def weekly_mix(cfg: dict, state: dict, n: dt.datetime) -> None:
+    """Saturday's post: the week's songs back to back in one lyric video. Built from Friday evening on, and
+    released Saturday at the first posting time."""
+    saturday = n.date() + dt.timedelta(days=5 - n.weekday())
+    if not (n.weekday() == 5 or (n.weekday() == 4 and n.hour >= 17)):
+        return
+    monday, mid = saturday - dt.timedelta(days=5), f"week-{saturday.isoformat()}"
+    old = next((m for m in state["mixes"] if m["id"] == mid), None)
+    if old and (old.get("youtube_id") or old["tries"] >= 3):
+        return
+    week = sorted((t for t in state["tracks"] if t.get("maker") == "suno" and _golive(t) and _golive(t) <= n
+                   and monday.isoformat() <= t["publish_on"] < saturday.isoformat()), key=lambda t: t["publish_on"])
+    if len(week) < 2:
+        return
+    label = suno.week_label(monday)
+    if not old:
+        old = {"id": mid, "kind": "mix", "week": mid, "tag": mid, "status": "building", "tries": 0, "songs": True,
+               "track_ids": [t["id"] for t in week],
+               "slack_ts": slack.post(f"📼 Making Saturday's playlist video ({len(week)} songs, {label}).")}
+        state["mixes"].append(old)
+    old["tries"] += 1
+    st.save(state)
+    tz = ZoneInfo(cfg["timezone"])
+    at = dt.datetime.combine(saturday, dt.time.fromisoformat(cfg["backlog"]["times"][0]), tz)
+    old.pop("publish_at", None)
+    if at > n + dt.timedelta(minutes=20):
+        old["publish_at"] = at.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    old["wait_for_limit"] = True
+    try:
+        with tempfile.TemporaryDirectory() as td:
+            tmp, parts, chapters, total = Path(td), [], [], 0.0
+            for t in week:
+                d = get_storage().get(t["tag"], tmp / t["id"])
+                parts.append(_lyric_video(cfg, t, d))
+                chapters.append((total, t["title"]))
+                total += video.duration(parts[-1])
+            mp4 = video.join(parts, tmp / "week.mp4")
+            thumb = video.hook_thumbnail(tmp / week[-1]["id"] / "art.png", tmp / "thumb.jpg", "NEW WORSHIP PLAYLIST")
+            title = f"New Worship Songs Playlist with Lyrics | Week of {label} | {cfg['brand']}"
+            old.update(title=title, seconds=round(total, 1), chapters=chapters)
+            _deliver(cfg, old, mp4, thumb, title, seo.week_description(cfg, chapters, label), seo.week_tags())
+    except youtube.LimitReached:
+        old["tries"] -= 1
+        raise
+    finally:
+        old.pop("wait_for_limit", None)
+        if old.get("youtube_id"):
+            old["status"] = "approved"
+        st.save(state)
+
+
+def _lyric_video(cfg: dict, item: dict, tmp: Path) -> Path:
+    song = item["song"]
+    live = song.get("persona") == "still_chosen" and concert.ready(cfg)
+    footage = concert.background(song["chunks"], 0.0, video.duration(tmp / "audio.mp3") + 0.2, (1920, 1080),
+                                 tmp / "live.mp4", item["id"]) if live else None
+    return video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", song["chunks"],
+                                    song["title"], cfg["brand"], footage=footage)
 
 
 def _footer(cfg: dict) -> str:
@@ -597,7 +663,8 @@ def hymn_ep(cfg: dict, state: dict, day: dt.date, maker: str | None = None) -> N
     if any(e.get("created") == day.isoformat() and e.get("maker") == maker for e in state["eps"]):
         return
     w = cfg["weekly"]
-    ready = [t for t in _hymn_library(state) if not t.get("ep_id") and t.get("maker") == maker][:14]
+    ready = [t for t in _hymn_library(state) if not t.get("ep_id") and t.get("maker") == maker
+             and t.get("publish_on", "") <= day.isoformat()][:14]  # next week's songs are uploaded early: not yet
     if not ready:
         return
     if len(ready) < w["min_tracks"]:
@@ -742,10 +809,7 @@ def publish_song_track(cfg: dict, item: dict) -> None:
         tmp = Path(td)
         get_storage().get(item["tag"], tmp)
         live = song.get("persona") == "still_chosen" and concert.ready(cfg)
-        footage = concert.background(sections, 0.0, video.duration(tmp / "audio.mp3") + 0.2, (1920, 1080),
-                                     tmp / "live.mp4", item["id"]) if live else None
-        mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", sections,
-                                       song["title"], cfg["brand"], footage=footage)
+        mp4 = _lyric_video(cfg, item, tmp)
         thumb = (video.hook_thumbnail(tmp / "art.png", tmp / "thumb.jpg", seo.song_seo(song)["thumb_text"])
                  if song.get("persona") == "still_chosen" else
                  video.thumbnail(tmp / "art.png", tmp / "thumb.jpg", song["title"], subtitle="LYRIC VIDEO"))

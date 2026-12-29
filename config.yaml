@@ -12,10 +12,7 @@ schedule:
   daily_hour: 6            # starts at 6:55 AM ET so the song is in Slack by ~7 AM (see daily.yml crons)
   vocal_weekdays: [4]      # lofi format only: 0=Mon ... 6=Sun. Friday gets soft vocals
   weekly_weekday: 6        # Sunday: Spotify EP kit (hymns) / weekly mix + kit (lofi)
-  compilations:            # hymns format: long compilation videos built from approved hymns (no extra music cost)
-    1: sleep               # Tuesday
-    3: study               # Thursday
-    6: sunday              # Sunday
+  compilations: {}         # off (Mike, Dec 29 2026): songs Mon-Fri, the week's playlist Saturday, DistroKid kit Sunday
   bpm: [72, 80]            # hymn arrangement tempo range
   song_max_seconds: 295    # songs format: longest song (~4:55); the slow build Mike likes needs about 4:45
   track_seconds: [228, 240]  # ~4 min per song (31 days × 4 min fits the Creator plan)
@@ -93,6 +90,7 @@ backlog:                    # already-made songs waiting in the queue (drip.yml)
   per_day: 3
   gap_hours: 2.5            # keep posts spaced out
   times: ["09:30", "13:30", "18:30"]   # when YouTube releases them (New York time)
+  weekdays_only: true       # songs go up Monday to Friday; Saturday is the week's playlist video
   days_ahead: 2             # upload this many days early, so late GitHub runs don't matter
   skip_days: ["2026-12-28"] # nothing more goes public on these days
   max_uploads: 3            # songs per run

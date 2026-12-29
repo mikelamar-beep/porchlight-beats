@@ -90,7 +90,8 @@ def build_chunks(sections: list[dict], times: list[list[float]] | None, total: f
 
 def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear) -> dict:
     """Store the picked song and book it for `day` (YYYY-MM-DD)."""
-    dt.date.fromisoformat(day)
+    if dt.date.fromisoformat(day).weekday() > 4 and cfg["backlog"].get("weekdays_only"):
+        raise RuntimeError(f"{day} is a weekend: songs post Monday to Friday")
     songs._validate(song)
     state = st.load()
     done = next((t for t in state["tracks"] if t.get("suno_id") == song["suno_id"]), None)
@@ -168,8 +169,14 @@ def _fetch(url: str, out: Path) -> None:
     out.write_bytes(r.content)
 
 
+def week_label(monday: dt.date) -> str:
+    friday = monday + dt.timedelta(days=4)
+    end = f"{friday.day}" if friday.month == monday.month else f"{friday:%b} {friday.day}"
+    return f"{monday:%b} {monday.day}-{end}, {friday.year}"
+
+
 def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
-    """Once a week's songs (Monday to Sunday) are all up, on Sunday, put them in one YouTube playlist."""
+    """On Saturday, put the week's songs (Monday to Friday) in one YouTube playlist."""
     from . import youtube
     weeks: dict[dt.date, list[dict]] = {}
     for t in state["tracks"]:
@@ -180,12 +187,9 @@ def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:
     for monday, tracks in sorted(weeks.items()):
         ready = sorted((t for t in tracks if t.get("youtube_id")), key=lambda t: t["publish_on"])
         entry = lists.get(monday.isoformat(), {})
-        if today < monday + dt.timedelta(days=6) or any(t["status"] == "scheduled" for t in tracks) \
-                or len(ready) < 2 or entry.get("done"):
+        if today < monday + dt.timedelta(days=5) or len(ready) < 2 or entry.get("done"):
             continue
-        sunday = monday + dt.timedelta(days=6)
-        end = f"{sunday.day}" if sunday.month == monday.month else f"{sunday:%b} {sunday.day}"
-        title = f"New Worship Songs | Week of {monday:%b} {monday.day}-{end}, {sunday.year} | {cfg['brand']}"
+        title = f"New Worship Songs | Week of {week_label(monday)} | {cfg['brand']}"
         lists[monday.isoformat()] = entry
         if not entry.get("id"):
             entry["id"] = youtube.create_playlist(cfg, title, "This week's original worship songs from "
