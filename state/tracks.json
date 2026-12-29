@@ -12549,6 +12549,451 @@
       "youtube_id": "jxYYviNUnLY",
       "short_id": "m5r2Y27IHdE",
       "approved_at": "2026-12-29T13:40:24.251570Z"
+    },
+    {
+      "id": "2026-12-30-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2026-12-30",
+      "publish_on": "2026-12-30",
+      "status": "scheduled",
+      "title": "Crowns at Your Feet",
+      "song": {
+        "title": "Crowns at Your Feet",
+        "scripture": "Revelation 4:10-11",
+        "suno_id": "0a4dd239-e620-41a7-a156-e003953c12ba",
+        "bpm": 72,
+        "theme": "laying every crown down: Jesus alone is worthy",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I brought the things I built my name on",
+              "They looked so small inside this place",
+              "Every trophy, every title",
+              "Lost its shine before Your face",
+              "So take the gold and take the glory",
+              "I only came to see You"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "You wore the thorns so I could stand here",
+              "You took the lowest place of all",
+              "You gave up heaven for the broken",
+              "You bent down low to break our fall",
+              "And all the angels bow in wonder",
+              "At scars that say You love me"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night washed in deep gold and amber light: thousands of raised hands in silhouette, slow haze, a wide stage with a full band and choir small in the distance, tall shafts of golden light falling from above like a throne room. No faces, no text.",
+        "description": "Everything we built our name on looks small when we see Him. This one starts with one voice laying it all down and ends with the whole room singing that every crown belongs to Jesus.",
+        "tags": [
+          "crowns at your feet",
+          "revelation 4",
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "Worship Song About Surrender: You Are Worthy of It All",
+          "about": "laying everything down because Jesus is worthy",
+          "short_hook": "Every trophy lost its shine",
+          "thumb_text": "YOU ARE WORTHY",
+          "question": "What are you laying down at His feet today?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 16.72
+          },
+          {
+            "start": 16.72,
+            "name": "Verse 1",
+            "lines": [
+              "I brought the things I built my name on",
+              "They looked so small inside this place",
+              "Every trophy, every title",
+              "Lost its shine before Your face",
+              "So take the gold and take the glory",
+              "I only came to see You"
+            ],
+            "line_times": [
+              [
+                17.02,
+                20.82
+              ],
+              [
+                23.1,
+                28.0
+              ],
+              [
+                30.32,
+                34.54
+              ],
+              [
+                34.54,
+                41.06
+              ],
+              [
+                41.06,
+                48.36
+              ],
+              [
+                48.36,
+                54.32
+              ]
+            ],
+            "end": 55.32
+          },
+          {
+            "start": 55.32,
+            "name": "Chorus",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ],
+            "line_times": [
+              [
+                56.0,
+                60.84
+              ],
+              [
+                63.94,
+                68.84
+              ],
+              [
+                69.36,
+                75.38000000000001
+              ],
+              [
+                75.38,
+                81.2
+              ],
+              [
+                83.47999999999999,
+                93.24
+              ],
+              [
+                95.82,
+                99.88
+              ]
+            ],
+            "end": 100.88
+          },
+          {
+            "start": 100.88,
+            "name": "Verse 2",
+            "lines": [
+              "You wore the thorns so I could stand here",
+              "You took the lowest place of all",
+              "You gave up heaven for the broken",
+              "You bent down low to break our fall",
+              "And all the angels bow in wonder",
+              "At scars that say You love me"
+            ],
+            "line_times": [
+              [
+                105.94,
+                109.8
+              ],
+              [
+                113.32,
+                116.82
+              ],
+              [
+                119.52,
+                123.8
+              ],
+              [
+                124.38,
+                131.16
+              ],
+              [
+                131.16,
+                135.56
+              ],
+              [
+                136.56,
+                140.4
+              ]
+            ],
+            "end": 141.4
+          },
+          {
+            "start": 141.4,
+            "name": "Chorus 2",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ],
+            "line_times": [
+              [
+                145.12,
+                149.9
+              ],
+              [
+                150.92,
+                157.6
+              ],
+              [
+                157.6,
+                164.86
+              ],
+              [
+                164.86,
+                170.4
+              ],
+              [
+                172.42,
+                181.98
+              ],
+              [
+                184.56,
+                193.12
+              ]
+            ],
+            "end": 194.12
+          },
+          {
+            "start": 194.12,
+            "name": "Bridge",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ],
+            "line_times": [
+              [
+                193.98,
+                198.9
+              ],
+              [
+                200.18,
+                206.9
+              ]
+            ],
+            "end": 207.9
+          },
+          {
+            "start": 207.9,
+            "name": "Bridge 2",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ],
+            "line_times": [
+              [
+                211.84,
+                212.96
+              ],
+              [
+                213.88,
+                221.4
+              ]
+            ],
+            "end": 222.4
+          },
+          {
+            "start": 222.4,
+            "name": "Bridge 3",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ],
+            "line_times": [
+              [
+                225.32,
+                226.42
+              ],
+              [
+                227.56,
+                235.14
+              ]
+            ],
+            "end": 236.14
+          },
+          {
+            "start": 236.14,
+            "name": "Bridge 4",
+            "lines": [
+              "Holy, holy, the elders fall",
+              "You were, You are, You're Lord of all"
+            ],
+            "line_times": [
+              [
+                235.66,
+                236.02
+              ],
+              [
+                241.24,
+                248.36
+              ]
+            ],
+            "end": 249.36
+          },
+          {
+            "start": 249.36,
+            "name": "Final Chorus",
+            "lines": [
+              "Every crown, every crown",
+              "At Your feet we lay it down",
+              "You are worthy, You are worthy",
+              "Let the only name be Yours",
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ],
+            "line_times": [
+              [
+                248.64,
+                253.52
+              ],
+              [
+                253.52,
+                260.8
+              ],
+              [
+                261.52,
+                267.58
+              ],
+              [
+                267.58,
+                275.38
+              ],
+              [
+                275.38,
+                284.56
+              ],
+              [
+                287.22,
+                297.38
+              ]
+            ],
+            "end": 298.38
+          },
+          {
+            "start": 298.38,
+            "name": "Outro",
+            "lines": [
+              "Every crown, every crown",
+              "Jesus, it's Yours"
+            ],
+            "line_times": [
+              [
+                297.38,
+                301.38
+              ],
+              [
+                301.38,
+                305.38
+              ]
+            ],
+            "end": 310.032
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "laying every crown down: Jesus alone is worthy",
+      "seconds": 310.0,
+      "vocal": true,
+      "tag": "track-2026-12-30-w",
+      "slack_ts": "1798553286.759419",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "0a4dd239-e620-41a7-a156-e003953c12ba",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T14:08:07.053990Z"
     }
   ],
   "mixes": [
