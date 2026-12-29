@@ -12648,13 +12648,6 @@
               "Every crown, every crown",
               "Jesus, it's Yours"
             ]
-          },
-          {
-            "name": "Outro",
-            "lines": [
-              "Every crown, every crown",
-              "Jesus, it's Yours"
-            ]
           }
         ],
         "art_scene": "An arena worship night washed in deep gold and amber light: thousands of raised hands in silhouette, slow haze, a wide stage with a full band and choir small in the distance, tall shafts of golden light falling from above like a throne room. No faces, no text.",
@@ -12688,10 +12681,10 @@
             "start": 0.0,
             "name": "Intro",
             "lines": [],
-            "end": 16.72
+            "end": 17.4
           },
           {
-            "start": 16.72,
+            "start": 17.4,
             "name": "Verse 1",
             "lines": [
               "I brought the things I built my name on",
@@ -12703,34 +12696,34 @@
             ],
             "line_times": [
               [
-                17.02,
-                20.82
+                17.7,
+                20.9
               ],
               [
-                23.1,
-                28.0
+                24.4,
+                27.3
               ],
               [
-                30.32,
-                34.54
+                31.4,
+                34.6
               ],
               [
-                34.54,
-                41.06
+                36.5,
+                40.8
               ],
               [
-                41.06,
-                48.36
+                43.1,
+                48.4
               ],
               [
-                48.36,
-                54.32
+                50.1,
+                54.5
               ]
             ],
-            "end": 55.32
+            "end": 55.5
           },
           {
-            "start": 55.32,
+            "start": 55.5,
             "name": "Chorus",
             "lines": [
               "Every crown, every crown",
@@ -12742,34 +12735,34 @@
             ],
             "line_times": [
               [
-                56.0,
-                60.84
+                56.8,
+                61.7
               ],
               [
-                63.94,
-                68.84
+                63.7,
+                68.5
               ],
               [
-                69.36,
-                75.38000000000001
+                70.5,
+                75.8
               ],
               [
-                75.38,
-                81.2
+                76.5,
+                79.1
               ],
               [
-                83.47999999999999,
-                93.24
+                84.2,
+                92.8
               ],
               [
-                95.82,
-                99.88
+                95.7,
+                99.7
               ]
             ],
-            "end": 100.88
+            "end": 100.7
           },
           {
-            "start": 100.88,
+            "start": 100.7,
             "name": "Verse 2",
             "lines": [
               "You wore the thorns so I could stand here",
@@ -12781,34 +12774,34 @@
             ],
             "line_times": [
               [
-                105.94,
-                109.8
+                106.7,
+                110.2
               ],
               [
-                113.32,
-                116.82
+                113.5,
+                116.5
               ],
               [
-                119.52,
+                120.4,
                 123.8
               ],
               [
-                124.38,
-                131.16
+                125.5,
+                130.3
               ],
               [
-                131.16,
-                135.56
+                132.4,
+                135.8
               ],
               [
-                136.56,
-                140.4
+                136.4,
+                139.9
               ]
             ],
-            "end": 141.4
+            "end": 140.9
           },
           {
-            "start": 141.4,
+            "start": 140.9,
             "name": "Chorus 2",
             "lines": [
               "Every crown, every crown",
@@ -12820,34 +12813,34 @@
             ],
             "line_times": [
               [
-                145.12,
-                149.9
+                145.9,
+                150.6
               ],
               [
-                150.92,
-                157.6
+                152.7,
+                157.4
               ],
               [
-                157.6,
-                164.86
+                159.5,
+                164.7
               ],
               [
-                164.86,
-                170.4
+                165.5,
+                168.1
               ],
               [
-                172.42,
-                181.98
+                173.2,
+                181.9
               ],
               [
-                184.56,
-                193.12
+                184.6,
+                188.5
               ]
             ],
-            "end": 194.12
+            "end": 189.5
           },
           {
-            "start": 194.12,
+            "start": 189.5,
             "name": "Bridge",
             "lines": [
               "Holy, holy, the elders fall",
@@ -12855,18 +12848,18 @@
             ],
             "line_times": [
               [
-                193.98,
-                198.9
+                194.8,
+                200.0
               ],
               [
-                200.18,
-                206.9
+                200.5,
+                208.4
               ]
             ],
-            "end": 207.9
+            "end": 209.4
           },
           {
-            "start": 207.9,
+            "start": 209.4,
             "name": "Bridge 2",
             "lines": [
               "Holy, holy, the elders fall",
@@ -12874,18 +12867,18 @@
             ],
             "line_times": [
               [
-                211.84,
-                212.96
+                208.6,
+                214.2
               ],
               [
-                213.88,
-                221.4
+                214.3,
+                222.1
               ]
             ],
-            "end": 222.4
+            "end": 223.1
           },
           {
-            "start": 222.4,
+            "start": 223.1,
             "name": "Bridge 3",
             "lines": [
               "Holy, holy, the elders fall",
@@ -12893,18 +12886,18 @@
             ],
             "line_times": [
               [
-                225.32,
-                226.42
+                222.3,
+                227.9
               ],
               [
-                227.56,
-                235.14
+                227.9,
+                234.4
               ]
             ],
-            "end": 236.14
+            "end": 235.4
           },
           {
-            "start": 236.14,
+            "start": 235.4,
             "name": "Bridge 4",
             "lines": [
               "Holy, holy, the elders fall",
@@ -12912,18 +12905,18 @@
             ],
             "line_times": [
               [
-                235.66,
-                236.02
+                235.1,
+                241.5
               ],
               [
-                241.24,
-                248.36
+                241.5,
+                248.1
               ]
             ],
-            "end": 249.36
+            "end": 249.1
           },
           {
-            "start": 249.36,
+            "start": 249.1,
             "name": "Final Chorus",
             "lines": [
               "Every crown, every crown",
@@ -12935,65 +12928,46 @@
             ],
             "line_times": [
               [
-                248.64,
-                253.52
+                248.5,
+                253.4
               ],
               [
-                253.52,
-                260.8
+                255.3,
+                260.0
               ],
               [
-                261.52,
-                267.58
+                262.1,
+                267.3
               ],
               [
-                267.58,
-                275.38
+                268.0,
+                270.6
               ],
               [
-                275.38,
-                284.56
+                275.7,
+                284.5
               ],
               [
-                287.22,
-                297.38
+                287.3,
+                292.0
               ]
             ],
-            "end": 298.38
-          },
-          {
-            "start": 298.38,
-            "name": "Outro",
-            "lines": [
-              "Every crown, every crown",
-              "Jesus, it's Yours"
-            ],
-            "line_times": [
-              [
-                297.38,
-                301.38
-              ],
-              [
-                301.38,
-                305.38
-              ]
-            ],
-            "end": 310.032
+            "end": 301.6
           }
         ]
       },
       "song_style": "arena_build",
       "song_voice": "male worship leader",
       "song_theme": "laying every crown down: Jesus alone is worthy",
-      "seconds": 310.0,
+      "seconds": 301.6,
       "vocal": true,
       "tag": "track-2026-12-30-w",
-      "slack_ts": "1798553286.759419",
+      "slack_ts": "",
       "attempt": 0,
       "maker": "suno",
       "suno_id": "0a4dd239-e620-41a7-a156-e003953c12ba",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T14:08:07.053990Z"
+      "created_at": "2026-12-29T14:25:16.594181Z"
     },
     {
       "id": "2026-12-31-w",
