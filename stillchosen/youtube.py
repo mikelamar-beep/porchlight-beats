@@ -141,4 +141,5 @@ def set_visibility(cfg: dict, vids: list[str], privacy: str) -> None:
             **status, "privacyStatus": privacy, "selfDeclaredMadeForKids": False,
             "containsSyntheticMedia": True}}).execute()
         now = yt.videos().list(part="status", id=vid).execute()["items"][0]["status"]
-        print(f"[youtube] {vid}: {old['privacyStatus']} -> {now['privacyStatus']}")
+        print(f"[youtube] {vid}: {old['privacyStatus']} -> {now['privacyStatus']}, "
+              f"timed release: {now.get('publishAt', 'none')}")
