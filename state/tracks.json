@@ -14353,6 +14353,457 @@
       "suno_id": "be7d4486-cc01-45e8-905c-0ee7768f529a",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:17:20.909286Z"
+    },
+    {
+      "id": "2027-01-05-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2027-01-05",
+      "publish_on": "2027-01-05",
+      "status": "scheduled",
+      "title": "Still Rolled Away",
+      "song": {
+        "title": "Still Rolled Away",
+        "scripture": "Luke 24:6",
+        "suno_id": "6e2f12cb-4cd1-4d6c-a461-01b559891036",
+        "bpm": 80,
+        "theme": "resurrection power: the grave is still empty",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "They sealed it with a heavy stone",
+              "They set a guard outside",
+              "They thought the silence was the end",
+              "They thought that love had died",
+              "But in the dark before the dawn",
+              "The ground began to shake"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "So take me to the thing I've buried",
+              "The hope I laid to rest",
+              "If You walked out of Friday's shadow",
+              "You're not finished yet",
+              "The very breath that filled Your lungs",
+              "Is breathing into me"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "The stone is still rolled away",
+              "Jesus is alive"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night, dark indigo and stone gray with one huge circle of brilliant white light opening behind a wide stage: thousands of raised hands in silhouette, haze pouring through the light, a full band and choir small in front of it. No faces, no text.",
+        "description": "The stone didn't roll back. The grave is still empty, and the same power is breathing into the hope you buried. It begins in the dark and ends with everyone singing that Jesus is alive.",
+        "tags": [
+          "still rolled away",
+          "resurrection song",
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "Resurrection Worship Song: The Grave Is Still Empty, He Is Risen",
+          "about": "the empty grave and the hope it still gives",
+          "short_hook": "Take me to the thing I've buried",
+          "thumb_text": "HE IS RISEN",
+          "question": "What hope are you asking God to bring back to life?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 17.22
+          },
+          {
+            "start": 17.22,
+            "name": "Verse 1",
+            "lines": [
+              "They sealed it with a heavy stone",
+              "They set a guard outside",
+              "They thought the silence was the end",
+              "They thought that love had died",
+              "But in the dark before the dawn",
+              "The ground began to shake"
+            ],
+            "line_times": [
+              [
+                17.52,
+                20.14
+              ],
+              [
+                20.939999999999998,
+                23.48
+              ],
+              [
+                26.96,
+                30.7
+              ],
+              [
+                30.7,
+                33.64
+              ],
+              [
+                35.58,
+                38.64
+              ],
+              [
+                39.480000000000004,
+                43.2
+              ]
+            ],
+            "end": 44.2
+          },
+          {
+            "start": 44.2,
+            "name": "Chorus",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ],
+            "line_times": [
+              [
+                47.78,
+                52.12
+              ],
+              [
+                53.76,
+                58.6
+              ],
+              [
+                60.8,
+                64.94
+              ],
+              [
+                64.94,
+                68.34
+              ],
+              [
+                68.34,
+                72.58
+              ],
+              [
+                72.58,
+                77.82
+              ]
+            ],
+            "end": 78.82
+          },
+          {
+            "start": 78.82,
+            "name": "Verse 2",
+            "lines": [
+              "So take me to the thing I've buried",
+              "The hope I laid to rest",
+              "If You walked out of Friday's shadow",
+              "You're not finished yet",
+              "The very breath that filled Your lungs",
+              "Is breathing into me"
+            ],
+            "line_times": [
+              [
+                87.08,
+                91.74
+              ],
+              [
+                95.02,
+                98.2
+              ],
+              [
+                100.84,
+                105.0
+              ],
+              [
+                107.46,
+                111.68
+              ],
+              [
+                113.88,
+                118.34
+              ],
+              [
+                121.25999999999999,
+                127.3
+              ]
+            ],
+            "end": 128.3
+          },
+          {
+            "start": 128.3,
+            "name": "Chorus 2",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ],
+            "line_times": [
+              [
+                127.3,
+                133.08
+              ],
+              [
+                133.08,
+                139.94
+              ],
+              [
+                139.94,
+                145.4
+              ],
+              [
+                145.4,
+                148.52
+              ],
+              [
+                148.52,
+                152.7
+              ],
+              [
+                152.7,
+                157.88
+              ]
+            ],
+            "end": 158.88
+          },
+          {
+            "start": 158.88,
+            "name": "Bridge",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ],
+            "line_times": [
+              [
+                163.08,
+                168.68
+              ],
+              [
+                169.8,
+                176.28
+              ]
+            ],
+            "end": 177.28
+          },
+          {
+            "start": 177.28,
+            "name": "Bridge 2",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ],
+            "line_times": [
+              [
+                176.82,
+                182.06
+              ],
+              [
+                183.14000000000001,
+                189.58
+              ]
+            ],
+            "end": 190.58
+          },
+          {
+            "start": 190.58,
+            "name": "Bridge 3",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ],
+            "line_times": [
+              [
+                189.78,
+                195.42
+              ],
+              [
+                195.42,
+                202.94
+              ]
+            ],
+            "end": 203.94
+          },
+          {
+            "start": 203.94,
+            "name": "Bridge 4",
+            "lines": [
+              "He's not here, He is risen",
+              "He's not here, He is risen indeed"
+            ],
+            "line_times": [
+              [
+                202.96,
+                208.84
+              ],
+              [
+                209.34,
+                216.36
+              ]
+            ],
+            "end": 217.36
+          },
+          {
+            "start": 217.36,
+            "name": "Instrumental",
+            "lines": [],
+            "end": 234.42
+          },
+          {
+            "start": 234.42,
+            "name": "Final Chorus",
+            "lines": [
+              "The stone is still rolled away",
+              "The grave is empty to this day",
+              "Sing it louder, sing it higher",
+              "Jesus is alive",
+              "The stone is still rolled away",
+              "And death has lost its say"
+            ],
+            "line_times": [
+              [
+                234.72,
+                239.98
+              ],
+              [
+                239.98,
+                246.6
+              ],
+              [
+                249.52,
+                251.73999999999998
+              ],
+              [
+                252.38,
+                255.5
+              ],
+              [
+                255.5,
+                259.18
+              ],
+              [
+                259.18,
+                265.18
+              ]
+            ],
+            "end": 266.18
+          },
+          {
+            "start": 266.18,
+            "name": "Outro",
+            "lines": [
+              "The stone is still rolled away",
+              "Jesus is alive"
+            ],
+            "line_times": [
+              [
+                268.22,
+                273.1
+              ],
+              [
+                274.72,
+                279.44
+              ]
+            ],
+            "end": 289.4
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "resurrection power: the grave is still empty",
+      "seconds": 289.4,
+      "vocal": true,
+      "tag": "track-2027-01-05-w",
+      "slack_ts": "1798553991.727059",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "6e2f12cb-4cd1-4d6c-a461-01b559891036",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T14:19:52.146510Z"
     }
   ],
   "mixes": [
