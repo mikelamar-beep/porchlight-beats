@@ -24,5 +24,8 @@ confetti, strobes, sprinting light. At most 2 more calm shots in total.
 | 11 | woman worship singer from the side in shadow, hand lifted, single warm beam, choir soft behind her | calm, build |
 | 12 | whole arena dark with thousands of small phone lights swaying, lone figure on stage | calm |
 
+Done Dec 29: 1, 3, 5, 8, 10, 12. Rejected: 4 (lettering on shirts) and 2 (lit faces, shirt graphic); retry both in silhouette.
+Still missing: 2, 4, 6, 7, 9, 11 (most should be big: keep to Mike's energy note).
+
 Add a shot: save it here (still = .jpg, clip = 1080p 24 fps .mp4) and list it in library.json with its energy.
 Replace arena-peak.mp4 with a cleaner take: bright shapes flicker at the left edge after 2.4 s.

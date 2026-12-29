@@ -2,5 +2,11 @@
  {"file": "wide-singer.mp4", "energy": ["calm", "build"]},
  {"file": "drummer.mp4", "energy": ["build", "big"]},
  {"file": "arena-peak.mp4", "energy": ["big"]},
- {"file": "guitarist.jpg", "energy": ["calm", "build"]}
+ {"file": "guitarist.jpg", "energy": ["calm", "build"]},
+ {"file": "leader-from-behind.jpg", "energy": ["build", "big"]},
+ {"file": "crowd-from-stage.jpg", "energy": ["big"]},
+ {"file": "three-singers.jpg", "energy": ["build", "big"]},
+ {"file": "hands-and-cross.jpg", "energy": ["calm", "build"]},
+ {"file": "phone-lights.jpg", "energy": ["calm"]},
+ {"file": "arena-gold.jpg", "energy": ["big"]}
 ]
