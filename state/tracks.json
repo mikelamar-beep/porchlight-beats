@@ -13908,6 +13908,451 @@
       "suno_id": "08fcf6d3-4091-4cc6-abdc-573152f6b7c9",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:14:05.443868Z"
+    },
+    {
+      "id": "2027-01-04-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2027-01-04",
+      "publish_on": "2027-01-04",
+      "status": "scheduled",
+      "title": "You Came Running",
+      "song": {
+        "title": "You Came Running",
+        "scripture": "Luke 15:20",
+        "suno_id": "be7d4486-cc01-45e8-905c-0ee7768f529a",
+        "bpm": 76,
+        "theme": "the Father running to meet me: grace for the one coming home",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "I had the whole speech ready",
+              "I'd practiced every line",
+              "I'd settle for the servants' house",
+              "I wouldn't ask for mine",
+              "But You were looking down the road",
+              "Before I turned around"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "You put a ring upon my finger",
+              "You put a robe across my back",
+              "You never held it over me",
+              "You never brought it back",
+              "Now there's music in the house",
+              "And mercy at the table"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "You came running, You came running",
+              "And You called me home"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night in warm crimson and honey light: thousands of raised hands in silhouette with arms wide open, haze rolling, a wide stage with a full band and gospel choir small in the distance, one broad warm beam reaching out over the crowd. No faces, no text.",
+        "description": "You can practice the speech all you want. The Father is already running. A song about grace that meets you while you're still a long way off, building from one honest voice to a full room.",
+        "tags": [
+          "you came running",
+          "prodigal son worship song",
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "Prodigal Son Worship Song: The Father Came Running to Me",
+          "about": "the Father running to meet the one coming home",
+          "short_hook": "I had the whole speech ready",
+          "thumb_text": "HE CAME RUNNING",
+          "question": "Who are you praying comes home this year?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 13.08
+          },
+          {
+            "start": 13.08,
+            "name": "Verse 1",
+            "lines": [
+              "I had the whole speech ready",
+              "I'd practiced every line",
+              "I'd settle for the servants' house",
+              "I wouldn't ask for mine",
+              "But You were looking down the road",
+              "Before I turned around"
+            ],
+            "line_times": [
+              [
+                13.379999999999997,
+                17.1
+              ],
+              [
+                21.36,
+                23.56
+              ],
+              [
+                26.74,
+                31.22
+              ],
+              [
+                31.22,
+                37.04
+              ],
+              [
+                40.44,
+                43.88
+              ],
+              [
+                43.88,
+                49.7
+              ]
+            ],
+            "end": 50.7
+          },
+          {
+            "start": 50.7,
+            "name": "Chorus",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ],
+            "line_times": [
+              [
+                52.72,
+                55.86
+              ],
+              [
+                60.46,
+                63.22
+              ],
+              [
+                66.46,
+                69.56
+              ],
+              [
+                73.1,
+                77.64
+              ],
+              [
+                79.58000000000001,
+                84.98
+              ],
+              [
+                87.56,
+                92.3
+              ]
+            ],
+            "end": 93.3
+          },
+          {
+            "start": 93.3,
+            "name": "Verse 2",
+            "lines": [
+              "You put a ring upon my finger",
+              "You put a robe across my back",
+              "You never held it over me",
+              "You never brought it back",
+              "Now there's music in the house",
+              "And mercy at the table"
+            ],
+            "line_times": [
+              [
+                93.64,
+                97.46
+              ],
+              [
+                100.32,
+                104.64
+              ],
+              [
+                106.68,
+                112.54
+              ],
+              [
+                113.64,
+                118.22
+              ],
+              [
+                120.68,
+                124.26
+              ],
+              [
+                124.26,
+                127.5
+              ]
+            ],
+            "end": 128.5
+          },
+          {
+            "start": 128.5,
+            "name": "Chorus 2",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ],
+            "line_times": [
+              [
+                127.5,
+                130.3
+              ],
+              [
+                134.92000000000002,
+                139.76
+              ],
+              [
+                142.08,
+                145.5
+              ],
+              [
+                147.54000000000002,
+                152.1
+              ],
+              [
+                154.22,
+                155.26
+              ],
+              [
+                156.66,
+                166.38
+              ]
+            ],
+            "end": 167.38
+          },
+          {
+            "start": 167.38,
+            "name": "Bridge",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ],
+            "line_times": [
+              [
+                166.38,
+                174.22
+              ],
+              [
+                174.22,
+                181.12
+              ]
+            ],
+            "end": 182.12
+          },
+          {
+            "start": 182.12,
+            "name": "Bridge 2",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ],
+            "line_times": [
+              [
+                181.12,
+                187.98
+              ],
+              [
+                187.98,
+                195.52
+              ]
+            ],
+            "end": 196.52
+          },
+          {
+            "start": 196.52,
+            "name": "Bridge 3",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ],
+            "line_times": [
+              [
+                195.52,
+                200.24
+              ],
+              [
+                201.76,
+                208.94
+              ]
+            ],
+            "end": 209.94
+          },
+          {
+            "start": 209.94,
+            "name": "Bridge 4",
+            "lines": [
+              "No more hiding, no more distance",
+              "Your child is home, Your child is home"
+            ],
+            "line_times": [
+              [
+                208.94,
+                213.76
+              ],
+              [
+                215.16,
+                222.38
+              ]
+            ],
+            "end": 223.38
+          },
+          {
+            "start": 223.38,
+            "name": "Final Chorus",
+            "lines": [
+              "You came running, You came running",
+              "While I was still a long way off",
+              "Arms wide open, no conditions",
+              "You covered all my shame with love",
+              "You came running, You came running",
+              "And You called me home"
+            ],
+            "line_times": [
+              [
+                222.38,
+                225.18
+              ],
+              [
+                230.78,
+                232.7
+              ],
+              [
+                236.68,
+                238.14
+              ],
+              [
+                241.94,
+                247.04
+              ],
+              [
+                248.66,
+                254.24
+              ],
+              [
+                256.12,
+                259.16
+              ]
+            ],
+            "end": 260.16
+          },
+          {
+            "start": 260.16,
+            "name": "Outro",
+            "lines": [
+              "You came running, You came running",
+              "And You called me home"
+            ],
+            "line_times": [
+              [
+                262.6,
+                266.16
+              ],
+              [
+                270.88,
+                275.88
+              ]
+            ],
+            "end": 292.56
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "the Father running to meet me: grace for the one coming home",
+      "seconds": 292.6,
+      "vocal": true,
+      "tag": "track-2027-01-04-w2",
+      "slack_ts": "1798553840.212259",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "be7d4486-cc01-45e8-905c-0ee7768f529a",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T14:17:20.909286Z"
     }
   ],
   "mixes": [
