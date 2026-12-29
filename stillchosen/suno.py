@@ -94,8 +94,10 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
     songs._validate(song)
     state = st.load()
     done = next((t for t in state["tracks"] if t.get("suno_id") == song["suno_id"]), None)
+    place = None
     if done and song.pop("redo", False) and done["status"] == "scheduled":  # same song, better ending or timings
         day = done["publish_on"]
+        place = state["tracks"].index(done)  # keep its spot, so playlists and kits stay in order
         state["tracks"].remove(done)
     elif done:
         print(f"[suno] {song['title']} is already in ({done['status']})")
@@ -146,7 +148,7 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
              "song_theme": song.get("theme", "worship"), "seconds": round(total, 1), "vocal": True,
              "tag": f"track-{tid}", "slack_ts": ts, "attempt": 0, "maker": "suno", "suno_id": song["suno_id"],
              "lyrics_timed": bool(times), "created_at": dt.datetime.utcnow().isoformat() + "Z"}
-    state["tracks"].append(track)
+    state["tracks"].insert(len(state["tracks"]) if place is None else place, track)
     st.save(state)
     return track
 
