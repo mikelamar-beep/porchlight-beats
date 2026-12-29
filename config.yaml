@@ -95,7 +95,7 @@ backlog:                    # already-made songs waiting in the queue (drip.yml)
   days_ahead: 2             # upload this many days early, so late GitHub runs don't matter
   skip_days: ["2026-12-28"] # nothing more goes public on these days
   max_uploads: 3            # songs per run
-  songs_per_24h: 4          # each is a video + a Short; YouTube refused the 11th upload in a day (Dec 28 2026)
+  songs_per_24h: 6          # each is a video + a Short; the channel was phone-verified Dec 28 2026, which raises its limit
 
 slack:
   approve: ["white_check_mark", "heavy_check_mark", "ballot_box_with_check", "+1"]
