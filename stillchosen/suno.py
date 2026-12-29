@@ -88,6 +88,37 @@ def build_chunks(sections: list[dict], times: list[list[float]] | None, total: f
     return [{**c, "start": round(c["start"], 3), "end": round(c["end"], 3)} for c in out]
 
 
+def fade_out(audio: Path, at: float) -> None:
+    out = audio.with_name("faded.mp3")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(audio), "-af",
+                    f"volume='if(lt(t,{at}),1,if(lt(t,{at}+4),pow(10,-(t-{at})/4*0.85),"
+                    f"0.141*max(0,1-(t-{at}-4)/4.8)))':eval=frame,atrim=0:{at + 9}",
+                    "-b:a", "320k", str(out)], check=True)
+    out.replace(audio)
+
+
+def levels(audio: Path) -> list[float]:
+    """Loudness (dB) of each second."""
+    import numpy as np
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(audio), "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                         check=True, capture_output=True).stdout
+    x = np.frombuffer(raw, dtype=np.int16).astype(float) / 32768
+    return [round(float(10 * np.log10((x[i:i + 8000] ** 2).mean() + 1e-9)), 1) for i in range(0, len(x) - 4000, 8000)]
+
+
+def swell_after(audio: Path, last: list | tuple, words: list, total: float) -> float | None:
+    """Where to start easing out, if the music gets clearly louder once the singing is over; None if it ends well."""
+    lv = levels(audio)
+    done = max(last[1], max((w[2] for w in words if w[2] <= total), default=0))
+    sung = lv[int(last[0]):int(last[1]) + 1]
+    tail = lv[int(done) + 2:]
+    print(f"[suno] singing ends at {done:.0f}s of {total:.0f}s; last line {sung}; after it {tail}")
+    if not sung or len(tail) < 3 or max(tail) < sum(sung) / len(sung) + 4:
+        return None
+    print(f"[suno] the music swells after the last line: easing it out from {done + 1:.0f}s")
+    return round(done + 1, 1)
+
+
 def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear) -> dict:
     """Store the picked song and book it for `day` (YYYY-MM-DD)."""
     if dt.date.fromisoformat(day).weekday() > 4 and cfg["backlog"].get("weekdays_only"):
@@ -123,22 +154,21 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
         if not 90 <= total <= 480:
             raise RuntimeError(f"the audio is {total:.0f} seconds long, which doesn't look like a full song")
         fade = song.pop("fade_from", None)
-        if fade:  # Suno sometimes swells or restarts after the last line: ease it out over nine seconds
-            total = min(total, fade + 9)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp / "audio.mp3"), "-af",
-                            f"volume='if(lt(t,{fade}),1,if(lt(t,{fade}+4),pow(10,-(t-{fade})/4*0.85),"
-                            f"0.141*max(0,1-(t-{fade}-4)/4.8)))':eval=frame,atrim=0:{total}",
-                            "-b:a", "320k", str(tmp / "faded.mp3")], check=True)
-            (tmp / "faded.mp3").replace(tmp / "audio.mp3")
         given = song.pop("line_times", None)
         if given and len(given) != sum(len(s["lines"]) for s in song["sections"]):
             raise RuntimeError("line_times needs one [start, end] for every lyric line")
         try:
-            times = given or line_times(song["sections"], listen(tmp / "audio.mp3"), total)
+            words = None if given and fade else listen(tmp / "audio.mp3")
+            times = given or line_times(song["sections"], words, total)
+            if times and words and fade is None:
+                fade = swell_after(tmp / "audio.mp3", times[-1], words, total)
         except Exception as e:  # captions are then spread evenly; never lose the song over them
             print(f"[suno] lyric timing failed: {e!r}")
             times = None
         print(f"[suno] lyric lines timed from the audio: {bool(times)}")
+        if fade:  # Suno sometimes swells or restarts after the last line: ease it out over nine seconds
+            fade_out(tmp / "audio.mp3", fade)
+            total = min(total, fade + 9)
         song["chunks"] = build_chunks(song["sections"], times, total)
         image = art.generate(cfg, {"art_scene": song["art_scene"], "title": song["title"]}, tmp / "art.png")
         (tmp / "concept.json").write_text(songs.json_safe(song), encoding="utf-8")
