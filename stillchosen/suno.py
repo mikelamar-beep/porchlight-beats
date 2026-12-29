@@ -138,8 +138,11 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
         song["chunks"] = build_chunks(song["sections"], times, total)
         image = art.generate(cfg, {"art_scene": song["art_scene"], "title": song["title"]}, tmp / "art.png")
         (tmp / "concept.json").write_text(songs.json_safe(song), encoding="utf-8")
-        get_storage().put(f"track-{tid}", [tmp / "audio.mp3", image, tmp / "concept.json"],
-                          title=f"{song['title']} ({tid})")
+        files = [tmp / "audio.mp3", image, tmp / "concept.json"]
+        if place is None:
+            get_storage().put(f"track-{tid}", files, title=f"{song['title']} ({tid})")
+        else:
+            get_storage().add(f"track-{tid}", files)  # overwrites the first copy
         ts = slack.post(f"🎶 *{song['title']}* is booked for {dt.date.fromisoformat(day):%A, %b %d}.\n"
                         f"_{song['scripture']}_\nIt posts to YouTube by itself that day. React ❌ to stop it.")
         slack.upload(image, ts, title=f"{song['title']} - art")
