@@ -33,8 +33,8 @@ ACE Music sings public-domain words and follows a score. `hymns/it-is-well/` hol
 chords, even quarter notes, the tune on solo piano, bells and classical choir. Use modern chords (I, IV, vi, Vsus4), push
 notes an eighth early, verse one an octave low, a bridge in three rising steps, and last choruses above everything else.
 **Mike will not pay for ACE** (Dec 28). Songs from its free plan are tests: no downloads, no commercial use, not even
-after upgrading. Never post one. The open ACE Music v1 Flash model is being tested on branch `ace-test`; if it sounds
-good enough, hymns can come back for free.
+after upgrading. Never post one. The open ACE Music v1 Flash model was tried on Dec 28 and rejected:
+"That song is terrible. Sounds monotone ai." Don't use it or test it again.
 
 ## Adding a picked song
 Get a fresh link with `audio-download`, then start `suno.yml` on main. Wait for each run to finish before starting
