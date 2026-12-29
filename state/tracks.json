@@ -12054,6 +12054,502 @@
       "youtube_id": "7xAbVtQ_xt8",
       "short_id": "cq87vbKZmzI",
       "approved_at": "2026-12-28T17:12:03.783379Z"
+    },
+    {
+      "id": "2027-01-04-w",
+      "kind": "track",
+      "series": "songs",
+      "date": "2027-01-04",
+      "publish_on": "2027-01-04",
+      "status": "scheduled",
+      "title": "Even Here",
+      "song": {
+        "title": "Even Here",
+        "scripture": "Isaiah 43:2",
+        "suno_id": "54536b1f-8b20-42a4-99fe-f8c3f32afd6d",
+        "bpm": 68,
+        "theme": "peace in the storm: God's presence in the middle of it",
+        "style": "arena_build",
+        "sections": [
+          {
+            "name": "Verse 1",
+            "lines": [
+              "The water's rising at my door",
+              "I cannot see the shore",
+              "But there's a quiet underneath",
+              "I've never known before",
+              "You did not take the storm away",
+              "You stepped into it with me"
+            ]
+          },
+          {
+            "name": "Chorus",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ]
+          },
+          {
+            "name": "Verse 2",
+            "lines": [
+              "And every debt I could not pay",
+              "You carried up that hill",
+              "The nails, the thorns, the borrowed grave",
+              "Could never hold You still",
+              "So if I lose it all tonight",
+              "I haven't lost my Savior"
+            ]
+          },
+          {
+            "name": "Chorus 2",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ]
+          },
+          {
+            "name": "Bridge",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ]
+          },
+          {
+            "name": "Bridge 2",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ]
+          },
+          {
+            "name": "Bridge 3",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ]
+          },
+          {
+            "name": "Bridge 4",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ]
+          },
+          {
+            "name": "Final Chorus",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ]
+          },
+          {
+            "name": "Tag",
+            "lines": [
+              "And when the sky rolls open wide",
+              "And faith becomes my sight",
+              "I'll sing it there, I'll sing it here",
+              "My soul will sing"
+            ]
+          },
+          {
+            "name": "Outro",
+            "lines": [
+              "Even here, even here",
+              "My soul will sing"
+            ]
+          }
+        ],
+        "art_scene": "An arena worship night in deep blue and teal light like moving water: thousands of raised hands in silhouette, haze rolling like waves, one warm golden beam breaking through onto a full band and choir small on a wide stage. No faces, no text.",
+        "description": "God doesn't always take the storm away. Sometimes He steps into it with you. This one starts as a whisper with the water rising and ends with the whole room singing, because His presence is the peace, even here.",
+        "tags": [
+          "worship songs",
+          "new worship songs",
+          "worship music",
+          "worship anthem",
+          "even here",
+          "peace in the storm",
+          "isaiah 43",
+          "praise and worship",
+          "worship with lyrics",
+          "christian music"
+        ],
+        "seo": {
+          "search_title": "Worship Song for Peace in the Storm When You Feel Overwhelmed",
+          "about": "God's peace in the middle of the storm",
+          "short_hook": "He stepped into the storm with me",
+          "thumb_text": "PEACE IN THE STORM",
+          "question": "What storm are you trusting God in right now?"
+        },
+        "style_label": "arena worship anthem that climbs to a giant bridge",
+        "kind": "Worship Song",
+        "voice": "male worship leader",
+        "persona": "still_chosen",
+        "art_style": "real live concert photograph of a huge modern worship night, packed arena or a warm packed room, raised hands in silhouette, band and singers on stage, glowing abstract light wall or a plain cross of light, amber, white and deep blue beams through haze, epic scale, deep blacks, natural film grain, faces dark or turned away, no text, no logos",
+        "maker": "suno",
+        "chunks": [
+          {
+            "start": 0.0,
+            "name": "Intro",
+            "lines": [],
+            "end": 15.56
+          },
+          {
+            "start": 15.56,
+            "name": "Verse 1",
+            "lines": [
+              "The water's rising at my door",
+              "I cannot see the shore",
+              "But there's a quiet underneath",
+              "I've never known before",
+              "You did not take the storm away",
+              "You stepped into it with me"
+            ],
+            "line_times": [
+              [
+                15.860000000000003,
+                19.64
+              ],
+              [
+                19.64,
+                23.18
+              ],
+              [
+                23.18,
+                25.42
+              ],
+              [
+                26.48,
+                30.24
+              ],
+              [
+                30.24,
+                34.46
+              ],
+              [
+                36.44,
+                40.18
+              ]
+            ],
+            "end": 41.18
+          },
+          {
+            "start": 41.18,
+            "name": "Chorus",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ],
+            "line_times": [
+              [
+                45.18,
+                50.36
+              ],
+              [
+                50.36,
+                51.94
+              ],
+              [
+                51.94,
+                58.34
+              ],
+              [
+                59.16,
+                63.0
+              ],
+              [
+                63.0,
+                68.42
+              ],
+              [
+                68.42,
+                71.7
+              ]
+            ],
+            "end": 72.7
+          },
+          {
+            "start": 72.7,
+            "name": "Verse 2",
+            "lines": [
+              "And every debt I could not pay",
+              "You carried up that hill",
+              "The nails, the thorns, the borrowed grave",
+              "Could never hold You still",
+              "So if I lose it all tonight",
+              "I haven't lost my Savior"
+            ],
+            "line_times": [
+              [
+                76.80999999999999,
+                80.22
+              ],
+              [
+                80.22,
+                83.92
+              ],
+              [
+                84.92,
+                86.1
+              ],
+              [
+                87.98,
+                91.04
+              ],
+              [
+                91.04,
+                96.1
+              ],
+              [
+                96.1,
+                100.36
+              ]
+            ],
+            "end": 101.36
+          },
+          {
+            "start": 101.36,
+            "name": "Chorus 2",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ],
+            "line_times": [
+              [
+                105.0,
+                110.8
+              ],
+              [
+                110.8,
+                114.2
+              ],
+              [
+                115.54,
+                119.9
+              ],
+              [
+                119.9,
+                123.2
+              ],
+              [
+                123.2,
+                128.82
+              ],
+              [
+                128.82,
+                132.14
+              ]
+            ],
+            "end": 133.14
+          },
+          {
+            "start": 133.14,
+            "name": "Instrumental",
+            "lines": [],
+            "end": 161.04
+          },
+          {
+            "start": 161.04,
+            "name": "Bridge",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ],
+            "line_times": [
+              [
+                161.34,
+                164.04
+              ],
+              [
+                165.24,
+                171.52
+              ]
+            ],
+            "end": 172.52
+          },
+          {
+            "start": 172.52,
+            "name": "Bridge 2",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ],
+            "line_times": [
+              [
+                175.54,
+                178.52
+              ],
+              [
+                179.0,
+                183.18
+              ]
+            ],
+            "end": 184.18
+          },
+          {
+            "start": 184.18,
+            "name": "Bridge 3",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ],
+            "line_times": [
+              [
+                183.2,
+                192.64
+              ],
+              [
+                192.66,
+                198.9
+              ]
+            ],
+            "end": 199.9
+          },
+          {
+            "start": 199.9,
+            "name": "Bridge 4",
+            "lines": [
+              "Come what may, I'm not afraid",
+              "The One who walks on waves is walking with me"
+            ],
+            "line_times": [
+              [
+                198.9,
+                206.58
+              ],
+              [
+                207.4,
+                208.6
+              ]
+            ],
+            "end": 209.6
+          },
+          {
+            "start": 209.6,
+            "name": "Final Chorus",
+            "lines": [
+              "Even here, even here",
+              "You are peace and You are near",
+              "Let it rain, let it roar",
+              "You're the ground I'm standing on",
+              "Even here, even here",
+              "My soul will sing"
+            ],
+            "line_times": [
+              [
+                214.64000000000001,
+                220.06
+              ],
+              [
+                220.06,
+                223.72
+              ],
+              [
+                225.0,
+                229.24
+              ],
+              [
+                229.44,
+                232.64
+              ],
+              [
+                232.64,
+                238.0
+              ],
+              [
+                238.48,
+                240.62
+              ]
+            ],
+            "end": 241.62
+          },
+          {
+            "start": 241.62,
+            "name": "Instrumental",
+            "lines": [],
+            "end": 254.14
+          },
+          {
+            "start": 254.14,
+            "name": "Tag",
+            "lines": [
+              "And when the sky rolls open wide",
+              "And faith becomes my sight",
+              "I'll sing it there, I'll sing it here",
+              "My soul will sing"
+            ],
+            "line_times": [
+              [
+                254.44,
+                259.42
+              ],
+              [
+                259.42,
+                262.6
+              ],
+              [
+                263.68,
+                269.8
+              ],
+              [
+                269.8,
+                273.48
+              ]
+            ],
+            "end": 274.48
+          },
+          {
+            "start": 274.48,
+            "name": "Outro",
+            "lines": [
+              "Even here, even here",
+              "My soul will sing"
+            ],
+            "line_times": [
+              [
+                278.26000000000005,
+                284.78
+              ],
+              [
+                284.78,
+                287.96
+              ]
+            ],
+            "end": 302.424
+          }
+        ]
+      },
+      "song_style": "arena_build",
+      "song_voice": "male worship leader",
+      "song_theme": "peace in the storm: God's presence in the middle of it",
+      "seconds": 302.4,
+      "vocal": true,
+      "tag": "track-2027-01-04-w",
+      "slack_ts": "1798550539.547909",
+      "attempt": 0,
+      "maker": "suno",
+      "suno_id": "54536b1f-8b20-42a4-99fe-f8c3f32afd6d",
+      "lyrics_timed": true,
+      "created_at": "2026-12-29T13:22:19.836093Z"
     }
   ],
   "mixes": [
