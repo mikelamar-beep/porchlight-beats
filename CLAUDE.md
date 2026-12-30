@@ -1,0 +1,41 @@
+# Still Chosen: project guide
+
+Mike's Christian worship channel: https://www.youtube.com/@StillChosenMedia (id UChoB-wpVwyNFkLT2R6ZzHRg).
+This repo (`mikelamar-beep/porchlight-beats`, public) makes and posts everything. "Porchlight" is the old name.
+
+## The week (Mike, Dec 29 2026)
+| Day | What happens | How |
+|---|---|---|
+| Mon-Fri 9:30 AM ET | one new song: lyric video + Short | `drip.yml` uploads up to 2 days early, YouTube releases on time |
+| Sat 9:30 AM ET | the week's songs in one lyric video, plus a YouTube playlist | `weekly_mix` and `weekly_playlist`, run by `drip.yml` |
+| Sat 1:34 PM ET | next week's five songs are written, picked and booked | Claude scheduled task "Still Chosen: next week's five songs" |
+| Sun | DistroKid package for Spotify and Apple Music, link in Slack | `daily.yml`; Mike uploads it at https://distrokid.com/new/ |
+
+Fully automated: "Use your own judgment." No approvals. Slack (#still-chosen) only says "Posted" with the link.
+
+## The sound
+Big live worship: starts as a whisper, builds slowly, huge finish, real emotional vocals. Not storytelling, country, rap,
+"christmasy" or monotone. Broad faith themes, nothing about his family. Hymns remade in this style are wanted, but Suno blocks
+hymn words, so write originals inspired by them. Details: `stillchosen/personas/weekday_songs.md`, `reference_sound.md`.
+
+## Hard rules
+- Spend nothing new. Suno Pro is paid (yearly); song credits and about 20 downloads a month are the limits. Don't waste credits.
+- Songs come from Suno only. ElevenLabs is canceled. ACE Music: free songs can't be used, and he won't pay. No vidIQ unless he asks.
+- The older songs are `held`: never post them. Never use Suno songs made before Pro.
+- No artist names in prompts, titles or tags. Nothing titled "live at". Keep YouTube's AI label on.
+- Don't disguise lyrics to get past Suno's filter. Never ask for keys or passwords in chat.
+- He often works from his phone: do the steps yourself, keep replies short, give direct links.
+
+## How it works
+- `state/tracks.json` is the record: tracks, weekly mixes, playlists, DistroKid kits ("eps"). Audio and art sit in releases
+  tagged `track-<id>`; always use the track's `tag`, which can differ from its id.
+- Add a song: `suno.yml` (song JSON, download link, day). One run at a time. Options: `line_times`, `fade_from`, `redo`.
+- `drip.yml` runs every 2 hours (GitHub skips some runs, hence the early uploads); `force` posts one song right away.
+- `visibility.yml` makes videos private, unlisted or public.
+- Concert footage: `assets/concert/SHOTS.md` (free tools, about 8 images a day).
+- Tests: `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
+- `gh pr` and `gh release` may not work in Claude's workspace; use `gh api` REST calls.
+
+## Links
+- Repo runs: https://github.com/mikelamar-beep/porchlight-beats/actions
+- His own lyrics: https://drive.google.com/drive/folders/1eddfOfH7EyvWiE8ApmMSWhECmVWLn8g4
