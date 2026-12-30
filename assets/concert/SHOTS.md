@@ -1,3 +1,5 @@
+**Superseded Dec 30 2026:** videos now use real moving concert clips (library.json). Don't make more AI photos.
+
 # Concert shot list (Mike, Dec 28, 2026: big worship energy, arena scale plus a raw packed-room choir feel)
 
 Free tools: Z-Image Turbo stills (1280x720) and Wan 2.2 image-to-video, both through the "Huggingface MCP" connector.

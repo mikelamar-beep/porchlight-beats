@@ -37,7 +37,8 @@ hymn words, so write originals inspired by them. Details: `stillchosen/personas/
 - `optimize.yml` mode `new` refreshes titles, descriptions, tags, thumbnails and lyric captions on the new-style videos.
 - `state.all_songs` is the lasting playlist linked from every description. Captions need the YouTube sign-in run once more.
 - `visibility.yml` makes videos private, unlisted or public.
-- Concert footage: `assets/concert/SHOTS.md` (free tools, about 8 images a day).
+- Video look: real moving worship-concert clips (`assets/concert/library.json`), never still photos. See PROCESS.md section 5.
+- `drip.yml` input `remake`: make an uploaded song's video again.
 - Tests: `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
 - `gh pr` and `gh release` may not work in Claude's workspace; use `gh api` REST calls.
 

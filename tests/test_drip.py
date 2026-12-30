@@ -86,3 +86,19 @@ assert get("k")["status"] == "queued" and "queue_tries" not in get("k") and "wai
 tags = youtube.clean_tags(["two words"] + [f"tag number {i} here" for i in range(60)] + ["a,b<c>"])
 assert sum(len(t) + 2 for t in tags) + len(tags) <= 500 and youtube.clean_tags(["a,b<c>"]) == ["a bc"]
 print("DRIP CHECKS PASSED")
+
+# making a waiting song's video again: the old one is hidden and the song goes back in line for its own day
+from stillchosen import slack, state as _st, youtube  # noqa: E402
+hid, back = [], []
+youtube.set_visibility, slack.cancel_announcements = lambda c, v, p: hid.append((v, p)), back.append
+youtube.remove_from_playlist = lambda c, p, v: None
+_s = {"tracks": [{"id": "a", "title": "A", "maker": "suno", "status": "approved", "youtube_id": "V", "short_id": "S",
+                  "publish_on": "2027-01-04", "publish_at": "x", "approved_at": "y"}],
+      "all_songs": {"id": "P", "added": ["V", "W"]}}
+_save, _st.save = _st.save, lambda s: None
+pipeline.remake({}, _s, ["a"])
+_st.save = _save
+_t = _s["tracks"][0]
+assert hid == [(["V", "S"], "private")] and back == [["V", "S"]] and _s["all_songs"]["added"] == ["W"]
+assert _t["status"] == "scheduled" and "youtube_id" not in _t and _t["publish_on"] == "2027-01-04" and _t["replaced"] == ["V", "S"]
+print("REMAKE CHECKS PASSED")
