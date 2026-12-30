@@ -194,6 +194,7 @@ def drip(cfg: dict) -> None:
     """Upload upcoming songs early (up to backlog.days_ahead) and let YouTube release each at its time, so a
     late or missed GitHub run doesn't cost a day. Safe to run as often as you like."""
     state, tz = st.load(), ZoneInfo(cfg["timezone"])
+    remake(cfg, state, os.environ.get("STILLCHOSEN_REMAKE", "").split())
     suno.weekly_playlist(cfg, state, now(cfg).date())
     suno.all_songs_playlist(cfg, state)
     try:
@@ -255,6 +256,28 @@ def drip(cfg: dict) -> None:
             return  # YouTube is refusing uploads for now (often the daily limit); the next run tries again
 
 
+def remake(cfg: dict, state: dict, ids: list[str]) -> None:
+    """Make these songs' videos again: hide the uploaded versions and put the songs back in line for the same day.
+    YouTube can't swap the file of an uploaded video, so the new version gets a new link."""
+    for item in [t for t in state["tracks"] if t["id"] in ids and t.get("maker") == "suno" and t.get("youtube_id")]:
+        old = [v for v in (item["youtube_id"], item.get("short_id")) if v]
+        youtube.set_visibility(cfg, old, "private")
+        slack.cancel_announcements(old)
+        lists = [state.get("all_songs", {}), *state.get("playlists", {}).values()]
+        for entry in (e for e in lists if item["youtube_id"] in e.get("added", [])):
+            try:
+                youtube.remove_from_playlist(cfg, entry["id"], item["youtube_id"])
+            except Exception as e:  # a private video in a playlist is hidden from viewers anyway
+                print(f"[remake] {item['title']} is still in a playlist: {str(e)[:200]}")
+            entry["added"].remove(item["youtube_id"])
+        item.setdefault("replaced", []).extend(old)
+        for k in ("youtube_id", "short_id", "publish_at", "approved_at", "queue_tries"):
+            item.pop(k, None)
+        item["status"] = "scheduled"
+        st.save(state)
+        print(f"[remake] {item['title']}: old version hidden, new one is next")
+
+
 def weekly_mix(cfg: dict, state: dict, n: dt.datetime) -> None:
     """Saturday's post: the week's songs back to back in one lyric video. Built from Friday evening on, and
     released Saturday at the first posting time."""
@@ -312,7 +335,7 @@ def _lyric_video(cfg: dict, item: dict, tmp: Path) -> Path:
     song = item["song"]
     live = song.get("persona") == "still_chosen" and concert.ready(cfg)
     footage = concert.background(song["chunks"], 0.0, video.duration(tmp / "audio.mp3") + 0.2, (1920, 1080),
-                                 tmp / "live.mp4", item["id"]) if live else None
+                                 tmp / "live.mp4", item["id"], audio=tmp / "audio.mp3") if live else None
     return video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "video.mp4", song["chunks"],
                                     song["title"], cfg["brand"], footage=footage)
 
@@ -828,7 +851,7 @@ def publish_song_track(cfg: dict, item: dict, state: dict | None = None) -> None
         short_len = min(cfg["shorts"].get("seconds", 45), max(20.0, c0["end"] - c0["start"] + 6))
         short_at = max(0.0, c0["start"] - 1.5)
         short_footage = concert.background(sections, short_at, short_len + 0.2, (1080, 1920), tmp / "live-short.mp4",
-                                           item["id"] + "-short") if live else None
+                                           item["id"] + "-short", audio=tmp / "audio.mp3") if live else None
         short_mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", sections,
                                              song["title"], cfg["brand"], size=(1080, 1920),
                                              start=short_at, seconds=short_len,

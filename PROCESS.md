@@ -62,10 +62,10 @@ No songs post on Saturday or Sunday. Nothing from the old style posts at all.
 ## 5. The worship videos
 
 **Weekday lyric video (1080p)**
-- Live concert look: band, crowd, raised hands, light beams and haze, cut to the song.
+- High-energy live worship footage: crowds, raised hands, moving lights and big stages, cut to the song.
 - Quiet sections get slow, dim shots. Choruses and bridges get fast, bright cuts.
 - Large white lyrics timed to the singing.
-- The first song with this look is "Brand New Mercy" on Jan 1, 2027. Earlier songs use still artwork.
+- The first song with this look is "Carried Me Here" on Dec 31, 2026. Earlier songs use still artwork.
 
 **Short:** a vertical clip built around the final chorus, posted with the full video.
 
@@ -73,10 +73,11 @@ No songs post on Saturday or Sunday. Nothing from the old style posts at all.
 
 **Artwork and thumbnail:** each song gets its own arena worship scene in its own colors, with a short hook on the thumbnail. No faces and no text in the art itself.
 
-**Concert footage library:** 10 shots so far, in `assets/concert`. The list of shots to make is in `assets/concert/SHOTS.md`.
-- Made only with free tools, about eight images a day. The next step is turning the best ones into moving clips.
-- Shots should have motion and joy. People stay in silhouette, turned away or small.
-- Reject bad hands, bad instruments, clearly lit faces, and any lettering or logos.
+**Concert footage:** real moving video only, never still photos (Mike, Dec 30: "high energy videos, not just static shots").
+- 19 free clips from Pexels and Mixkit, most from real Christian worship concerts, plus 3 made earlier. Listed in `assets/concert/library.json`.
+- Clips download when a video is made. The raw files are not stored in the public repo.
+- Cuts land on the beat: about every 2 seconds in choruses, 5 seconds in quiet parts.
+- Adding clips: Pexels license, or Mixkit clips marked "Free License" only (Mixkit "Restricted" clips can't go on YouTube). No clips showing another song's lyrics, logos, or anyone in a bad light. Never suggest the people shown endorse the channel.
 
 **Titles and descriptions:** "Song Name | what people search for (Lyrics)". The description has a short message, the Scripture, the lyrics and a question for the comments.
 
@@ -124,7 +125,7 @@ DistroKid has no way for Claude to do this upload automatically.
 | YouTube | Posting | Free |
 | Slack | "Posted" messages | No added cost |
 | OpenAI | Song artwork | Pay as you go, using the key already set up |
-| Hugging Face | Concert shots | Free daily allowance |
+| Pexels and Mixkit | Real worship concert footage | Free |
 | DistroKid | Spotify and Apple Music | Mike's own account |
 
 **Not used:** ElevenLabs (canceled), ACE Music (Mike won't pay, and its free songs can't be used), vidIQ (only if Mike asks).
@@ -141,6 +142,7 @@ All keys are stored in GitHub's secret settings. Never ask for or paste keys or 
 | Book a song | Run `suno.yml` with the song details, download link and date |
 | Fix a booked song that isn't uploaded yet | Run `suno.yml` again with `redo: true` |
 | Post the next due song right now | Run `drip.yml` with `force` on |
+| Make a song's video again | Run `drip.yml` with the song's track ID in `remake`. The old version is hidden and the new one gets a new link |
 | Hide a video or make it public | Run `visibility.yml` with its video ID |
 | Skip a day | Add the date to `skip_days` in `config.yaml` |
 | Change posting times | Edit `backlog: times` in `config.yaml` |
@@ -150,7 +152,7 @@ All keys are stored in GitHub's secret settings. Never ask for or paste keys or 
 - Run `suno.yml` one at a time. GitHub cancels extra waiting runs.
 - Suno download links expire after about an hour. Asking again for the same song is free.
 - A song's files are stored under its `tag`, which can differ from its ID. "Even Here" is one example.
-- If a posted song has to be pulled, its "Posted" message is already scheduled in Slack and will still go out.
+- If a waiting song is remade, its old "Posted" message in Slack is taken back. Hiding a video by hand doesn't do that.
 - Before merging a code change, run `test_suno.py`, `test_drip.py`, `test_seo.py` and `test_concert.py` in `tests`. Merge only if they pass.
 - `gh pr` and `gh release` may not work in Claude's workspace. Use `gh api` instead.
 
@@ -163,8 +165,8 @@ All keys are stored in GitHub's secret settings. Never ask for or paste keys or 
 | Dec 28 | Every Wall Comes Down | Posted: https://youtu.be/7xAbVtQ_xt8 |
 | Dec 29 | Even Here | Posted: https://youtu.be/jxYYviNUnLY |
 | Dec 30 | Crowns at Your Feet | Uploaded, set for 9:30 AM: https://youtu.be/Q5paC4vsJvc |
-| Dec 31 | Carried Me Here | Uploaded, set for 9:30 AM: https://youtu.be/0OHvH-29A2w |
-| Jan 1 | Brand New Mercy | Uploaded, set for 9:30 AM: https://youtu.be/PeO2rfI17vc |
+| Dec 31 | Carried Me Here | Uploaded, set for 9:30 AM (new concert version) |
+| Jan 1 | Brand New Mercy | Uploaded, set for 9:30 AM (new concert version) |
 | Jan 4 | You Came Running | Booked |
 | Jan 5 | Still Rolled Away | Booked |
 | Jan 6 to 8 | Three new songs | To be made Saturday, Jan 2 |

@@ -22,4 +22,8 @@ assert [len(c["lines"]) for c in caps] == [4, 4] and caps[0]["end"] == caps[1]["
 with tempfile.TemporaryDirectory() as td:
     out = concert.background(secs, 60.5, 10, (540, 960), Path(td) / "v.mp4", "t")
     assert abs(video.duration(out) - 10) < 0.1
+b = concert.on_the_beat([{"seconds": 2.0} for _ in range(5)], [(2.2, 1.0), (1.9, 0.2), (3.8, 0.9), (9.9, 5.0)])
+assert abs(sum(s["seconds"] for s in b) - 10) < 1e-9 and b[0]["seconds"] == 2.2 and abs(b[1]["seconds"] - 1.6) < 1e-9
+w = concert.plan(secs, 0, 230, [{**s, "from": 2, "to": 12} for s in shots], "x")
+assert all(2 <= s["at"] and s["at"] + s["seconds"] <= 12 for s in w) and len({round(s["at"], 1) for s in w}) > 20
 print("CONCERT CHECKS PASSED")

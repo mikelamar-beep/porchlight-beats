@@ -167,6 +167,15 @@ def add_to_playlist(cfg: dict, playlist: str, vid: str) -> None:
         "playlistId": playlist, "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
 
 
+def remove_from_playlist(cfg: dict, playlist: str, vid: str) -> None:
+    if dry_run():
+        return
+    yt = _client()
+    check_channel(cfg, yt)
+    for i in yt.playlistItems().list(part="id", playlistId=playlist, videoId=vid, maxResults=50).execute()["items"]:
+        yt.playlistItems().delete(id=i["id"]).execute()
+
+
 def set_visibility(cfg: dict, vids: list[str], privacy: str) -> None:
     """Make uploaded videos private, unlisted or public."""
     if privacy not in ("private", "unlisted", "public"):

@@ -54,6 +54,17 @@ def announce(text: str, at: float | None = None) -> None:
         _call("chat.postMessage", **payload)
 
 
+def cancel_announcements(words: list[str]) -> None:
+    """Take back messages that are waiting to go out and mention any of these words (a replaced video's ID)."""
+    if dry_run():
+        post(f"[cancel] {' '.join(words)}")
+        return
+    for m in _call("chat.scheduledMessages.list", channel=_channel(), limit=100).get("scheduled_messages", []):
+        if any(w in m.get("text", "") for w in words):
+            _call("chat.deleteScheduledMessage", channel=_channel(), scheduled_message_id=m["id"])
+            print(f"[slack] took back a waiting message ({m['id']})")
+
+
 def upload(path: Path, thread_ts: str | None = None, title: str | None = None, comment: str | None = None) -> None:
     """Slack's current upload flow (files.getUploadURLExternal -> PUT -> complete)."""
     path = Path(path)
