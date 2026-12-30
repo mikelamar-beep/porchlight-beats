@@ -7,12 +7,11 @@ DistroKid upload for Spotify and Apple Music. "Don't burn all the credits."
 Sunday for Spotify and Apple Music." The Saturday post is made by itself: the week's songs back to back in one lyric video
 (`weekly_mix` in pipeline.py), plus a YouTube playlist. Suno Pro gives 20 downloads a month (25 were left on Dec 29) and
 some months have up to 23 weekdays, so check `account-usage` and tell Mike early if they will run short.
-"You Came Running" and "Still Rolled Away" (made Dec 29) are for Mon Jan 4 and Tue Jan 5 once Mike picks A or B.
 
 ## Limits
 - One `audio-create` call per song: 10 credits, two versions. No retries unless Mike asks, or both versions fail.
   Five songs = 50 credits a week, out of 2,500 for the period shown by `account-usage`.
-- One download credit per song posted (about 20 a month). Download only a version Mike picked.
+- One download credit per song posted (about 20 a month). Download only the version you picked.
 - Don't pay for stems, extra credits or extra downloads.
 
 ## Sound
