@@ -52,7 +52,7 @@ st.save(s)
 posted, added = [], []
 
 
-def fake(cfg, item):
+def fake(cfg, item, state=None):
     posted.append(item["id"]); item["youtube_id"] = "yt" + item["id"]; item["status"] = "approved"  # noqa: E702
     item["approved_at"] = pipeline.now(cfg).astimezone(pipeline.dt.timezone.utc).replace(tzinfo=None).isoformat() + "Z"
 
@@ -92,8 +92,10 @@ pipeline._lyric_video, youtube.upload = clip, up
 cfg["youtube"]["mode"] = "api"
 real, pipeline.publish_song_track = pipeline.publish_song_track, fake
 slack.decision = lambda cfg, ts: None
-youtube.create_playlist = lambda cfg, title, d: added.append(title) or "PL1"
-youtube.add_to_playlist = lambda cfg, p, v: added.append(v)
+everything = []  # the lasting playlist of all the new songs, separate from each week's
+youtube.create_playlist = lambda cfg, title, d: (everything.append(title) or "ALL") if title.startswith("Worship Songs") \
+    else (added.append(title) or "PL1")
+youtube.add_to_playlist = lambda cfg, p, v: (everything if p == "ALL" else added).append(v)
 run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
 for d in range(3, 10):
     run(f"2027-01-{d:02d}T12:00:00")
@@ -109,6 +111,8 @@ assert added[0] == "New Worship Songs | Week of Jan 4-8, 2027 | Still Chosen" an
 run("2027-01-09T14:00:00"); run("2027-01-10T14:00:00")  # noqa: E702
 assert len(ups) == 1 and ups[0][2] == 60 and "0:48 Song 4" in ups[0][1], ups  # one playlist video, Saturday only
 assert len(added) == 6                                         # one playlist a week
+assert len(everything) == 6 and len(set(everything)) == 6, everything  # made once, each song added once
+assert "list=ALL" in ups[0][1]
 os.environ["STILLCHOSEN_NOW"] = "2027-01-10T08:00:00"
 pipeline.compilation = lambda *a: None
 s = st.load(); s["tracks"] = [t for t in s["tracks"] if t["id"] != "old"]; st.save(s)  # noqa: E702

@@ -172,7 +172,7 @@ SONG_KIND = {
 
 SONG_TAGS = ["new christian music", "christian songs", "worship songs", "new worship songs",
              "christian music with lyrics", "worship songs with lyrics", "praise and worship", "gospel music",
-             "christian music 2026", "still chosen"]
+             f"christian music {dt.date.today().year}", "still chosen"]
 
 
 # Still Chosen artist channel. Search data (vidIQ, Dec 2026): "christian country music" and "christian
@@ -214,12 +214,40 @@ def song_seo(song: dict) -> dict:
     out = {"search_title": f"{kind} About Faith and Grace", "about": theme,
            "short_hook": song["title"], "thumb_text": song["title"],
            "question": "Which line spoke to you? Tell me in the comments."}
-    limits = {"search_title": 64, "about": 90, "short_hook": 60, "thumb_text": 24, "question": 120}
-    for k, n in limits.items():
+    bad = seo_problems(song)
+    out.update({k: raw[k] for k in SEO_LIMITS if raw.get(k) and k not in bad})
+    if "search_title" not in out or out["search_title"].endswith("About Faith and Grace"):
+        t = f"{kind} About {_headline(out['about'])}"  # still says what the song is about
+        if raw.get("about") and "about" not in bad and len(t) <= SEO_LIMITS["search_title"]:
+            out["search_title"] = t
+    return out
+
+
+SEO_LIMITS = {"search_title": 64, "about": 90, "short_hook": 60, "thumb_text": 24, "question": 120}
+
+
+def _headline(text: str) -> str:
+    small = {"a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to", "with"}
+    return " ".join(w if i and w in small else w[:1].upper() + w[1:] for i, w in enumerate(text.split()))
+
+
+def seo_problems(song: dict) -> dict[str, str]:
+    """{field: why it can't be used}. The genre words may sit anywhere in the search title, so
+    "New Year Worship Song 2027" and "Prodigal Son Worship Song" are fine."""
+    raw = {k: " ".join(str(v).split()) for k, v in (song.get("seo") or {}).items() if v}
+    genre, out = _sc(song)[0].lower().removesuffix(" song"), {}
+    for k, n in SEO_LIMITS.items():
         v = raw.get(k, "")
-        if v and len(v) <= n and not _names_artist(v) and not re.search(r"[<>#]", v):
-            if k != "search_title" or v.lower().startswith(kind.lower().removesuffix(" song")):
-                out[k] = v
+        if not v:
+            continue
+        if len(v) > n:
+            out[k] = f"longer than {n} characters"
+        elif _names_artist(v):
+            out[k] = "names an artist"
+        elif re.search(r"[<>#]", v):
+            out[k] = "contains <, > or #"
+        elif k == "search_title" and genre not in v.lower():
+            out[k] = f"doesn't say \"{genre}\""
     return out
 
 
@@ -241,7 +269,11 @@ def song_short_title(song: dict) -> str:
     tag = SONG_KIND.get(song.get("style"), ("", "#christianmusic"))[1]
     if song.get("persona") == "still_chosen":
         _, k = _sc(song)
-        return _cap(f"{song_seo(song)['short_hook']} 🙏 {k['hashtags'].split()[0]} #shorts", 100)
+        hook, tag1 = song_seo(song)["short_hook"], k["hashtags"].split()[0]
+        named = f"{hook} 🙏 {song['title']} {tag1} #shorts"  # the song's name lets people search for the full version
+        if len(named) <= 100 and hook.lower() != song["title"].lower():
+            return named
+        return _cap(f"{hook} 🙏 {tag1} #shorts", 100)
     return _cap(f"{song['title']} 🙏 new worship song #shorts {tag} #christianmusic", 100)
 
 
@@ -262,7 +294,10 @@ def song_chapters(sections: list[dict]) -> list[tuple[float, str]]:
     return chapters
 
 
-def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[float, str]]) -> str:
+def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[float, str]],
+                     hear_next: tuple[str, str] | None = None, playlist: str | None = None) -> str:
+    """hear_next: (title, link) of another song to play. playlist: link that keeps playing all the new songs."""
+    after = hear_next or HEAR_NEXT
     brand = cfg["brand"]
     sc = song.get("persona") == "still_chosen"
     if sc:
@@ -274,7 +309,8 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
         lines = [f"\"{song['title']}\" is {what} {noun} about {x['about']}, inspired by {song['scripture']}.",
                  _fans(k, brand), "", song.get("description", "").strip(), "",
                  f"💬 {x['question']}",
-                 f"▶️ Hear next: {HEAR_NEXT[0]} {HEAR_NEXT[1]}",
+                 *([f"▶️ Keep worshiping, all the new songs in one playlist: {playlist}"] if playlist else []),
+                 f"🎵 Hear next: {after[0]} {after[1]}",
                  "🔔 Subscribe for new songs: https://www.youtube.com/@StillChosenMedia", ""]
         hashtags = k["hashtags"]
     else:
@@ -308,7 +344,7 @@ def song_short_description(cfg: dict, song: dict) -> str:
         kind, k = _sc(song)
         x = song_seo(song)
         return (f"\"{song['title']}\" by {cfg['brand']}: {'the classic hymn, new and bigger,' if song.get('hymn_credit') else 'an original song'} about {x['about']} ({song['scripture']}).\n"
-                f"{_fans(k, cfg['brand'])}\n\n▶️ The full song with lyrics is on the channel.\n💬 {x['question']}\n\n"
+                f"{_fans(k, cfg['brand'])}\n\n▶️ Full song with lyrics: \"{song['title']}\" on the {cfg['brand']} channel.\n💬 {x['question']}\n\n"
                 f"{chr(10).join(_made(cfg, song))}\n\n{k['hashtags']}")
     return (f"\"{song['title']}\" — full lyric video on the channel 🙏 ({song['scripture']})\n\n"
             f"{cfg['youtube']['song_disclosure']}\n\n#shorts #worship #christianmusic")
@@ -318,7 +354,7 @@ def song_tags(song: dict) -> list[str]:
     t = song["title"].lower().replace(",", "")
     if song.get("persona") == "still_chosen":
         _, k = _sc(song)
-        tags = [t, f"{t} still chosen"] + k["tags"] + [song["scripture"].lower()] + SC_TAGS + \
+        tags = [t, f"{t} still chosen", f"{t} lyrics"] + k["tags"] + [song["scripture"].lower()] + SC_TAGS + \
                [x for x in song.get("tags", []) if not _names_artist(x)]
     else:
         kind = SONG_KIND.get(song.get("style"), ("new christian song", ""))[0].lower()
@@ -364,9 +400,11 @@ def song_compilation_description(cfg: dict, theme: str, chapters: list[tuple[flo
     return "\n".join(lines)[:4900]
 
 
-def week_description(cfg: dict, chapters: list[tuple[float, str]], label: str) -> str:
+def week_description(cfg: dict, chapters: list[tuple[float, str]], label: str, playlist: str | None = None) -> str:
     lines = [f"All {len(chapters)} new worship songs from this week in one playlist, with lyrics ({label}).",
-             "Put it on for prayer, the drive, or Sunday morning. 🙏", "", "⏱️ Songs"]
+             "Put it on for prayer, the drive, or Sunday morning. 🙏",
+             _fans(SC_KIND["Worship Song"], cfg["brand"]), "",
+             *([f"▶️ All the new songs: {playlist}", ""] if playlist else []), "⏱️ Songs"]
     lines += [f"{video.fmt_ts(s)} {name}" for s, name in chapters]
     lines += ["", "🔔 Subscribe for a new worship song Monday through Friday.", "", cfg["youtube"]["song_disclosure"],
               "", "#worship #christianmusic #worshipsongs"]

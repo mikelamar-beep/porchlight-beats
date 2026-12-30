@@ -10,7 +10,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from . import seo, songs, video, youtube
+from . import seo, songs, suno, video, youtube
 from . import state as st
 from .storage import get_storage
 
@@ -56,6 +56,27 @@ def plan(cfg: dict, current: dict[str, dict]) -> dict[str, dict]:
     return out
 
 
+def plan_new(cfg: dict, current: dict[str, dict], state: dict) -> dict[str, dict]:
+    """The same for the new-style (Suno) songs, public or waiting for release; their copy lives with the song."""
+    out, pid = {}, state.get("all_songs", {}).get("id")
+    link = f"https://www.youtube.com/playlist?list={pid}" if pid else None
+    for t in state["tracks"]:
+        if t.get("maker") != "suno":
+            continue
+        song, tags = t["song"], youtube.clean_tags(seo.song_tags(t["song"]))
+        if t.get("youtube_id") in current:
+            out[t["youtube_id"]] = {
+                "title": seo.song_title(song, cfg["brand"]), "tags": tags,
+                "description": seo.song_description(cfg, song, songs.lyrics_text(song), seo.song_chapters(song["chunks"]),
+                                                    suno.hear_next(state, t), link),
+                "thumb": {"tag": t["tag"], "text": seo.song_seo(song)["thumb_text"]},
+                "srt": video.lyrics_srt(song["chunks"])}
+        if t.get("short_id") in current:
+            out[t["short_id"]] = {"title": seo.song_short_title(song), "tags": tags[:12],
+                                  "description": seo.song_short_description(cfg, song)}
+    return out
+
+
 def _fetch(yt, cfg: dict) -> dict[str, dict]:
     ch = yt.channels().list(part="contentDetails", id=cfg["youtube"]["channel_id"]).execute()["items"][0]
     pl, ids, token = ch["contentDetails"]["relatedPlaylists"]["uploads"], [], None
@@ -75,6 +96,8 @@ def _fetch(yt, cfg: dict) -> dict[str, dict]:
 
 def _update(yt, vid: str, cur: dict, new: dict) -> None:
     sn = {k: cur[k] for k in KEEP if cur.get(k)}
+    sn.setdefault("defaultLanguage", "en")
+    sn.setdefault("defaultAudioLanguage", "en")
     sn.update({"title": new["title"], "description": new["description"], "tags": new["tags"]})
     yt.videos().update(part="snippet", body={"id": vid, "snippet": sn}).execute()
 
@@ -91,11 +114,16 @@ def run(cfg: dict, mode: str) -> None:
     if mode == "restore":
         todo = json.loads(BACKUP.read_text(encoding="utf-8"))
         todo = {k: v for k, v in todo.items() if k in current}
+    elif mode in ("new", "new-preview"):
+        state = st.load()
+        if mode == "new":
+            suno.all_songs_playlist(cfg, state)
+        todo = plan_new(cfg, current, state)
     else:
         todo = plan(cfg, current)
     print(f"{len(current)} live videos, {len(todo)} with new copy; not covered:",
           [v["title"] for k, v in current.items() if k not in todo])
-    if mode in ("test", "apply"):
+    if mode in ("test", "apply", "new"):
         saved = json.loads(BACKUP.read_text(encoding="utf-8")) if BACKUP.exists() else {}
         for vid in todo:
             saved.setdefault(vid, {"title": current[vid]["title"], "description": current[vid].get("description", ""),
@@ -107,7 +135,7 @@ def run(cfg: dict, mode: str) -> None:
     failed, thumbs = [], 0
     for vid, new in todo.items():
         print(f"{vid}  {current[vid]['title']}\n          -> {new['title']}")
-        if mode == "preview":
+        if mode.endswith("preview"):
             continue
         try:
             if not _same(current[vid], new):
@@ -116,6 +144,8 @@ def run(cfg: dict, mode: str) -> None:
             failed.append(vid)
             print("   FAILED:", str(e)[:300])
             continue
+        if new.get("srt"):
+            youtube.add_captions(vid, new["srt"])
         if new.get("thumb"):
             try:
                 from googleapiclient.http import MediaFileUpload
@@ -126,7 +156,7 @@ def run(cfg: dict, mode: str) -> None:
                     thumbs += 1
             except Exception as e:  # noqa: BLE001
                 print("   thumbnail not changed:", str(e)[:300])
-    if mode != "preview":
+    if not mode.endswith("preview"):
         live = _fetch(yt, cfg)
         ok = sum(_same(live[v], n) for v, n in todo.items())
         print(f"VERIFIED {ok}/{len(todo)} live; thumbnails set {thumbs}; failed {failed}")

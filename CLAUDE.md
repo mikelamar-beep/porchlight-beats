@@ -24,7 +24,8 @@ hymn words, so write originals inspired by them. Details: `stillchosen/personas/
 - Spend nothing new. Suno Pro is paid (yearly); song credits and about 20 downloads a month are the limits. Don't waste credits.
 - Songs come from Suno only. ElevenLabs is canceled. ACE Music: free songs can't be used, and he won't pay. No vidIQ unless he asks.
 - The older songs are `held`: never post them. Never use Suno songs made before Pro.
-- No artist names in prompts, titles or tags. Nothing titled "live at". Keep YouTube's AI label on.
+- No artist names in prompts, titles, tags, thumbnails or hashtags (YouTube strikes for it). Big names appear once, in the
+  description's "For fans of" line, which `seo.py` adds. Nothing titled "live at". Keep YouTube's AI label on.
 - Don't disguise lyrics to get past Suno's filter. Never ask for keys or passwords in chat.
 - He often works from his phone: do the steps yourself, keep replies short, give direct links.
 
@@ -33,6 +34,8 @@ hymn words, so write originals inspired by them. Details: `stillchosen/personas/
   tagged `track-<id>`; always use the track's `tag`, which can differ from its id.
 - Add a song: `suno.yml` (song JSON, download link, day). One run at a time. Options: `line_times`, `fade_from`, `redo`.
 - `drip.yml` runs every 2 hours (GitHub skips some runs, hence the early uploads); `force` posts one song right away.
+- `optimize.yml` mode `new` refreshes titles, descriptions, tags, thumbnails and lyric captions on the new-style videos.
+- `state.all_songs` is the lasting playlist linked from every description. Captions need the YouTube sign-in run once more.
 - `visibility.yml` makes videos private, unlisted or public.
 - Concert footage: `assets/concert/SHOTS.md` (free tools, about 8 images a day).
 - Tests: `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.

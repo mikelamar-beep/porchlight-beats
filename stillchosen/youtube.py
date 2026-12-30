@@ -60,7 +60,8 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
     y = cfg["youtube"]
     body = {
         "snippet": {"title": title[:100], "description": description[:4900],
-                    "tags": clean_tags(tags), "categoryId": y.get("category_id", "10")},
+                    "tags": clean_tags(tags), "categoryId": y.get("category_id", "10"),
+                    "defaultLanguage": "en", "defaultAudioLanguage": "en"},
         "status": {"privacyStatus": y.get("privacy", "public"),
                    "selfDeclaredMadeForKids": False,
                    "containsSyntheticMedia": True},   # YouTube's altered/synthetic content disclosure
@@ -96,6 +97,36 @@ def upload(cfg: dict, video: Path, title: str, description: str, tags: list[str]
         except Exception as e:
             print(f"[youtube] thumbnail skipped: {e}")
     return vid
+
+
+def add_captions(vid: str, srt: str) -> bool:
+    """Upload the sung lyrics as English captions (searchable, and used for auto-translate). Needs the
+    youtube.force-ssl permission from the YouTube sign-in workflow; without it this is skipped."""
+    if dry_run() or not srt:
+        return False
+    import io
+
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaIoBaseUpload
+
+    from .ytauth import stored_refresh_token
+    try:
+        creds = Credentials(token=None, refresh_token=stored_refresh_token() or env("YT_REFRESH_TOKEN"),
+                            client_id=env("YT_CLIENT_ID"), client_secret=env("YT_CLIENT_SECRET"),
+                            token_uri="https://oauth2.googleapis.com/token")  # no scopes: whatever was granted
+        yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+        have = yt.captions().list(part="snippet", videoId=vid).execute().get("items", [])
+        if any(c["snippet"]["trackKind"] != "asr" and c["snippet"]["language"].startswith("en") for c in have):
+            return True
+        yt.captions().insert(part="snippet", body={"snippet": {
+            "videoId": vid, "language": "en", "name": "Lyrics", "isDraft": False}},
+            media_body=MediaIoBaseUpload(io.BytesIO(srt.encode()), mimetype="application/octet-stream")).execute()
+        print(f"[youtube] lyric captions added to {vid}")
+        return True
+    except Exception as e:  # noqa: BLE001 - captions are a bonus; never lose a video over them
+        print(f"[youtube] captions skipped for {vid}: {str(e)[:200]}")
+        return False
 
 
 class LimitReached(RuntimeError):

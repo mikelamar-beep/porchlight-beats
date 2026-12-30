@@ -14,7 +14,7 @@ sp.write_text(json.dumps({"tracks": [{"id": c, "title": c, "status": "queued", "
 mode, posted = {"v": "ok"}, []
 
 
-def fake(cfg, item):
+def fake(cfg, item, state=None):
     if mode["v"] != "fail":
         item["youtube_id"] = "yt" + item["id"]
         posted.append(item["id"])
@@ -73,7 +73,7 @@ assert len(posted) > 4
 real = pipeline.publish_song_track
 
 
-def limited(cfg, item):
+def limited(cfg, item, state=None):
     assert youtube.over_limit(Exception("reason: uploadLimitExceeded")) and item["wait_for_limit"]
     raise youtube.LimitReached("x")
 

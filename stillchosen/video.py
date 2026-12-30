@@ -146,7 +146,9 @@ def hook_thumbnail(image: Path, out: Path, text: str) -> Path:
     ch = im.width * 9 // 16
     top = max(0, (im.height - ch) // 2)
     im = im.crop((0, top, im.width, min(im.height, top + ch))).resize((W, H), Image.LANCZOS)
-    im = ImageEnhance.Color(ImageEnhance.Brightness(im).enhance(1.25)).enhance(1.2)
+    mean = sum(i * n for i, n in enumerate(im.convert("L").histogram())) / (W * H)
+    im = ImageEnhance.Brightness(im).enhance(min(1.7, max(1.15, 92 / max(mean, 1))))  # dark scenes get more light
+    im = ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.25)).enhance(1.06)
     shade = Image.linear_gradient("L").resize((W, H)).point(lambda v: int(max(0, v - 90) * 1.15))
     im.paste(Image.new("RGB", (W, H), (4, 10, 20)), (0, 0), shade)
     words = text.upper().split()
@@ -156,8 +158,9 @@ def hook_thumbnail(image: Path, out: Path, text: str) -> Path:
         best = [words[:cut], words[cut:]]
     rows = [" ".join(r) for r in best]
     path = str(Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Anton-Regular.ttf")
-    size = 168
-    while size > 80 and max(ImageFont.truetype(path, size).getlength(r) for r in rows) > W - 150:
+    size = 236 if len(rows) > 1 else 260  # as big as fits: most people see this an inch wide on a phone
+    room = [W - 130] * (len(rows) - 1) + [W - 250]  # the last line stays clear of YouTube's time stamp
+    while size > 80 and any(ImageFont.truetype(path, size).getlength(r) > m for r, m in zip(rows, room)):
         size -= 4
     font, d = ImageFont.truetype(path, size), ImageDraw.Draw(im)
     step = int(size * 1.12)
@@ -230,6 +233,47 @@ def _lyric_layer(path: Path, w: int, h: int, lines: list[str], header: str, size
 
 
 LIVE_FONT = Path(__file__).resolve().parent.parent / "assets" / "fonts" / "Anton-Regular.ttf"
+
+
+def _hook_layer(path: Path, w: int, h: int, hook: str, under: str) -> Path:
+    """The Short's opening words, big and always inside the frame, with the song's name beneath."""
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d, size, room = ImageDraw.Draw(img), int(w * 0.105), int(w * 0.86)
+    while True:
+        font = ImageFont.truetype(str(LIVE_FONT), size)
+        rows = _wrap(hook.upper(), max(8, int(room / font.getlength("N"))))
+        if size <= 48 or (len(rows) <= 3 and max(font.getlength(r) for r in rows) <= room):
+            break
+        size -= 4
+    y = int(h * 0.1)
+    for r in rows:
+        d.text((w / 2, y), r, font=font, fill=(255, 255, 255, 250), anchor="mt", stroke_width=max(4, size // 18),
+               stroke_fill=(5, 10, 18, 235))
+        y += int(size * 1.25)
+    small = int(w * 0.05)
+    while small > 28 and ImageFont.truetype(str(LIVE_FONT), small).getlength(under) > room:
+        small -= 2
+    d.text((w / 2, y + 12), under, font=ImageFont.truetype(str(LIVE_FONT), small), fill=(255, 200, 61, 250),
+           anchor="mt", stroke_width=4, stroke_fill=(5, 10, 18, 235))
+    img.save(path)
+    return path
+
+
+def lyrics_srt(sections: list[dict]) -> str:
+    """Caption file with every sung line at the time it's sung; empty if the song has no real timings."""
+    def ts(x: float) -> str:
+        ms = int(round(max(0.0, x) * 1000))
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    rows = [(a, b, x) for s in sections if s.get("line_times") for x, (a, b) in zip(s["lines"], s["line_times"])]
+    out = []
+    for i, (a, b, x) in enumerate(rows):
+        end = max(b, a + 1.0)
+        if i + 1 < len(rows):
+            end = min(end, max(a + 0.2, rows[i + 1][0]))
+        out.append(f"{i + 1}\n{ts(a)} --> {ts(end)}\n{x}\n")
+    return "\n".join(out)
 
 
 def live_captions(sections: list[dict], most: int = 4) -> list[dict]:
@@ -306,9 +350,12 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
             fc = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=26:2,"
                   f"eq=brightness=-0.2[b];[0:v]scale={W}:-2[f];[b][f]overlay=0:(H-h)/2,eq=brightness=-0.12[v]")
         _run(["-i", str(image), "-filter_complex", fc, "-map", "[v]", "-frames:v", "1", str(bg)])
-        title_layer = _text_layer(tmp / "title.png", W, H,
-                                  [(vertical_title or title, int(H * (0.05 if H > W else 0.06)), "center",
-                                    str(int(H * (0.1 if H > W else 0.09))))] if (vertical_title or W > H) else [])
+        if vertical_title and H > W:
+            title_layer = _hook_layer(tmp / "title.png", W, H, vertical_title,
+                                      title if vertical_title.lower() != title.lower() else artist)
+        else:
+            title_layer = _text_layer(tmp / "title.png", W, H,
+                                      [(title, int(H * 0.06), "center", str(int(H * 0.09)))] if W > H else [])
         artist_layer = _text_layer(tmp / "artist.png", W, H,
                                    [(artist, int(H * 0.028), "center", str(-int(H * (0.05 if H > W else 0.06))))])
         back = ["-i", str(footage)] if footage else ["-loop", "1", "-framerate", "24", "-i", str(bg)]

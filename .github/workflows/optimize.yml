@@ -1,6 +1,7 @@
 name: Optimize live videos
 
 # Rewrite titles, descriptions, tags and thumbnails on the live videos (originals are backed up to research/).
+# new = the new-style songs (new-preview shows it first) · for the older songs:
 # preview = change nothing · test = one video · apply = everything · restore = put the original text back
 on:
   workflow_dispatch:
@@ -8,8 +9,8 @@ on:
       mode:
         description: "What to do"
         type: choice
-        options: [preview, test, apply, restore]
-        default: preview
+        options: [new-preview, new, preview, test, apply, restore]
+        default: new-preview
 
 concurrency:
   group: stillchosen

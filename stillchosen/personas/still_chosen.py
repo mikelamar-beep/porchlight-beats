@@ -116,8 +116,9 @@ Call the write_song tool with:
 - "description": 2-3 sentences for YouTube in his voice about what the song means, mentioning the scripture once. No hashtags.
 - "tags": 8 lowercase YouTube search tags about the song's message (e.g. "redemption song"). No artist names.
 - "seo": YouTube search copy. Never name an artist or band here. Be truthful to the song. An object with:
-  - "search_title": goes after the song name in the video title. Starts with exactly "{kind}",
-    then who it's for or what it's about in words people search, max 60 characters, Title Case.
+  - "search_title": goes after the song name in the video title. Contains exactly "{kind}" (first, or after
+    a stronger search phrase, like "New Year Worship Song"), then who it's for or what it's about in words
+    people search, max 45 characters so phones show all of it, Title Case.
     e.g. "Worship Song About the Name of Jesus", "Worship Song for When You're Worn Out"
   - "about": 3-8 lowercase words finishing "an original song about ..."
   - "short_hook": the Short's title, max 55 characters: the most relatable line or feeling in the chorus, no hashtags

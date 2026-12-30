@@ -195,6 +195,7 @@ def drip(cfg: dict) -> None:
     late or missed GitHub run doesn't cost a day. Safe to run as often as you like."""
     state, tz = st.load(), ZoneInfo(cfg["timezone"])
     suno.weekly_playlist(cfg, state, now(cfg).date())
+    suno.all_songs_playlist(cfg, state)
     try:
         weekly_mix(cfg, state, now(cfg))
     except youtube.LimitReached:
@@ -230,7 +231,7 @@ def drip(cfg: dict) -> None:
         print(f"[drip] uploading {item['id']} {item['title']} for {at.astimezone(tz):%a %b %d %H:%M}")
         item["wait_for_limit"], limited = True, False
         try:
-            publish_song_track(cfg, item)
+            publish_song_track(cfg, item, state)
         except youtube.LimitReached:
             limited = True
             print("[drip] YouTube's daily upload limit is reached; trying again on a later run")
@@ -249,6 +250,7 @@ def drip(cfg: dict) -> None:
                     item["queue_order"] = max(t.get("queue_order", 0) for t in state["tracks"]) + 1
             st.save(state)
         suno.weekly_playlist(cfg, state, n.date())
+        suno.all_songs_playlist(cfg, state)
         if not item.get("youtube_id"):
             return  # YouTube is refusing uploads for now (often the daily limit); the next run tries again
 
@@ -293,7 +295,9 @@ def weekly_mix(cfg: dict, state: dict, n: dt.datetime) -> None:
             thumb = video.hook_thumbnail(tmp / week[-1]["id"] / "art.png", tmp / "thumb.jpg", "NEW WORSHIP PLAYLIST")
             title = f"New Worship Songs Playlist with Lyrics | Week of {label} | {cfg['brand']}"
             old.update(title=title, seconds=round(total, 1), chapters=chapters)
-            _deliver(cfg, old, mp4, thumb, title, seo.week_description(cfg, chapters, label), seo.week_tags())
+            _deliver(cfg, old, mp4, thumb, title, seo.week_description(
+                cfg, chapters, label, f"https://www.youtube.com/playlist?list={state['all_songs']['id']}"
+                if state.get("all_songs", {}).get("id") else None), seo.week_tags())
     except youtube.LimitReached:
         old["tries"] -= 1
         raise
@@ -806,7 +810,7 @@ def create_song_track(cfg: dict, state: dict, day: dt.date, attempt: int = 0,
     return track
 
 
-def publish_song_track(cfg: dict, item: dict) -> None:
+def publish_song_track(cfg: dict, item: dict, state: dict | None = None) -> None:
     if item.get("maker") != "suno":
         slack.post("⏳ Approved — rendering the lyric video and the Short…", item["slack_ts"])
     song = item["song"]
@@ -828,12 +832,19 @@ def publish_song_track(cfg: dict, item: dict) -> None:
         short_mp4 = video.render_lyric_video(tmp / "art.png", tmp / "audio.mp3", tmp / "short.mp4", sections,
                                              song["title"], cfg["brand"], size=(1080, 1920),
                                              start=short_at, seconds=short_len,
-                                             vertical_title=song["title"], footage=short_footage)
+                                             vertical_title=seo.song_seo(song)["short_hook"], footage=short_footage)
         chapters = seo.song_chapters(sections)
         title = seo.song_title(song, cfg["brand"])
-        desc = seo.song_description(cfg, song, songs.lyrics_text(song), chapters)
+        more = {}
+        if state and item.get("maker") == "suno":
+            pid = state.get("all_songs", {}).get("id")
+            more = {"hear_next": suno.hear_next(state, item),
+                    "playlist": f"https://www.youtube.com/playlist?list={pid}" if pid else None}
+        desc = seo.song_description(cfg, song, songs.lyrics_text(song), chapters, **more)
         tags = seo.song_tags(song)
         short = {"mp4": short_mp4, "title": seo.song_short_title(song),
                  "desc": seo.song_short_description(cfg, song), "tags": tags[:12]} \
             if cfg["shorts"].get("enabled", True) else None
         _deliver(cfg, item, mp4, thumb, title, desc, tags, short)
+        if item.get("youtube_id") and item.get("maker") == "suno":
+            youtube.add_captions(item["youtube_id"], video.lyrics_srt(sections))
