@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-from . import art, slack, songs, video
+from . import art, seo, slack, songs, video
 from . import state as st
 from .storage import get_storage
 
@@ -137,6 +137,8 @@ def add(cfg: dict, song: dict, audio_url: str, day: str, fetch=None, listen=hear
     if any(t["id"] == f"{day}-w" or (t.get("maker") == "suno" and t.get("publish_on") == day) for t in state["tracks"]):
         raise RuntimeError(f"{day} already has a song")
     P = songs.persona(cfg)
+    for k, why in seo.seo_problems(song).items():
+        print(f"[suno] WARNING seo.{k} won't be used ({why}): {song['seo'][k]!r}")
     style = song.setdefault("style", "arena_build")
     song.setdefault("style_label", P.STYLES[style]["label"])
     song.setdefault("kind", P.STYLES[style].get("kind"))
@@ -201,6 +203,39 @@ def week_label(monday: dt.date) -> str:
     friday = monday + dt.timedelta(days=4)
     end = f"{friday.day}" if friday.month == monday.month else f"{friday:%b} {friday.day}"
     return f"{monday:%b} {monday.day}-{end}, {friday.year}"
+
+
+def all_songs_playlist(cfg: dict, state: dict) -> str | None:
+    """One lasting playlist of every new-style song, linked from each description so listening carries on.
+    Returns the link; None if YouTube can't make it right now."""
+    from . import youtube
+    ready = [t for t in state["tracks"] if t.get("maker") == "suno" and t.get("youtube_id")]
+    entry = state.setdefault("all_songs", {})
+    try:
+        if not entry.get("id"):
+            entry["id"] = youtube.create_playlist(
+                cfg, f"Worship Songs with Lyrics | New Worship Music by {cfg['brand']}",
+                f"Every new worship song from {cfg['brand']}, with lyrics. Songs that start as a whisper and end with "
+                "the whole room singing. New songs Monday through Friday.")
+            entry["added"] = []
+            st.save(state)
+        for t in sorted(ready, key=lambda t: t["publish_on"]):
+            if t["youtube_id"] not in entry["added"]:
+                youtube.add_to_playlist(cfg, entry["id"], t["youtube_id"])
+                entry["added"].append(t["youtube_id"])
+                st.save(state)
+    except Exception as e:  # noqa: BLE001 - a later run finishes it
+        print(f"[playlist] all-songs playlist not finished: {str(e)[:200]}")
+    return f"https://www.youtube.com/playlist?list={entry['id']}" if entry.get("id") else None
+
+
+def hear_next(state: dict, item: dict) -> tuple[str, str] | None:
+    """The new-style song before this one (already public when this one is); for the very first, the one after."""
+    rows = sorted((t for t in state["tracks"] if t.get("maker") == "suno" and t.get("youtube_id")
+                   and t["id"] != item["id"]), key=lambda t: t["publish_on"])
+    before = [t for t in rows if t["publish_on"] < item["publish_on"]]
+    pick = before[-1] if before else rows[0] if rows else None
+    return (pick["title"], f"https://youtu.be/{pick['youtube_id']}") if pick else None
 
 
 def weekly_playlist(cfg: dict, state: dict, today: dt.date) -> None:

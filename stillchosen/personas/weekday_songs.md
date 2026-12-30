@@ -56,6 +56,11 @@ the next: GitHub cancels extra waiting runs.
 song.json: title, scripture, sections [{name, lines}] (sung lines only, in the order they're sung), art_scene (a live
 worship night, no faces, no text), description (2 or 3 sentences), tags, theme, bpm, suno_id (the picked version), and
 seo {search_title, about, short_hook, thumb_text, question}.
+**SEO copy:** search_title is the phrase people type, max 45 characters, and must contain "Worship" ("New Year Worship
+Song 2027", "Prodigal Son Worship Song"). thumb_text is 2 or 3 words, not the song title. short_hook is the on-screen
+opening line of the Short. First 2 tags: phrases about this song's theme. Never put artist names in titles, tags,
+thumbnails or hashtags (YouTube can strike the channel); the "For fans of" line is added to descriptions by itself.
+If the suno.yml log says "WARNING seo...", fix the copy and import again with `redo: true`.
 Check every picked song's last 30 seconds: "Even Here" had a loud bass swell after its last line. `fade_from` (seconds) in
 song.json eases the ending out, `line_times` ([[start, end], ...], one per line) sets exact lyric times, and `redo: true`
 replaces a song that is booked but not uploaded yet.

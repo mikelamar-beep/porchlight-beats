@@ -18,7 +18,8 @@ from .config import env
 from .http import request
 
 REDIRECT = "https://mikelamar-beep.github.io/porchlight-beats-site/"  # registered on the OAuth client; a static page, so the code is never used by anything else
-SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube"
+SCOPES = ("https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube "
+          "https://www.googleapis.com/auth/youtube.force-ssl")  # force-ssl: lyric captions
 TOKEN_FILE = Path(__file__).resolve().parent.parent / "state" / "youtube_token.enc"
 
 
