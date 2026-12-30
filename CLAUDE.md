@@ -3,6 +3,8 @@
 Mike's Christian worship channel: https://www.youtube.com/@StillChosenMedia (id UChoB-wpVwyNFkLT2R6ZzHRg).
 This repo (`mikelamar-beep/porchlight-beats`, public) makes and posts everything. "Porchlight" is the old name.
 
+Full process, including the worship videos, Slack and DistroKid: [PROCESS.md](PROCESS.md).
+
 ## The week (Mike, Dec 29 2026)
 | Day | What happens | How |
 |---|---|---|
