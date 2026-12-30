@@ -219,11 +219,18 @@ def all_songs_playlist(cfg: dict, state: dict) -> str | None:
                 "the whole room singing. New songs Monday through Friday.")
             entry["added"] = []
             st.save(state)
-        for t in sorted(ready, key=lambda t: t["publish_on"]):
-            if t["youtube_id"] not in entry["added"]:
-                youtube.add_to_playlist(cfg, entry["id"], t["youtube_id"])
+        missing = [t for t in sorted(ready, key=lambda t: t["publish_on"]) if t["youtube_id"] not in entry["added"]]
+        there = youtube.playlist_videos(entry["id"]) if missing else []  # YouTube can add a song and still report an error
+        for t in missing:
+            try:
+                if t["youtube_id"] not in there:
+                    youtube.add_to_playlist(cfg, entry["id"], t["youtube_id"])
                 entry["added"].append(t["youtube_id"])
                 st.save(state)
+            except Exception as e:  # noqa: BLE001 - one refusal doesn't stop the rest; a later run tries it again
+                print(f"[playlist] {t['title']} not added yet: {str(e)[:200]}")
+        if missing:
+            print(f"[playlist] all-songs playlist: {len(entry['added'])}/{len(ready)} songs")
     except Exception as e:  # noqa: BLE001 - a later run finishes it
         print(f"[playlist] all-songs playlist not finished: {str(e)[:200]}")
     return f"https://www.youtube.com/playlist?list={entry['id']}" if entry.get("id") else None

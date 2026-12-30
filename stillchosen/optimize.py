@@ -22,8 +22,10 @@ KEEP = ("categoryId", "defaultLanguage", "defaultAudioLanguage")
 def plan(cfg: dict, current: dict[str, dict]) -> dict[str, dict]:
     """{video id: {title, description, tags, thumb?}} for every live video we have copy for."""
     data = json.loads((Path(__file__).parent / "data" / "seo_backfill.json").read_text(encoding="utf-8"))
-    out = {}
-    for t in st.load()["tracks"]:
+    out, state = {}, st.load()
+    pid = state.get("all_songs", {}).get("id")
+    link = f"https://www.youtube.com/playlist?list={pid}" if pid else None
+    for t in state["tracks"]:
         copy = data["songs"].get(t["title"])
         if not copy or t.get("song", {}).get("persona") != "still_chosen":
             continue
@@ -32,7 +34,8 @@ def plan(cfg: dict, current: dict[str, dict]) -> dict[str, dict]:
         if t.get("youtube_id") in current:
             out[t["youtube_id"]] = {
                 "title": seo.song_title(song, cfg["brand"]), "tags": tags,
-                "description": seo.song_description(cfg, song, songs.lyrics_text(song), seo.song_chapters(song["chunks"])),
+                "description": seo.song_description(cfg, song, songs.lyrics_text(song), seo.song_chapters(song["chunks"]),
+                                                    playlist=link),
                 "thumb": {"tag": t["tag"], "text": seo.song_seo(song)["thumb_text"]}}
         if t.get("short_id") in current:
             out[t["short_id"]] = {"title": seo.song_short_title(song), "tags": tags[:12],

@@ -95,6 +95,7 @@ slack.decision = lambda cfg, ts: None
 everything = []  # the lasting playlist of all the new songs, separate from each week's
 youtube.create_playlist = lambda cfg, title, d: (everything.append(title) or "ALL") if title.startswith("Worship Songs") \
     else (added.append(title) or "PL1")
+youtube.playlist_videos = lambda p: [v for v in everything if len(v) < 12]
 youtube.add_to_playlist = lambda cfg, p, v: (everything if p == "ALL" else added).append(v)
 run = lambda t: (os.environ.__setitem__("STILLCHOSEN_NOW", t), pipeline.drip(cfg))  # noqa: E731
 for d in range(3, 10):

@@ -14,6 +14,10 @@ orig = json.loads(optimize.BACKUP.read_text()) if optimize.BACKUP.exists() else 
 plan = optimize.plan(load_config(), orig)
 assert len(plan) >= 49
 assert len({v["title"] for v in plan.values()}) == len(plan)
+older = {t["title"]: t for t in st_mod.load()["tracks"] if t.get("maker") != "suno" and t.get("song", {}).get("persona") == "still_chosen"}
+for name, copy in json.loads((ROOT / "stillchosen/data/seo_backfill.json").read_text())["songs"].items():
+    if name in older:
+        assert not seo.seo_problems({**older[name]["song"], "seo": copy}), name
 for v in plan.values():
     assert not seo._names_artist(v["title"]) and not any(seo._names_artist(t) for t in v["tags"]), v["title"]
     assert "For fans of" in v["description"] and "[Link]" not in v["description"]
