@@ -343,6 +343,12 @@ def main() -> None:
                       cid.startswith("199806272480-6rsgv6ul"), "| secret ends:",
                       os.environ.get("YT_CLIENT_SECRET", "")[-4:] == "egYa" and "newer" or "older/other")
                 print("OPEN THIS LINK:", ytauth.auth_url())
+                # GitHub masks the client id in logs, which breaks the link there, so send it to Slack too
+                slack.post(f"🔑 <{ytauth.auth_url()}|Tap here to approve YouTube> and choose the Still Chosen channel.\n"
+                           "Then copy the whole address of the page you land on, open "
+                           "<https://github.com/mikelamar-beep/porchlight-beats/actions/workflows/ytauth.yml|this page>, "
+                           "tap *Run workflow*, paste it in the box and run it.")
+                print("link sent to Slack")
         elif cmd == "ytwhoami":
             from . import youtube
             yt = youtube._client()
