@@ -13425,10 +13425,14 @@
       "suno_id": "f8cfd43a-5b6f-4c00-948b-cbeaa4ea3636",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:11:33.231892Z",
+      "replaced": [
+        "0OHvH-29A2w",
+        "3PGc7o6OE_o"
+      ],
       "publish_at": "2026-12-31T14:30:00Z",
-      "youtube_id": "0OHvH-29A2w",
-      "short_id": "3PGc7o6OE_o",
-      "approved_at": "2026-12-29T14:33:53.738590Z"
+      "youtube_id": "GBSvNhoCYb0",
+      "short_id": "BVjIrFz4Zlg",
+      "approved_at": "2026-12-30T15:52:18.695655Z"
     },
     {
       "id": "2027-01-01-w",
@@ -13900,10 +13904,14 @@
       "suno_id": "08fcf6d3-4091-4cc6-abdc-573152f6b7c9",
       "lyrics_timed": true,
       "created_at": "2026-12-29T14:14:05.443868Z",
+      "replaced": [
+        "PeO2rfI17vc",
+        "Upc7YPHEC3Y"
+      ],
       "publish_at": "2027-01-01T14:30:00Z",
-      "youtube_id": "PeO2rfI17vc",
-      "short_id": "Upc7YPHEC3Y",
-      "approved_at": "2026-12-30T11:57:18.175398Z"
+      "youtube_id": "1WXWrIlWwPg",
+      "short_id": "1qT--heN70U",
+      "approved_at": "2026-12-30T15:58:16.582788Z"
     },
     {
       "id": "2027-01-04-w",
@@ -16629,8 +16637,8 @@
       "7xAbVtQ_xt8",
       "jxYYviNUnLY",
       "Q5paC4vsJvc",
-      "0OHvH-29A2w",
-      "PeO2rfI17vc"
+      "GBSvNhoCYb0",
+      "1WXWrIlWwPg"
     ]
   }
 }
