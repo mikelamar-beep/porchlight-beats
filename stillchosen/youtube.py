@@ -147,6 +147,19 @@ def create_playlist(cfg: dict, title: str, description: str) -> str:
         "status": {"privacyStatus": cfg["youtube"].get("privacy", "public")}}).execute()["id"]
 
 
+def playlist_videos(pid: str) -> list[str]:
+    """The videos YouTube says are in a playlist."""
+    if dry_run():
+        return []
+    yt, out, token = _client(), [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50, pageToken=token).execute()
+        out += [i["contentDetails"]["videoId"] for i in r["items"]]
+        token = r.get("nextPageToken")
+        if not token:
+            return out
+
+
 def add_to_playlist(cfg: dict, playlist: str, vid: str) -> None:
     if dry_run():
         return
