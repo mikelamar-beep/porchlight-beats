@@ -330,6 +330,30 @@ def _live_lyric_layer(path: Path, w: int, h: int, lines: list[str]) -> Path:
     return path
 
 
+class LyricsMissing(RuntimeError):
+    """The finished video doesn't show its words, so it must not be uploaded."""
+
+
+def check_words(video_file: Path, layers: list[tuple[Path, float]]) -> None:
+    """Look at the finished video at each (text layer, second) and fail unless the white letters are really there."""
+    import numpy as np
+    from PIL import Image
+
+    gone = []
+    for layer, at in layers:
+        rgba = np.asarray(Image.open(layer).convert("RGBA")).astype(int)
+        letters = (rgba[..., 3] >= 245) & (rgba[..., :3].min(axis=2) >= 250)
+        h, w = letters.shape
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-ss", f"{at:.2f}", "-i", str(video_file), "-frames:v", "1",
+                              "-f", "rawvideo", "-pix_fmt", "gray", "-"], check=True, capture_output=True).stdout
+        frame = np.frombuffer(raw, dtype=np.uint8)
+        if frame.size != h * w or not letters.any() or (frame.reshape(h, w)[letters] > 170).mean() < 0.8:
+            gone.append(round(at, 1))
+    if gone:
+        raise LyricsMissing(f"the lyrics aren't visible in the video at {gone[:6]} seconds, so it was not uploaded")
+    print(f"[video] lyrics visible at all {len(layers)} places checked")
+
+
 def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict], title: str, artist: str,
                        size: tuple[int, int] = (1920, 1080), start: float = 0.0, seconds: float | None = None,
                        vertical_title: str | None = None, footage: Path | None = None) -> Path:
@@ -364,6 +388,7 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
         idx = 3
         win0, win1 = start, start + total
         shown = [s for s in sections if s["lines"] and s["end"] > win0 and s["start"] < win1]
+        words: list[tuple[Path, float]] = []
         for k, s in enumerate(shown):
             lay = _live_lyric_layer(tmp / f"l{k}.png", W, H, s["lines"]) if footage else \
                 _lyric_layer(tmp / f"l{k}.png", W, H, s["lines"], "", int(H * (0.034 if H > W else 0.05)))
@@ -372,6 +397,8 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
             chain.append(f"{last}[{idx}:v]overlay=0:0:enable='between(t,{a:.2f},{b:.2f})'[o{k}]")
             last = f"[o{k}]"
             idx += 1
+            if b - a > 0.5:
+                words.append((lay, (a + b) / 2))
         # the title shows until the first lyrics appear (and in Shorts the whole time)
         first = (shown[0]["start"] - start - 0.3) if (shown and H < W) else total
         chain.append(f"{last}[1:v]overlay=0:0:enable='lt(t,{max(0.0, first):.2f})'[t]")
@@ -384,6 +411,8 @@ def render_lyric_video(image: Path, audio: Path, out: Path, sections: list[dict]
                        "-c:v", "libx264", "-preset", "veryfast", *([] if footage else ["-tune", "stillimage"]), "-crf", "20",
                        "-r", "24",
                        "-c:a", "aac", "-b:a", "256k", "-t", f"{total:.2f}", "-movflags", "+faststart", str(out)])
+        if footage:
+            check_words(out, words)
     return out
 
 

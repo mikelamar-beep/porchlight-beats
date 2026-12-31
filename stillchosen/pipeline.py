@@ -195,6 +195,7 @@ def drip(cfg: dict) -> None:
     late or missed GitHub run doesn't cost a day. Safe to run as often as you like."""
     state, tz = st.load(), ZoneInfo(cfg["timezone"])
     remake(cfg, state, os.environ.get("STILLCHOSEN_REMAKE", "").split())
+    hide_replaced(cfg, state)
     suno.weekly_playlist(cfg, state, now(cfg).date())
     suno.all_songs_playlist(cfg, state)
     try:
@@ -250,10 +251,23 @@ def drip(cfg: dict) -> None:
                 if waiting == "queued":
                     item["queue_order"] = max(t.get("queue_order", 0) for t in state["tracks"]) + 1
             st.save(state)
+        hide_replaced(cfg, state)
         suno.weekly_playlist(cfg, state, n.date())
         suno.all_songs_playlist(cfg, state)
         if not item.get("youtube_id"):
             return  # YouTube is refusing uploads for now (often the daily limit); the next run tries again
+
+
+def hide_replaced(cfg: dict, state: dict) -> None:
+    """Hide the old public version of a remade song once the new one is up. A later run retries if YouTube refuses."""
+    for item in state["tracks"]:
+        if item.get("hide_after") and item.get("youtube_id"):
+            try:
+                youtube.set_visibility(cfg, item["hide_after"], "private")
+                item.pop("hide_after")
+                st.save(state)
+            except Exception as e:  # noqa: BLE001
+                print(f"[remake] {item['title']}: the old version is not hidden yet: {str(e)[:200]}")
 
 
 def remake(cfg: dict, state: dict, ids: list[str]) -> None:
@@ -261,7 +275,11 @@ def remake(cfg: dict, state: dict, ids: list[str]) -> None:
     YouTube can't swap the file of an uploaded video, so the new version gets a new link."""
     for item in [t for t in state["tracks"] if t["id"] in ids and t.get("maker") == "suno" and t.get("youtube_id")]:
         old = [v for v in (item["youtube_id"], item.get("short_id")) if v]
-        youtube.set_visibility(cfg, old, "private")
+        live = _golive(item)
+        if live and live <= now(cfg):
+            item["hide_after"] = old  # already public: it stays up until the new version is
+        else:
+            youtube.set_visibility(cfg, old, "private")
         slack.cancel_announcements(old)
         lists = [state.get("all_songs", {}), *state.get("playlists", {}).values()]
         for entry in (e for e in lists if item["youtube_id"] in e.get("added", [])):
@@ -275,7 +293,7 @@ def remake(cfg: dict, state: dict, ids: list[str]) -> None:
             item.pop(k, None)
         item["status"] = "scheduled"
         st.save(state)
-        print(f"[remake] {item['title']}: old version hidden, new one is next")
+        print(f"[remake] {item['title']}: {'old version stays up until the new one is' if item.get('hide_after') else 'old version hidden, new one is next'}")
 
 
 def weekly_mix(cfg: dict, state: dict, n: dt.datetime) -> None:
