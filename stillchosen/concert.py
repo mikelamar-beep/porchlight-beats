@@ -133,8 +133,12 @@ def _segment(shot: dict, frames: int, size: tuple[int, int], out: Path) -> None:
     grade = f"eq=brightness={DIM[shot['energy']]}:saturation=1.05"
     flip = "hflip," if shot["flip"] else ""
     fit = f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=bicubic,crop={W}:{H}"
+    # Every shot must carry the same colour settings. ffmpeg 7 restarts the picture when they change between two shots,
+    # which wiped the title and all lyrics from the first cut on (Dec 31 2026).
+    same = "scale=out_range=tv,format=yuv420p,setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709,setsar=1"
     enc = ["-frames:v", str(frames), "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18",
-           "-pix_fmt", "yuv420p", "-r", str(FPS), str(out)]
+           "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709",
+           "-color_trc", "bt709", "-r", str(FPS), str(out)]
     if shot["path"].suffix == ".mp4":
         at = shot.get("at", 0.0)
         have = (shot.get("end") or video.duration(shot["path"])) - at
@@ -147,13 +151,13 @@ def _segment(shot: dict, frames: int, size: tuple[int, int], out: Path) -> None:
                 f"x='(iw-ow)/2+(iw-ow)/2*{shot['pan']}*sin(n*{push * 8:.4f})':y='(ih-oh)/2',")
         slow = max(1.0, frames / FPS / max(0.1, have - 0.1))   # stretch a short clip instead of looping it
         video._run(["-ss", f"{at:.3f}", "-t", f"{have:.3f}", "-i", str(shot["path"]), "-vf",
-                    f"setpts={slow:.4f}*(PTS-STARTPTS),fps={FPS},{cut}{flip}{fit},{zoom}tpad=stop_mode=clone:stop=-1,{grade},setsar=1", *enc])
+                    f"setpts={slow:.4f}*(PTS-STARTPTS),fps={FPS},{cut}{flip}{fit},{zoom}tpad=stop_mode=clone:stop=-1,{grade},{same}", *enc])
     else:
         z = f"1.03+0.10*on/{frames}" if shot["zoom_in"] else f"1.13-0.10*on/{frames}"
         x = f"(iw-iw/zoom)*(0.5+{shot['pan'] * 0.35}*(on/{frames}-0.5))"
         big = f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=bicubic,crop={W * 2}:{H * 2}"
         video._run(["-loop", "1", "-framerate", str(FPS), "-i", str(shot["path"]), "-vf",
-                    f"{flip}{big},zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},{grade},setsar=1",
+                    f"{flip}{big},zoompan=z='{z}':x='{x}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS},{grade},{same}",
                     *enc])
 
 

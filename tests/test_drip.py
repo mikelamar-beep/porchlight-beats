@@ -1,4 +1,5 @@
 """python tests/test_drip.py — one queued song a day, retries, skips, and tag limits."""
+import datetime as dt
 import json, os, sys, tempfile  # noqa: E401
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,12 +94,25 @@ hid, back = [], []
 youtube.set_visibility, slack.cancel_announcements = lambda c, v, p: hid.append((v, p)), back.append
 youtube.remove_from_playlist = lambda c, p, v: None
 _s = {"tracks": [{"id": "a", "title": "A", "maker": "suno", "status": "approved", "youtube_id": "V", "short_id": "S",
-                  "publish_on": "2027-01-04", "publish_at": "x", "approved_at": "y"}],
+                  "publish_on": "2027-01-04", "publish_at": "2099-01-04T14:30:00Z", "approved_at": "2026-12-30T00:00:00Z"}],
       "all_songs": {"id": "P", "added": ["V", "W"]}}
 _save, _st.save = _st.save, lambda s: None
+_now, pipeline.now = pipeline.now, lambda c: dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
 pipeline.remake({}, _s, ["a"])
 _st.save = _save
 _t = _s["tracks"][0]
 assert hid == [(["V", "S"], "private")] and back == [["V", "S"]] and _s["all_songs"]["added"] == ["W"]
 assert _t["status"] == "scheduled" and "youtube_id" not in _t and _t["publish_on"] == "2027-01-04" and _t["replaced"] == ["V", "S"]
+# a song that's already public stays up until the new version is posted
+_t.update(youtube_id="V2", short_id="S2", status="approved", publish_at="2026-12-31T14:30:00Z")
+_st.save = lambda s: None
+hid.clear()
+pipeline.remake({}, _s, ["a"])
+assert not hid and _t["hide_after"] == ["V2", "S2"] and _t["status"] == "scheduled"
+pipeline.hide_replaced({}, _s)
+assert not hid                      # nothing new is up yet
+_t["youtube_id"] = "V3"
+pipeline.hide_replaced({}, _s)
+assert hid == [(["V2", "S2"], "private")] and "hide_after" not in _t
+_st.save, pipeline.now = _save, _now
 print("REMAKE CHECKS PASSED")

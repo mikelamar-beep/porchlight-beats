@@ -26,4 +26,23 @@ b = concert.on_the_beat([{"seconds": 2.0} for _ in range(5)], [(2.2, 1.0), (1.9,
 assert abs(sum(s["seconds"] for s in b) - 10) < 1e-9 and b[0]["seconds"] == 2.2 and abs(b[1]["seconds"] - 1.6) < 1e-9
 w = concert.plan(secs, 0, 230, [{**s, "from": 2, "to": 12} for s in shots], "x")
 assert all(2 <= s["at"] and s["at"] + s["seconds"] <= 12 for s in w) and len({round(s["at"], 1) for s in w}) > 20
+# Dec 31 2026: clips with different colour settings made ffmpeg 7 drop the title and every lyric after the first cut
+with tempfile.TemporaryDirectory() as td:
+    T = Path(td)
+    clips = []
+    for i, (pix, tags) in enumerate([("yuv420p", ["-color_range", "tv"]), ("yuvj420p", ["-color_range", "pc", "-colorspace", "bt709"]),
+                                     ("yuv420p", [])]):
+        video._run(["-f", "lavfi", "-i", f"testsrc2=s=640x360:r=24:d=12,eq=brightness=-0.3", "-pix_fmt", pix, *tags, str(T / f"{i}.mp4")])
+        clips.append({"file": f"{i}.mp4", "path": T / f"{i}.mp4", "energy": ["calm", "build", "big"]})
+    video._run(["-f", "lavfi", "-i", "color=gray:s=640x360", "-frames:v", "1", str(T / "art.png")])
+    video._run(["-f", "lavfi", "-i", "sine=d=16", str(T / "a.mp3")])
+    song = [{"name": "Chorus", "start": 2.0 + 6 * i, "end": 7.0 + 6 * i, "lines": ["You carried me here"]} for i in range(2)]
+    back = concert.background(song, 0, 16, (640, 360), T / "b.mp4", "t", shots=clips)
+    video.render_lyric_video(T / "art.png", T / "a.mp3", T / "v.mp4", song, "T", "A", size=(640, 360), footage=back)  # checks itself
+    layer = video._live_lyric_layer(T / "l.png", 640, 360, ["You carried me here"])
+    try:
+        video.check_words(back, [(layer, 4.0)])  # the footage alone has no words
+        raise SystemExit("a video without lyrics got through")
+    except video.LyricsMissing:
+        pass
 print("CONCERT CHECKS PASSED")

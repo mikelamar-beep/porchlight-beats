@@ -39,7 +39,9 @@ one rock or metal test posts Jan 8 2027. Details: `stillchosen/personas/weekday_
 - `state.all_songs` is the lasting playlist linked from every description. Captions need the YouTube sign-in run once more.
 - `visibility.yml` makes videos private, unlisted or public.
 - Video look: real moving worship-concert clips (`assets/concert/library.json`), never still photos. See PROCESS.md section 5.
-- `drip.yml` input `remake`: make an uploaded song's video again.
+- `drip.yml` input `remake`: make an uploaded song's video again. A public one stays up until the new one is posted.
+- `video.check_words` looks at every finished video and blocks the upload if the lyrics aren't visible (Dec 31 bug: the server
+  runs ffmpeg 7.0.2, which dropped all text when clips had different colour settings). Test video changes on that version.
 - Tests: `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
 - `gh pr` and `gh release` may not work in Claude's workspace; use `gh api` REST calls.
 
