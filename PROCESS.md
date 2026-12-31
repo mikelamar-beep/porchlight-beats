@@ -40,6 +40,8 @@ No songs post on Saturday or Sunday. Nothing from the old style posts at all.
 
 **Lyrics:** original, simple, singable, sung to God and rooted in Scripture. Broad faith themes. Nothing about his wife, kids, gym or daily life. Don't reuse titles, themes or main images from the last 30 songs.
 
+**Search demand (Dec 31):** each new song is built around a phrase people already search for. One Christian rock or metal song posts Friday, January 8 as a test; other weeks stay worship unless Mike asks.
+
 **Hymns:** he'd like traditional hymns in this style, but Suno blocks hymn words, even old public-domain ones. Write originals inspired by a hymn's theme instead, without its title or lines. "Even Here" was made this way.
 
 ## 4. Making the songs (Saturday)

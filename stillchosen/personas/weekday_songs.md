@@ -23,6 +23,18 @@ five songs don't sound alike. Lyrics are original: vertical, simple, singable, S
 Never put artist names in Suno prompts. negative_style: country, rap, lo-fi, over-compressed, cluttered mix,
 screaming, autotune, robotic vocals.
 
+## Search demand, and the rock test (Mike, Dec 31 2026)
+He wants songs "with searched demand". Famous songs are out: covers cost money, and Suno's copyright check also refused the
+"Amazing Grace" tune on Dec 31, uploaded as MIDI. Don't retry it, and don't offer ACE again. So new songs start from the search:
+- Before writing, use WebSearch (standard mode, up to 6 searches) to pick a phrase people look for, one per song, such as "worship songs for
+  anxiety" or "songs about trusting God". Signs of demand: several videos or playlists on that phrase with high views.
+  This gives no search volumes, so never quote one. No vidIQ. Mix big phrases with narrower ones.
+- Build the theme, chorus and seo.search_title around the phrase, in natural words. The lyrics stay original.
+- **Test, week of Jan 4 2027 only:** the Friday Jan 8 song is Christian rock or metal, whichever phrase looks stronger.
+  Same patient build and clear, emotional male vocal, heavier band; no growling. negative_style as usual. Set "kind" in song.json to
+  "Christian Rock Song" or "Christian Metal Song"; search_title then needs "Christian Rock" or "Christian Metal"
+  instead of "Worship". Later weeks are worship only unless Mike asks for more.
+
 ## Hymns: on hold, don't generate them
 Mike wants one traditional hymn a week in this sound. On Dec 28 2026 Suno refused "It Is Well" (1873) twice and
 "Come Thou Fount" (1758) once as "copyrighted material", although both are public domain. Refused calls cost nothing.
@@ -56,7 +68,7 @@ the next: GitHub cancels extra waiting runs.
 song.json: title, scripture, sections [{name, lines}] (sung lines only, in the order they're sung), art_scene (a live
 worship night, no faces, no text), description (2 or 3 sentences), tags, theme, bpm, suno_id (the picked version), and
 seo {search_title, about, short_hook, thumb_text, question}.
-**SEO copy:** search_title is the phrase people type, max 45 characters, and must contain "Worship" ("New Year Worship
+**SEO copy:** search_title is the phrase people type, max 45 characters, and must contain "Worship" (the rock test song: see above) ("New Year Worship
 Song 2027", "Prodigal Son Worship Song"). thumb_text is 2 or 3 words, not the song title. short_hook is the on-screen
 opening line of the Short. First 2 tags: phrases about this song's theme. Never put artist names in titles, tags,
 thumbnails or hashtags (YouTube can strike the channel); the "For fans of" line is added to descriptions by itself.

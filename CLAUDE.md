@@ -18,7 +18,8 @@ Fully automated: "Use your own judgment." No approvals. Slack (#still-chosen) on
 ## The sound
 Big live worship: starts as a whisper, builds slowly, huge finish, real emotional vocals. Not storytelling, country, rap,
 "christmasy" or monotone. Broad faith themes, nothing about his family. Hymns remade in this style are wanted, but Suno blocks
-hymn words, so write originals inspired by them. Details: `stillchosen/personas/weekday_songs.md`, `reference_sound.md`.
+hymn words, so write originals inspired by them. Each song is built around a phrase people search for;
+one rock or metal test posts Jan 8 2027. Details: `stillchosen/personas/weekday_songs.md`, `reference_sound.md`.
 
 ## Hard rules
 - Spend nothing new. Suno Pro is paid (yearly); song credits and about 20 downloads a month are the limits. Don't waste credits.

@@ -190,10 +190,17 @@ SC_KIND = {
     "Christian Rap Song": {
         "fans": "NF, Lecrae and TobyMac", "hashtags": "#christianrap #christianmusic #christianhiphop",
         "tags": ["christian rap", "christian hip hop", "christian rap songs", "testimony rap"]},
+    "Christian Rock Song": {
+        "fans": "Skillet, Thousand Foot Krutch and Switchfoot", "hashtags": "#christianrock #christianmusic #rock",
+        "tags": ["christian rock", "christian rock songs", "christian rock with lyrics", "new christian rock"]},
+    "Christian Metal Song": {
+        "fans": "Skillet, Demon Hunter and Stryper", "hashtags": "#christianmetal #christianrock #christianmusic",
+        "tags": ["christian metal", "christian metal songs", "christian heavy metal", "christian rock"]},
 }
 SC_TAGS = ["christian music", "christian songs", "new christian music", "still chosen"]
 ARTISTS = ["anne wilson", "zach williams", "brandon lake", "elevation", "maverick city", "lecrae", "tobymac", "nf",
-           "bethel", "hillsong", "phil wickham", "crowder", "lauren daigle", "for king", "casting crowns", "forrest frank"]
+           "bethel", "hillsong", "phil wickham", "crowder", "lauren daigle", "for king", "casting crowns", "forrest frank",
+           "skillet", "thousand foot krutch", "switchfoot", "demon hunter", "stryper"]
 HEAR_NEXT = ("Teach My Heart to Trust", "https://youtu.be/r-gNPZbOxbg")  # the channel's most-watched song
 
 
@@ -304,7 +311,8 @@ def song_description(cfg: dict, song: dict, lyrics: str, chapters: list[tuple[fl
         kind, k = _sc(song)
         x = song_seo(song)
         noun = {"Christian Country Song": "Christian country song", "Worship Song": "worship song",
-                "Christian Rap Song": "Christian rap song"}[kind]
+                "Christian Rap Song": "Christian rap song", "Christian Rock Song": "Christian rock song",
+                "Christian Metal Song": "Christian metal song"}[kind]
         what = "a big new arrangement of the classic hymn, a" if song.get("hymn_credit") else "an original"
         lines = [f"\"{song['title']}\" is {what} {noun} about {x['about']}, inspired by {song['scripture']}.",
                  _fans(k, brand), "", song.get("description", "").strip(), "",
