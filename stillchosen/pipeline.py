@@ -172,6 +172,9 @@ def _next_post(cfg: dict, state: dict, n: dt.datetime) -> tuple[dict, dt.datetim
     taken = [g.astimezone(tz) for t in state["tracks"] if (g := _golive(t))]
     queue = sorted((t for t in state["tracks"] if t.get("status") == "queued"), key=lambda t: t["queue_order"])
     booked = sorted((t for t in state["tracks"] if t.get("status") == "scheduled"), key=lambda t: t["publish_on"])
+    fixed = next((t for t in booked if t.get("hide_after")), None)
+    if fixed:  # a better version of a video that's already public: post it right away
+        return fixed, n
     for ahead in range(b.get("days_ahead", 2) + 1):
         day = n.date() + dt.timedelta(days=ahead)
         if day.isoformat() in b.get("skip_days", []) or (b.get("weekdays_only") and day.weekday() > 4):
@@ -261,7 +264,7 @@ def drip(cfg: dict) -> None:
 def hide_replaced(cfg: dict, state: dict) -> None:
     """Hide the old public version of a remade song once the new one is up. A later run retries if YouTube refuses."""
     for item in state["tracks"]:
-        if item.get("hide_after") and item.get("youtube_id"):
+        if item.get("hide_after") and _golive(item) and _golive(item) <= now(cfg):
             try:
                 youtube.set_visibility(cfg, item["hide_after"], "private")
                 item.pop("hide_after")

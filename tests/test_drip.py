@@ -111,7 +111,14 @@ pipeline.remake({}, _s, ["a"])
 assert not hid and _t["hide_after"] == ["V2", "S2"] and _t["status"] == "scheduled"
 pipeline.hide_replaced({}, _s)
 assert not hid                      # nothing new is up yet
-_t["youtube_id"] = "V3"
+_b = {"timezone": "America/New_York", "backlog": {"gap_hours": 2.5, "times": ["09:30"], "per_day": 3}}
+_n = dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc)
+assert pipeline._next_post(_b, _s, _n) == (_t, _n)      # posted right away, not in a later slot
+_t.update(youtube_id="V3", publish_at="2027-01-01T18:30:00Z")
+pipeline.hide_replaced({}, _s)
+assert not hid                      # the new one isn't public yet
+_t["publish_at"] = None
+_t["approved_at"] = "2026-12-31T20:00:00Z"
 pipeline.hide_replaced({}, _s)
 assert hid == [(["V2", "S2"], "private")] and "hide_after" not in _t
 _st.save, pipeline.now = _save, _now
