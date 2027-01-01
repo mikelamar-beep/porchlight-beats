@@ -42,7 +42,10 @@ one rock or metal test posts Jan 8 2027. Details: `stillchosen/personas/weekday_
 - `drip.yml` input `remake`: make an uploaded song's video again. A public one stays up until the new one is posted.
 - `video.check_words` looks at every finished video and blocks the upload if the lyrics aren't visible (Dec 31 bug: the server
   runs ffmpeg 7.0.2, which dropped all text when clips had different colour settings). Test video changes on that version.
-- Tests: `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
+- TikTok: `tiktok.yml` (daily, or run by hand) cuts a ~33 s clip from each new song's biggest crescendo: quiet build, then the drop
+  with a crowd sweep, lyrics on screen throughout. Saved as `tiktok.mp4` in the song's release; link and caption in the track's
+  `tiktok`. Never post one without sound (`check_sound`), no links or artist names, AI label on.
+- Tests: `test_tiktok.py`, `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
 - `gh pr` and `gh release` may not work in Claude's workspace; use `gh api` REST calls.
 
 ## Links
