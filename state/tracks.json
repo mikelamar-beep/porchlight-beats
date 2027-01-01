@@ -13445,7 +13445,7 @@
       "series": "songs",
       "date": "2027-01-01",
       "publish_on": "2027-01-01",
-      "status": "scheduled",
+      "status": "approved",
       "title": "Brand New Mercy",
       "song": {
         "title": "Brand New Mercy",
@@ -13915,7 +13915,11 @@
         "1WXWrIlWwPg",
         "1qT--heN70U"
       ],
-      "queue_tries": 1
+      "queue_tries": 1,
+      "publish_at": "2027-01-01T14:30:00Z",
+      "youtube_id": "p4GVZhQPHM0",
+      "short_id": "P228xqHCSJQ",
+      "approved_at": "2027-01-01T08:40:34.441456Z"
     },
     {
       "id": "2027-01-04-w",
@@ -16641,7 +16645,8 @@
       "7xAbVtQ_xt8",
       "jxYYviNUnLY",
       "F60vcyhtyyQ",
-      "Sb7j0Nm6Ito"
+      "Sb7j0Nm6Ito",
+      "p4GVZhQPHM0"
     ]
   }
 }
