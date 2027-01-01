@@ -44,7 +44,8 @@ one rock or metal test posts Jan 8 2027. Details: `stillchosen/personas/weekday_
   runs ffmpeg 7.0.2, which dropped all text when clips had different colour settings). Test video changes on that version.
 - TikTok: `tiktok.yml` (daily, or run by hand) cuts a ~33 s clip from each new song's biggest crescendo: quiet build, then the drop
   with a crowd sweep, lyrics on screen throughout. Saved as `tiktok.mp4` in the song's release; link and caption in the track's
-  `tiktok`. Never post one without sound (`check_sound`), no links or artist names, AI label on.
+  `tiktok`. `tiktok2` is a second cut for days with no new song. Posted 1x a day at 12:30 PM ET through Buffer (TikTok
+  @stillchosen965, channel 6b37c28dff36e1dda2725506) by the Claude scheduled task "Still Chosen: daily TikToks". Never post one without sound (`check_sound`), no links or artist names, AI label on.
 - Tests: `test_tiktok.py`, `python3 tests/test_suno.py`, `test_drip.py`, `test_seo.py`, `test_concert.py`. Merge only when they pass.
 - `gh pr` and `gh release` may not work in Claude's workspace; use `gh api` REST calls.
 

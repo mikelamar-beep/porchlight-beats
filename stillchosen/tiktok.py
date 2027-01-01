@@ -31,16 +31,18 @@ def loudness(audio: Path) -> list[float]:
     return [float(v) for v in 10 * np.log10((x ** 2).mean(axis=1) + 1e-7)]
 
 
-def find_drop(sections: list[dict], loud: list[float]) -> float:
+def find_drop(sections: list[dict], loud: list[float], avoid: float | None = None) -> float:
     """The moment the song explodes: the section start with the biggest jump into the loudest music, late in the song."""
     def mean(a: float, b: float) -> float:
         part = loud[max(0, int(a * 2)):max(1, int(b * 2))]
         return sum(part) / len(part) if part else -60.0
     total, best = len(loud) / 2, None
     for s in sections:
-        if not s["lines"] or s["start"] < total * 0.45 or s["start"] + LENGTH - LEAD > total - 5:
+        if not s["lines"] or s["start"] < total * (0.45 if avoid is None else 0.15) or s["start"] + LENGTH - LEAD > total - 5:
             continue
         t = s["line_times"][0][0] if s.get("line_times") else s["start"]
+        if avoid is not None and abs(t - avoid) < 20:      # a second cut needs a different part of the song
+            continue
         after, before = mean(t, t + 14), mean(t - 9, t - 0.5)
         score = after + min(10.0, after - before)      # loud, and a real jump from what came just before
         if best is None or score > best[0]:
@@ -176,10 +178,10 @@ def captions(sections: list[dict], start: float, total: float) -> list[tuple[flo
 
 
 def render(audio: Path, sections: list[dict], title: str, artist: str, hook: str, out: Path, seed: str,
-           shots: list[dict] | None = None) -> dict:
+           shots: list[dict] | None = None, avoid: float | None = None) -> dict:
     if not any(s.get("line_times") for s in sections):
         raise ValueError("this song has no line timings, so its lyrics can't be shown in time")
-    drop_at = find_drop(sections, loudness(audio))
+    drop_at = find_drop(sections, loudness(audio), avoid)
     start, total = window(sections, drop_at)
     drop = drop_at - start
     with tempfile.TemporaryDirectory() as td:
@@ -247,32 +249,47 @@ def caption(song: dict) -> str:
     return f"{hook} 🙌\n\n\"{song['title']}\" by Still Chosen ({song['scripture']}). {x['question']}\n\n{tags}"
 
 
-def make_all(cfg: dict, state: dict, save, most: int = 5) -> list[str]:
-    """Cut a clip for every new-style song that doesn't have one, and keep it with the song's other files.
-    `tiktok` on the track holds the public link and caption, ready to schedule."""
+def make_all(cfg: dict, state: dict, save, most: int = 6) -> list[str]:
+    """Cut two clips for every new-style song and keep them with the song's other files: `tiktok` is the biggest moment,
+    `tiktok2` another big part of the song, for the days with no new song. Each holds the public link and caption."""
     import os
     from .storage import get_storage
     made = []
-    for t in state["tracks"]:
-        song = t.get("song") or {}
-        if len(made) >= most or t.get("tiktok") or t.get("maker") != "suno" or t.get("status") not in ("approved", "scheduled"):
+    jobs = [(t, key) for key in ("tiktok", "tiktok2") for t in state["tracks"]
+            if t.get("maker") == "suno" and t.get("status") in ("approved", "scheduled") and not t.get(key)]
+    for t, key in jobs:
+        if len(made) >= most:
+            break
+        song, name = t["song"], f"{key}.mp4"
+        first = t.get("tiktok")
+        if key == "tiktok2" and not first:
             continue
         try:
             with tempfile.TemporaryDirectory() as td:
                 tmp = Path(td)
                 get_storage().get(t["tag"], tmp)
-                info = render(tmp / "audio.mp3", song["chunks"], t["title"], cfg["brand"], _hook(song), tmp / "tiktok.mp4", t["id"])
-                get_storage().add(t["tag"], [tmp / "tiktok.mp4"])
+                hook = _hook(song) if key == "tiktok" else song["title"]
+                info = render(tmp / "audio.mp3", song["chunks"], t["title"], cfg["brand"], hook, tmp / name, t["id"] + key[6:],
+                              avoid=first["start"] + first["drop"] if key == "tiktok2" else None)
+                get_storage().add(t["tag"], [tmp / name])
         except Exception as e:      # one bad song never stops the others
-            print(f"[tiktok] {t['title']} failed: {e!r}")
+            print(f"[tiktok] {t['title']} {key} failed: {e!r}")
             continue
         repo = os.environ.get("GITHUB_REPOSITORY", "")
-        t["tiktok"] = {**info, "url": f"https://github.com/{repo}/releases/download/{t['tag']}/tiktok.mp4", "caption": caption(song)}
+        t[key] = {**info, "url": f"https://github.com/{repo}/releases/download/{t['tag']}/{name}",
+                  "caption": caption(song) if key == "tiktok" else second_caption(song)}
         save(state)
-        made.append(t["title"])
-        print(f"[tiktok] {t['title']}: {info}")
+        made.append(f"{t['title']} {key}")
+        print(f"[tiktok] {t['title']} {key}: {info}")
     print(f"[tiktok] {len(made)} clips made")
     return made
+
+
+def second_caption(song: dict) -> str:
+    from . import seo
+    x = seo.song_seo(song)
+    return (f"{x['question']} 🙏\n\n\"{song['title']}\" by Still Chosen ({song['scripture']}).\n\n"
+            "#worship #worshipmusic #christiantiktok #praiseandworship #faith")
 
 
 def _hook(song: dict) -> str:

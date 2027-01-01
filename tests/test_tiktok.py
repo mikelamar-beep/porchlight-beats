@@ -10,6 +10,8 @@ secs = [{"name": f"Part {i}", "start": 10.0 * i, "end": 10.0 * i + 10, "lines": 
 loud = [-28.0] * 160 + [-14.0] * 80
 drop = tiktok.find_drop(secs, loud)
 assert abs(drop - 80) <= 1, drop
+two = [-28.0] * 60 + [-16.0] * 40 + [-28.0] * 60 + [-14.0] * 80
+assert abs(tiktok.find_drop(secs, two) - 80) <= 1 and abs(tiktok.find_drop(secs, two, avoid=80) - 30) <= 1
 start, total = tiktok.window(secs, drop)
 assert 4.5 <= drop - start <= 14 and 27 <= total <= 41 and start + total < 120
 assert [r[0] for r in tiktok.lyric_rows("Holy, holy, the elders fall", 1)] == ["HOLY, HOLY,", "THE ELDERS FALL"]
