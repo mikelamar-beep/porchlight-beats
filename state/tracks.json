@@ -14403,7 +14403,14 @@
       "maker": "suno",
       "suno_id": "be7d4486-cc01-45e8-905c-0ee7768f529a",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T14:28:20.493538Z"
+      "created_at": "2026-12-29T14:28:20.493538Z",
+      "tiktok": {
+        "start": 187.95,
+        "drop": 7.95,
+        "seconds": 34.1,
+        "url": "https://github.com/mikelamar-beep/porchlight-beats/releases/download/track-2027-01-04-w2/tiktok.mp4",
+        "caption": "I had the whole speech ready. 🙌\n\n\"You Came Running\" by Still Chosen (Luke 15:20). Who are you praying comes home this year?\n\n#worship #christiantiktok #worshipsongs #christianmusic #jesus"
+      }
     },
     {
       "id": "2027-01-05-w",
@@ -14856,7 +14863,14 @@
       "maker": "suno",
       "suno_id": "6e2f12cb-4cd1-4d6c-a461-01b559891036",
       "lyrics_timed": true,
-      "created_at": "2026-12-29T14:19:52.146510Z"
+      "created_at": "2026-12-29T14:19:52.146510Z",
+      "tiktok": {
+        "start": 182.79,
+        "drop": 7.71,
+        "seconds": 34.5,
+        "url": "https://github.com/mikelamar-beep/porchlight-beats/releases/download/track-2027-01-05-w/tiktok.mp4",
+        "caption": "Take me to the thing I've buried. 🙌\n\n\"Still Rolled Away\" by Still Chosen (Luke 24:6). What hope are you asking God to bring back to life?\n\n#worship #christiantiktok #worshipsongs #christianmusic #jesus"
+      }
     }
   ],
   "mixes": [
