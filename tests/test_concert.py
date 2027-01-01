@@ -19,6 +19,10 @@ assert concert.timeline(secs, 62, 45)[0][2] == "big"
 assert not concert.ready({}) and not concert.ready({"concert": {"enabled": True, "min_shots": 999}})
 caps = video.live_captions([{"name": "Verse", "start": 10, "end": 30, "lines": ["one two three"] * 8}])
 assert [len(c["lines"]) for c in caps] == [4, 4] and caps[0]["end"] == caps[1]["start"] == 20 and caps[-1]["end"] == 30
+# a line sung right at a section change must not overlap the section before it (Brand New Mercy, Jan 1 2027)
+over = video.live_captions([{"name": "Bridge", "start": 0, "end": 10, "lines": ["a"], "line_times": [[1, 9.5]]},
+                            {"name": "Chorus", "start": 10, "end": 20, "lines": ["b"], "line_times": [[9.2, 12]]}])
+assert over[0]["end"] == over[1]["start"] and abs(over[0]["end"] - 8.9) < 1e-6 and over[1]["end"] > 12
 with tempfile.TemporaryDirectory() as td:
     out = concert.background(secs, 60.5, 10, (540, 960), Path(td) / "v.mp4", "t")
     assert abs(video.duration(out) - 10) < 0.1
