@@ -298,6 +298,8 @@ def live_captions(sections: list[dict], most: int = 4) -> list[dict]:
             end = clock + (s["end"] - s["start"]) * sum(len(x) for x in g) / weight
             out.append({**s, "lines": g, "start": clock, "end": end})
             clock = end
+    for this, after in zip(out, out[1:]):  # never two captions on top of each other
+        this["end"] = max(this["start"], min(this["end"], after["start"]))
     return out
 
 
