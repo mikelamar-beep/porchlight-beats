@@ -1,0 +1,55 @@
+name: TikTok clips
+
+# Cuts a ~30 second TikTok from each new song's biggest moment and stores it as tiktok.mp4 in the song's release.
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch: {}
+
+concurrency:
+  group: stillchosen
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install ffmpeg (fast cached static build)
+        id: ffmpeg
+        continue-on-error: true
+        uses: FedericoCarboni/setup-ffmpeg@v3
+        with:
+          ffmpeg-version: release
+          github-token: ${{ github.token }}
+      - name: Fallback ffmpeg install (only if the fast one failed)
+        if: steps.ffmpeg.outcome != 'success'
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update -qq -o Acquire::Retries=3
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: Python packages
+        timeout-minutes: 10
+        run: pip install -q -r requirements.txt && ffmpeg -version | head -1
+      - name: Cut the clips
+        run: python -m stillchosen tiktok
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "still-chosen-bot"
+          git config user.email "still-chosen-bot@users.noreply.github.com"
+          git add state/
+          if git diff --cached --quiet; then echo "no state changes"; exit 0; fi
+          git commit -m "state: TikTok clips $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

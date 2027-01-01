@@ -308,6 +308,9 @@ def main() -> None:
             youtube.set_visibility(cfg, sys.argv[3:], sys.argv[2])
         elif cmd == "drip":
             pipeline.drip(cfg)
+        elif cmd == "tiktok":
+            from . import tiktok
+            tiktok.make_all(cfg, st.load(), st.save)
         elif cmd == "suno":  # the song's JSON, download link and day arrive as environment variables
             import json
             import os
