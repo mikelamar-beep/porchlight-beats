@@ -16649,6 +16649,51 @@
         "2026-12-11",
         "2026-12-07"
       ]
+    },
+    {
+      "id": "week-2027-01-02",
+      "kind": "mix",
+      "week": "week-2027-01-02",
+      "tag": "week-2027-01-02",
+      "status": "approved",
+      "tries": 1,
+      "songs": true,
+      "track_ids": [
+        "2026-12-28-w",
+        "2026-12-29-w",
+        "2026-12-30-w",
+        "2026-12-31-w",
+        "2027-01-01-w"
+      ],
+      "slack_ts": "",
+      "maker": "suno",
+      "publish_at": "2027-01-02T14:30:00Z",
+      "title": "New Worship Songs Playlist with Lyrics | Week of Dec 28-Jan 1, 2027 | Still Chosen",
+      "seconds": 1419.9,
+      "chapters": [
+        [
+          0.0,
+          "Every Wall Comes Down"
+        ],
+        [
+          292.833333,
+          "Even Here"
+        ],
+        [
+          591.208333,
+          "Crowns at Your Feet"
+        ],
+        [
+          892.875,
+          "Carried Me Here"
+        ],
+        [
+          1164.625,
+          "Brand New Mercy"
+        ]
+      ],
+      "youtube_id": "rkNjfJCOhhQ",
+      "approved_at": "2027-01-02T00:12:29.672816Z"
     }
   ],
   "eps": [
