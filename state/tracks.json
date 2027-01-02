@@ -13999,7 +13999,7 @@
       "series": "songs",
       "date": "2027-01-04",
       "publish_on": "2027-01-04",
-      "status": "scheduled",
+      "status": "approved",
       "title": "You Came Running",
       "song": {
         "title": "You Came Running",
@@ -14452,7 +14452,11 @@
         "seconds": 31.8,
         "url": "https://github.com/mikelamar-beep/porchlight-beats/releases/download/track-2027-01-04-w2/tiktok2.mp4",
         "caption": "Who are you praying comes home this year? 🙏\n\n\"You Came Running\" by Still Chosen (Luke 15:20).\n\n#worship #worshipmusic #christiantiktok #praiseandworship #faith"
-      }
+      },
+      "publish_at": "2027-01-04T14:30:00Z",
+      "youtube_id": "g54fuLFwvDA",
+      "short_id": "rWWWU3QgtYM",
+      "approved_at": "2027-01-02T06:19:27.772193Z"
     },
     {
       "id": "2027-01-05-w",
@@ -16776,7 +16780,19 @@
     "weekly": 1,
     "hymn_ep": 4
   },
-  "playlists": {},
+  "playlists": {
+    "2026-12-28": {
+      "id": "PLDfkt-ol5otQ",
+      "added": [
+        "7xAbVtQ_xt8",
+        "jxYYviNUnLY",
+        "7Jg59fuCwgY",
+        "Sb7j0Nm6Ito",
+        "p4GVZhQPHM0"
+      ],
+      "done": true
+    }
+  },
   "all_songs": {
     "id": "PLYMWnmDW-JKI",
     "added": [
@@ -16784,7 +16800,8 @@
       "jxYYviNUnLY",
       "Sb7j0Nm6Ito",
       "p4GVZhQPHM0",
-      "7Jg59fuCwgY"
+      "7Jg59fuCwgY",
+      "g54fuLFwvDA"
     ]
   }
 }
